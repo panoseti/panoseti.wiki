@@ -36,7 +36,10 @@ Name format: `loc=LOC,st=START_TIME`
 LOC is the observing location: 'Lick', 'Palomar', etc.
 
 START_TIME is the date/time when the observing run started,
-formatted as `Fri_Aug_27_14:27:37_PDT_2021`.
+formatted as `Fri_Aug_27_14:27:37_2021`.
+Note: this is in the time zone of the computer used to record data.
+In theory it should include the time zone name,
+but curiously the glibc strptime() function doesn't parse these.
 
 ## File names
 
