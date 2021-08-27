@@ -1,4 +1,4 @@
-PanoSETI uses its own format (PanoSETI File Format, or PFF) for data files.
+PanoSETI uses a custom format (PanoSETI File Format, or PFF) for data files.
 
 ## Goals
 The goals of PFF are:
@@ -18,7 +18,8 @@ We put this information in the filename.
 
 If someone wants to look at PanoSETI data
 using software that understands only FITS or HDF5,
-it will be easy to convert PFF files to either of those formats.
+we can convert PFF files to either of those formats.
+This is easy to do.
 
 ## Directory structure
 
@@ -27,10 +28,10 @@ The results of a PanoSETI observing run
 are stored in a single directory.
 This directory contains three kinds of files:
 
-* Static meta-data: configuration information,
+* Static metadata: configuration information,
 which doesn't change during the run.
 This is stored in a plain JSON file.
-* Dynamic meta-data: info that changes during the run,
+* Dynamic metadata: info that changes during the run,
 perhaps once per second.
 This is stored in a PFF file for robustness.
 * Data product files.
@@ -56,3 +57,23 @@ Each block starts with a "block type" byte:
 Text blocks are terminated with a zero byte.
 
 ## API (C++)
+
+    void pff_start_json(FILE* f);
+    void pff_end_json(FILE* f);
+    void pff_write_image(FILE* f, int nbytes, void* image);
+
+    int pff_read_json(FILE* f, string &s);
+    int pff_read_image(FILE* f, int nbytes, void* img);
+
+See [pff_test.cpp](https://github.com/panoseti/panoseti/blob/master/util/pff_test.cpp) for example usage.
+
+## API (Python)
+
+Read:
+   read_json(f)
+   read_image_16(f)
+
+See [pff_test.py](https://github.com/panoseti/panoseti/blob/master/util/pff_test.py) for example usage.
+
+
+
