@@ -70,8 +70,9 @@ See [pff_test.cpp](https://github.com/panoseti/panoseti/blob/master/util/pff_tes
 ## API (Python)
 
 Read:
-   read_json(f)
-   read_image_16(f)
+
+    read_json(f)
+    read_image_16(f)
 
 See [pff_test.py](https://github.com/panoseti/panoseti/blob/master/util/pff_test.py) for example usage.
 
