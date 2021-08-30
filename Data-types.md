@@ -1,3 +1,5 @@
+(Based on an email from Dan; not finished)
+
 ## 8 bit image data
 
 The main science sky survey mode.
