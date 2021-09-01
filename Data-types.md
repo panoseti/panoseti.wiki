@@ -47,9 +47,15 @@ might be useful to cull this so we don't write all triggers to file.
 
 ## pulse height data  (16 bit)
 
-1024 pixels from module
+Future: arbitrary rectangle from that telescope?
+(subset of 32x32 image; corner, size)
+(per pulse)
 
-time stamp (to ns precision)
+256 pixels from that quabo
+
+time stamp (to ns precision), quabo #
+
+
 
 ## very high cadence targetted imaging data
 
