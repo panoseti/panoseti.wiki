@@ -1,27 +1,36 @@
-The file pulse.cpp contains code that, given a sequence of samples,
-computes the canonical sequences for some range of segment lengths.
-Currently it just writes these to files
-(one file per segment length).
-For each segment it writes the starting sample number and the value
-(the sum of samples in the segment).
-We can extend it to compute and record statistics of these values.
+The class PULSE_FIND,
+in [pulse_find.h](https://github.com/panoseti/panoseti/blob/master/util/pulse_find.h),
+implements hierarchical pulse finding.
 
-The code streams samples; you don't have to save samples in memory.
+    PULSE_FIND pf(16);
+
+creates a pulse finder with 16 octaves of pulse duration
+(1, 2, ..., 32K).
+
+Samples are streamed; you don't have to save samples in memory.
 For each sample s, call
 
-add_sample(s)
+    pf.add_sample(s);
 
 This adds the sample to "in progress" segments of various lengths.
-When a segment is complete, it's written to an output file.
 
-Implementation
+You must define a member function
 
-The implementation exploits the hierarchical nature of canonical segments
+    void PULSE_FIND::pulse_complete(int level, double value, long isample);
+
+which is called whenever a pulse is complete.  Parameters:
+
+    level: the duration octave (0=1 sample, 1=2 samples, ... 15=32K samples).
+    value: the value of the pulse
+    isample: the starting sample number of the pulse.
+
+## Implementation
+
+PULSE_FINDER exploits the hierarchical nature of canonical segments
 to reduce computation.
 For example, we compute the value of an 8-sample segment
 by adding the values of its two 4-sample sub-segments,
 rather than adding the 8 samples separately.
-
 This reduces the average number of additions per sample
 from twice the number of levels (e.g. 32) to 3.
 Maybe not a big deal, but it was just as easy to implement this way.
