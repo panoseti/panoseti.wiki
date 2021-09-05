@@ -20,3 +20,9 @@ It happens that there's a
 [way of computing mean and variance in a sliding window](https://nestedsoftware.com/2019/09/26/incremental-average-and-standard-deviation-with-sliding-window-470k.176143.html)
 that's very efficient, using a recurrence relation.
 We use this; it's in class WINDOW_STATS in [window_stats.h](https://github.com/panoseti/panoseti/blob/master/util/window_stats.h).
+
+One nice thing about this algorithm is that its performance doesn't depend on the window size.
+
+Because the algorithm is incremental, it's possible that round-off error might accumulate.
+We're using doubles so I doubt this will be a problem in practice.
+If it is, can compute the actual mean and stddev every few million samples.
