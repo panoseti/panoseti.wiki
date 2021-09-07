@@ -1,5 +1,21 @@
 # PanoSETI software documentation
 
+This wiki is for documentation of PanoSETI software above the board level,
+i.e.
+* The master node and data recorder nodes at observatories.
+* Back-end data storage and analysis.
+
+The target audience is PanoSETI software developers.
+The goal is to say what the various pieces of software do,
+how to use them, and how they're implemented.
+
+Background info:
+
+* [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf)
+
+There is also a
+[software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
+
 ## Data files
  1. [File format](https://github.com/panoseti/panoseti/wiki/Data-file-format)
  1. [File names](https://github.com/panoseti/panoseti/wiki/Data-file-names)
