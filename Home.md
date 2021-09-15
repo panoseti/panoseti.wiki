@@ -16,6 +16,9 @@ Background info:
 There is also a
 [software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
 
+## Setup
+ 1. [Setup and Installation of daq](https://github.com/panoseti/panoseti/wiki/Setup-and-Installation-of-daq)
+
 ## Data files
  1. [File format](https://github.com/panoseti/panoseti/wiki/Data-file-format)
  1. [File names](https://github.com/panoseti/panoseti/wiki/Data-file-names)
