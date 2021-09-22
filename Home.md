@@ -9,19 +9,22 @@ The target audience is PanoSETI software developers.
 The goal is to say what the various pieces of software do,
 how to use them, and how they're implemented.
 
-Background info:
+## Hardware and firmware documentation
 
-* [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf)
+* [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf): theory of operations of the PanoSETI sensors.
+* [Network protocol for talking to Quabos](https://docs.google.com/document/d/1BZGtSek-2-bnVWhOg8FnUwdptKIEc91L/edit)
 
-There is also a
-[software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
+Other documents are on
+* [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w)
+* [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
 
-## Setup
- 1. [Setup and Installation of daq](https://github.com/panoseti/panoseti/wiki/Setup-and-Installation-of-daq)
+## Observing instructions
+* [Setup and Installation of a data recorder](https://github.com/panoseti/panoseti/wiki/Setup-and-Installation-of-daq)
+* [Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit): instructions for doing an observing run.
 
 ## Data files
- 1. [File format](https://github.com/panoseti/panoseti/wiki/Data-file-format)
- 1. [File names](https://github.com/panoseti/panoseti/wiki/Data-file-names)
+* [File format](https://github.com/panoseti/panoseti/wiki/Data-file-format)
+* [File names](https://github.com/panoseti/panoseti/wiki/Data-file-names)
 
 ## Pulse finding
  1. [Introduction](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-intro)
