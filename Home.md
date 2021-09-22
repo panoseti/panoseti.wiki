@@ -27,11 +27,11 @@ Other documents are on
 * [File names](https://github.com/panoseti/panoseti/wiki/Data-file-names)
 
 ## Pulse finding
- 1. [Introduction](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-intro)
- 1. [Algorithm](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-algorithm)
- 1. [Statistics](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-statistics)
- 1. [Performance](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-performance)
+* [Introduction](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-intro)
+* [Algorithm](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-algorithm)
+* [Statistics](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-statistics)
+* [Performance](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-performance)
 
-## Web interface
+## Data analysis web interface
 
- 1. [Summary](https://github.com/panoseti/panoseti/wiki/Web-summary)
+* [Summary](https://github.com/panoseti/panoseti/wiki/Web-summary)
