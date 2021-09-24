@@ -19,8 +19,8 @@ Other documents are on
 * [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
 
 ## Quabo control
-* [Device driver](foo)
-* [Command-line interface](foo)
+* [Device driver](wiki/Quabo-device-driver)
+* [Command-line interface](wiki/Quabo-command-line-interface)
 ## Observing instructions
 * [Setup and Installation of a data recorder](https://github.com/panoseti/panoseti/wiki/Setup-and-Installation-of-daq)
 * [Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit): instructions for doing an observing run.
