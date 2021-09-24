@@ -7,6 +7,8 @@ It defines a class QUABO that represents a Quabo board.  Example usage:
     ...
     q.close()
 
+## Operations
+
 The available operations:
 
     send_maroc_params(fhand)
