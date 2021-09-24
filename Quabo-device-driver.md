@@ -76,7 +76,9 @@ Use with firmware (>= V11.8)
 * Some of the operations can throw an exception if something goes wrong
 (e.g. the quabo fails to send an expected packet).
 * None of the operations has a return code; you don't know if they succeeded.
-We should think about fixing this.
+We might want to fix this, e.g. by using the variant where the Quabo echoes the command message.
+* Some of the operations get info (e.g. data acquisition mode) from a Quabo config file;
+we might want variants where you supply info directly.
 * A QUABO object stores state info about the Quabo: shutter state, MAROC registers, etc.
 This is needed because, for example, there's no command to set the HV for a single channel:
 you have to set all 4, which means that if you want to change one you need to know
