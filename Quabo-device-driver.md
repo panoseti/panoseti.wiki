@@ -70,7 +70,11 @@ Select LED flasher 0 or 1.
 Use with firmware (>= V11.8)
 
 ## Notes
- 
+
+* Some of the operations can throw an exception if something goes wrong
+(e.g. the quabo fails to send an expected packet).
+* None of the operations has a return code; you don't know if they succeeded.
+We should think about fixing this.
 * A QUABO object stores state info about the Quabo: shutter state, MAROC registers, etc.
 This is needed because, for example, there's no command to set the HV for a single channel:
 you have to set all 4, which means that if you want to change one you need to know
