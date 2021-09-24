@@ -22,19 +22,19 @@ Other documents are on
 * [Device driver](wiki/Quabo-device-driver)
 * [Command-line interface](wiki/Quabo-command-line-interface)
 ## Observing instructions
-* [Setup and Installation of a data recorder](https://github.com/panoseti/panoseti/wiki/Setup-and-Installation-of-daq)
+* [Setup and Installation of a data recorder](wiki/Setup-and-Installation-of-daq)
 * [Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit): instructions for doing an observing run.
 
 ## Data files
-* [File format](https://github.com/panoseti/panoseti/wiki/Data-file-format)
-* [File names](https://github.com/panoseti/panoseti/wiki/Data-file-names)
+* [File format](wiki/Data-file-format)
+* [File names](wiki/Data-file-names)
 
 ## Pulse finding
-* [Introduction](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-intro)
-* [Algorithm](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-algorithm)
-* [Statistics](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-statistics)
-* [Performance](https://github.com/panoseti/panoseti/wiki/Pulse-finding:-performance)
+* [Introduction](wiki/Pulse-finding:-intro)
+* [Algorithm](wiki/Pulse-finding:-algorithm)
+* [Statistics](wiki/Pulse-finding:-statistics)
+* [Performance](wiki/Pulse-finding:-performance)
 
 ## Data analysis web interface
 
-* [Summary](https://github.com/panoseti/panoseti/wiki/Web-summary)
+* [Summary](wiki/Web-summary)
