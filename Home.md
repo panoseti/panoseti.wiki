@@ -21,10 +21,11 @@ Other documents are on
 ## Quabo control
 * [Device driver](wiki/Quabo-device-driver)
 * [Command-line interface](wiki/Quabo-command-line-interface)
+
 ## Observing instructions
 * [Setup and Installation of a data recorder](wiki/Setup-and-Installation-of-daq)
 * [Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit): instructions for doing an observing run.
-
+* [PanoSETI control system](wiki/Panoseti-control-system) (proposal)
 ## Data files
 * [File format](wiki/Data-file-format)
 * [File names](wiki/Data-file-names)
