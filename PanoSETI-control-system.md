@@ -1,6 +1,6 @@
 This is a proposal for a high-level interface for controlling a PanoSETI telescope.
 A telescope consists of:
-* One or more domes, each with one or more modules, each with a set of Qaubos.
+* One or more domes, each with one or more modules.
 * One or more data recorder computers.
 * A head node.
 
