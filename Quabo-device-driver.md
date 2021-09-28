@@ -7,23 +7,25 @@ It defines a class QUABO that represents a Quabo board.  Example usage:
     ...
     q.close()
 
+The constructor takes the IP address of the Quabo.
+An optional 2nd argument is the path of the configuration file;
+the default is "config/quabo_config.txt".
+
 ## Operations
 
 The available operations:
 
-    send_maroc_params(fhand)
+    send_maroc_params()
 
-fhand is a handle to an open quabo config file.
-Parse its Maroc parameters and send them to the quabo.
+Parse the Maroc parameters from the config file and send them to the quabo.
 
-    calibrate_ph_baseline(fhand)
+    calibrate_ph_baseline(path)
 
-fhand is a handle to an output file.
+"path" is the name of an output file.
 Get the pulse height baseline and write to this file.
 
-    hv_config(fhand)
+    hv_config()
 
-fhand is a handle to an open quabo config file.
 Parse the high voltage info from the config file for all channels and send to quabo.
 
     hv_chan(channel, value)
@@ -34,15 +36,13 @@ Set the high voltage for the given channel (0..3) to the given value (0..65535)
 
 Set the high voltage for all channels to zero.
 
-    send_acq_paramaters(fhand)
+    send_acq_paramaters()
 
-fhand is a handle to an open quabo config file.
-Parse data acquisition parameters and send them to the quabo.
+Parse data acquisition parameters from the quabo config file and send them to the quabo.
 
-    send_trigger_mask(fhand)
+    send_trigger_mask()
 
-fhand is a handle to an open quabo config file.
-Parse PH trigger params and send them to the quabo.
+Parse PH trigger params from the quabo config file and send them to the quabo.
 
     reset()
 
