@@ -48,13 +48,14 @@ The metadata files are described [here](metadata).
 
 ## File format
 A PFF file is a sequence of blocks,
-each of which contains either text (e.g. a JSON doc) or a binary image.
-Each block starts with a "block type" byte:
+each of which contains either a JSON doc or a binary image.
 
-    1: text block
-    2: binary image block
+* A JSON block begins with a '{' character (the first character of the doc)
+and ends with '\n\n'.
+* A binary image is preceded by a '*' character.
 
-Text blocks are terminated with a zero byte.
+If a file consists entirely of JSON blocks (e.g. meta-data)
+if will be a text file consisting of the JSON docs separated by blank lines.
 
 ## API (C++)
 
