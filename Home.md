@@ -21,6 +21,7 @@ Other documents are on
 ## Quabo control
 * [Device driver](wiki/Quabo-device-driver)
 * [Command-line interface](wiki/Quabo-command-line-interface)
+* [Controlling the DLI power supply](DLI-power-supply)
 
 ## Observing instructions
 * [Setup and Installation of a data recorder](wiki/Setup-and-Installation-of-daq)
