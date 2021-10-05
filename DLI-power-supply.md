@@ -6,4 +6,5 @@ Some docs:
 * [User's guide](https://public.digital-loggers.com/docs/branches/9d3fc59f1e529966fb18f218080302790744c63e/guide/html/apis.html)
 * [SSH](https://www.digital-loggers.com/uom.html) I'm not sure this is relevant to us.
 
-TODO: figure out how to turn power on/off from a script.
+We used the REST API to make [a Python module for turning power to the Quabos on and off](
+https://github.com/panoseti/panoseti/blob/master/control/power.py)
