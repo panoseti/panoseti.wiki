@@ -19,15 +19,23 @@ Other documents are on
 * [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w)
 * [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
 
-## Quabo control
-* [Device driver](wiki/Quabo-device-driver)
-* [Command-line interface](wiki/Quabo-command-line-interface)
+## Configuration and control
+
+The current system:
+[Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit).
+
+Proposal for new system:
+
+* [Configuration files](wiki/Configuration-files)
+* [PanoSETI control system](wiki/Panoseti-control-system)
+
+Low-level interfaces:
+* [Quabo device driver](wiki/Quabo-device-driver)
+* [Quabo command-line interface](wiki/Quabo-command-line-interface)
 * [Controlling the DLI power supply](DLI-power-supply)
 
-## Observing instructions
-* [Setup and Installation of a data recorder](wiki/Setup-and-Installation-of-daq)
-* [Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit): instructions for doing an observing run.
-* [PanoSETI control system](wiki/Panoseti-control-system) (proposal)
+[Setting up a data recorder](wiki/Setup-and-Installation-of-daq)
+
 ## Data files
 * [File format](wiki/Data-file-format)
 * [File names](wiki/Data-file-names)
