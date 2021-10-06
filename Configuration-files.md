@@ -50,6 +50,9 @@ Example:
     }
 }
 ```
+Note:
+We need to store pointing info somewhere
+(i.e. the RA/dec of each pixel).
 
 ## Data recorder config file
 This describes the set of data recorder computers,
@@ -77,7 +80,30 @@ Example:
 }
 ```
 
-## Miscellaneous
+## Data products config file
+
+Describes the set of data products to record.
+This affects both firmware (the Quabo data acquisition mode)
+and what's done in software on the data recorders.
+
+Example:
+```
+{
+    "image": {
+        "frames_per_second": 50000,
+        "bits_per_pixel": 16
+    },
+    "pulse_height": {
+    },
+    "soft_pulse": {
+        "octaves": 16,
+        "threshold_sigma": 3
+    }
+}
+
+```
+
+## Miscellaneous config file
 
 This describes anything not covered by the above.
 
