@@ -5,18 +5,17 @@ A telescope consists of:
 * A head node (which is where the control commands are run).
 
 This is based on the Matlab-based system developed by Jerome.
-The goals of the new version:
+Goals of the new version:
 
-* Easy to use, even for complex configurations (lots of modules and data recorders).
-* All configuration info is in JSON config files, not source code.
-* Written in Python: open source, more widely known than Matlab.
+* Easy to use, even for complex configurations (e.g. lots of modules and data recorders).
+* All configuration info is in JSON config files (not source code).
+* Written in Python (open source, more widely used than Matlab).
 * Runs on Linux, on the command line.
 * Everything is scriptable as well.
 
 ## Commands
 The telescope is controlled using the following commands,
 typed on the command line at the head node.
-The actions involve various configuration files; see below.
 
     start_system
 
@@ -38,16 +37,6 @@ Stop recording data.
 
 Power down the modules.
 
-## Telescope config file
-
-Describes telescope hardware.
-
-    per module:
-        per quabo
-            IP addr, board ID, firmware version
-
-Name: telescope_config.json
-
 Notes:
 * I suggest using JSON for config files.
 It's human read/writeable, and it can be parsed from any language
@@ -55,13 +44,6 @@ with no need to write parsing code.
 * This could potentially be generated automatically by some sort of discovery process.
 * We need to store pointing information somewhere, either here or another config file.
 
-## Data recording config file
-
-Describes the set of data recorders,
-and which modules each one is handling
-(typically pairs from the 2 domes)
-
-Name: daq_config.json
 
 ## Observing config file
 
