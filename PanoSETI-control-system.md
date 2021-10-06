@@ -8,10 +8,10 @@ This is based on the Matlab-based system developed by Jerome.
 Goals of the new version:
 
 * Easy to use, even for complex configurations (e.g. lots of modules and data recorders).
-* All configuration info is in JSON config files (not source code).
+* All configuration info is in [JSON config files](wiki:Configuratin-files) (not source code).
 * Written in Python (open source, more widely used than Matlab).
 * Runs on Linux, on the command line.
-* Everything is scriptable as well.
+* Everything is scriptable (even the top-level commands).
 
 ## Commands
 The telescope is controlled using the following commands,
@@ -36,20 +36,6 @@ Stop recording data.
     stop_system
 
 Power down the modules.
-
-Notes:
-* I suggest using JSON for config files.
-It's human read/writeable, and it can be parsed from any language
-with no need to write parsing code.
-* This could potentially be generated automatically by some sort of discovery process.
-* We need to store pointing information somewhere, either here or another config file.
-
-
-## Observing config file
-
-Data acquisition parameters: which data products to record.
-
-Name: obs_config.json
 
 ## Implementation notes
 
