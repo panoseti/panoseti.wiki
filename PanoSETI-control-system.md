@@ -14,28 +14,46 @@ Goals of the new version:
 * Everything is scriptable (even the top-level commands).
 
 ## Commands
-The telescope is controlled using the following commands,
-typed on the command line at the head node.
 
-    start_system
+To do an observing run:
+1. Turn on Quabo power: ``power.py on``
+1. Configure the Quabos: ``config.py`` (see below).
+1. Start/stop recording data: ``start.py`` (see below).
+1. Turn off Quabo power: ``power.py off``
 
-Powers on the modules, makes sure everything is working.
+Steps 2 and 3 can be repeated as needed.
 
-    start_obs
+## config.py
 
-Start recording data.
+This script configures Quabos.  Options:
 
-    status
+``--show``: show list of domes/modules/quabos.  Items are numbered 0,1,... .
+These numbers are used to identify them in the options below.
 
-Shows stats of data recorded so far; makes sure everything is (still) working.
+``--reboot``: reboot selected quabos
 
-    stop_obs
+``--loads``: load silver firmware in selected quabos
 
-Stop recording data.
+``--loadg``: load gold firmware in selected quabos
 
-    stop_system
+``--dome N``: select quabos in given dome
 
-Power down the modules.
+``--module N``: select quabos in given module
+
+``--quabo N``: select given quabo
+
+## start.py
+
+Start/stop producing data on selected quabos, and recording it.
+Options:
+
+``--dome``, ``--module``, ``--quabo``: same as above.
+
+``--start``: start recording data
+
+``--stop``: stop recording data
+
+``--status``: if recording in progress, show status (e.g. disk space left)
 
 ## Implementation notes
 
