@@ -10,7 +10,7 @@ Example:
             "name": "north",
             "modules": [
                 {
-                    "number": 0,
+                    "id": "M11",
                     "quabos": [
                         {
                             "ip_addr": "128.1.2.3",
@@ -23,15 +23,15 @@ Example:
                     ]
                 },
                 {
-                    "number": 1,
+                    "id": "M12",
                     "quabos": [
                         {
                             "ip_addr": "128.1.2.5",
-                            "board_id": "0"
+                            "board_id": "2"
                         },
                         {
                             "ip_addr": "128.1.2.6",
-                            "board_id": "1"
+                            "board_id": "3"
                         }
                     ]
                 }
@@ -40,14 +40,36 @@ Example:
         {
             "name": "south",
             "modules": [
+                {
+                    "id": "M13",
+                    "quabos": [
+                        {
+                            "ip_addr": "128.1.2.7",
+                            "board_id": "4"
+                        },
+                        {
+                            "ip_addr": "128.1.2.8",
+                            "board_id": "5"
+                        }
+                    ]
+                },
+                {
+                    "id": "M14",
+                    "quabos": [
+                        {
+                            "ip_addr": "128.1.2.9",
+                            "board_id": "6"
+                        },
+                        {
+                            "ip_addr": "128.1.2.10",
+                            "board_id": "7"
+                        }
+                    ]
+                }
             ]
         }
 
-    ],
-    "ups": {
-        "url": "http://admin:1234@192.168.0.100",
-        "quabo_socket": 4
-    }
+    ]
 }
 ```
 Note:
