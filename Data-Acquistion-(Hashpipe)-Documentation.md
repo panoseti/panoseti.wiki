@@ -107,3 +107,7 @@ Data Acquisition is done using the Hashpipe framework
         HSD_output_header_cache_alignment padding;
         HSD_output_block_t block[N_OUTPUT_BLOCKS];
     } HSD_output_databuf_t;
+
+##[https://github.com/panoseti/panoseti/wiki/Data-Acquisition-(Hashpipe)-Documentation---Input-Thread) Input Thread
+##[https://github.com/panoseti/panoseti/wiki/Data-Acquisition-(Hashpipe)-Documentation---Compute-Thread) Compute Thread
+##[https://github.com/panoseti/panoseti/wiki/Data-Acquisition-(Hashpipe)-Documentation---Output-Thread) Output Thread
