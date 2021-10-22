@@ -30,7 +30,7 @@ This script configures Quabos.  Options:
 ``--show``: show list of domes/modules/quabos.  Items are numbered 0,1,... .
 These numbers are used to identify them in the options below.
 
-``--reboot``: reboot selected quabos
+``--reboot``: reboot selected quabos.
 
 ``--loads``: load silver firmware in selected quabos
 
@@ -41,6 +41,16 @@ These numbers are used to identify them in the options below.
 ``--module N``: select quabos in given module
 
 ``--quabo N``: select given quabo
+
+Notes:
+To boot the quabos in a module,
+boot quabo 0 first,
+wait for it to come up, then boot quabo 1, etc.
+A quabo is up if it echoes a command packet.
+This ordering is needed because of the way clock is distributed.
+
+This might take a while, so if there are lots of modules
+it should be done in parallel.
 
 ## start.py
 
