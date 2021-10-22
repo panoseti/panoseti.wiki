@@ -14,6 +14,7 @@ how to use them, and how they're implemented.
 * [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf): theory of operations of the PanoSETI sensors.
 * [Quabo Packet Interface](https://docs.google.com/document/d/1BZGtSek-2-bnVWhOg8FnUwdptKIEc91L/edit): Network protocol for talking to Quabos.
 * [Pano Meta-Data](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Pano_metadata): formats of various config files.
+* [Panoseti_ftp](wiki/panoseti_ftp)
 
 Other documents are on
 * [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w)
