@@ -1,3 +1,10 @@
+## Detector info files
+
+The files supplied by Hamamatsu with each detector chip.
+
+TO BE COMPLETED.
+
+## 
 ## Observatory config file
 
 This describes the telescope's domes, modules, and quabos.
