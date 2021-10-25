@@ -1,4 +1,4 @@
-# Compute Thread
+# Compute Thread (HSD_compute_thread.c)
 
     /**
      * The module ID structure that is used to store a lot of the information regarding the current pair of module.
