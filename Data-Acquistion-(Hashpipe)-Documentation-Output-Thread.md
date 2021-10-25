@@ -1,4 +1,4 @@
-# Output Thread
+# Output Thread (HSD_output_thread.c)
 
     struct PF {
         DATA_PRODUCT dataProduct;
