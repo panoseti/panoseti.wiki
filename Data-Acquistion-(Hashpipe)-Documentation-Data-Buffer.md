@@ -3,10 +3,12 @@
 Data buffer consists of the input and output circular buffers. These buffers passes information between the input, compute, and output threads in specified format and data structures. Circular buffers are created through a creation of series of buffer blocks with indexing to allow for blocks to be reused constantly. When the all the blocks within a buffer is full, the threads will stall and data coming from the network could be potentially missed. Buffers are stored within the system ram so blocks could be added up to the amount of ram on the machine. Constants for the buffers are defined at the top of the file and should be changed and compiled. Buffer size should not be changed dynamically as they are created as semaphore arrays. This means that when you are recompiling a new version with different size data buffers you should remove the pervious semaphore arrays to prevent errors. 
 
 ## Constant Variables
-### Data Buffer Constants
+### Packet Constants
     PKTDATASIZE         512     //byte of data block
     BIT8PKTDATASIZE     256     //byte of 8bit data block
     HEADERSIZE          16      //byte of header
+
+Packet constants consist of information for analyzing and stripping packets into their constitutes. These include the size of the packet data size for standard 16 bit packets(PKTDATASIZE), for smaller 8 bit packets(BIT8PKTDATASIZE), and also the header size of each packet(HEADERSIZE).   
 
 ### Block Constants
     CACHE_ALIGNMENT         256     //Align the cache within the buffer
@@ -17,7 +19,7 @@ Data buffer consists of the input and output circular buffers. These buffers pas
     COINC_PKT_PER_BLOCK     320     //Max Number of Coinc packets stored in each block
     INPUTBLOCKSIZE          IN_PKT_PER_BLOCK*PKTDATASIZE        //Input Block size includes headers
     OUTPUTBLOCKSIZE         OUT_MOD_PER_BLOCK*MODULEDATASIZE    //Output Stream Block size excludes headers
-    OUTPUTCOICBLOCKSIZE     COINC_PKT_PER_BLOCK*PKTDATASIZE     //Output Coinc Block size excluding headers
+    OUTPUTCOICBLOCKSIZE     COINC_PKT_PER_BLOCK*PKTDATASIZE     //Output Coinc Block size excluding headers 
 
 ### Imaging Constants
     QUABOPERMODULE          4                               //Number of Quabos associated with a Module
