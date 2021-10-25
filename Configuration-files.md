@@ -210,7 +210,9 @@ Example:
     },
     "software_pulse": {
         "octaves": 16,
-        "threshold_sigma": 3
+        "threshold_sigma": [
+             x,x,x     // per octave
+        ]
     }
 }
 
