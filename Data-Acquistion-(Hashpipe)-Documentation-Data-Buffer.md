@@ -37,7 +37,7 @@ Packet constants consist of information for analyzing and stripping packets into
     DATAFILE_DEFAULT "./"
     CONFIGFILE_DEFAULT "./module.config"
 
-## Data Structures
+## Buffer Structures
     struct packet_header {
         char acq_mode;
         uint16_t pkt_num;
@@ -64,7 +64,7 @@ Packet constants consist of information for analyzing and stripping packets into
         int equal_to(module_header *mod_head);
     }
 
-    /* INPUT BUFFER STRUCTURES */
+### Input Buffer Structure
     typedef struct HSD_input_block_header {
         uint64_t mcnt;                              // mcount of first packet
         packet_header_t pkt_head[IN_PKT_PER_BLOCK];
@@ -84,9 +84,7 @@ Packet constants consist of information for analyzing and stripping packets into
         HSD_input_block_t block[N_INPUT_BLOCKS];
     } HSD_input_databuf_t;
 
-    /*
-    *  OUTPUT BUFFER STRUCTURES
-    */
+### Output Buffer Structure
     typedef struct HSD_output_block_header {
         uint64_t mcnt;
         module_header_t img_pkt_head[OUT_MOD_PER_BLOCK];
