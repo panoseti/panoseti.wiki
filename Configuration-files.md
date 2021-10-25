@@ -19,15 +19,16 @@ Example:
 ```
 {
     "name": "Lick",
-    "latitude": 10.3,
-    "longitude": 44.2,
-    "altitude": 234,
+
     "ups": {
         "url": "http://admin:1234@192.168.0.100",
         "quabo_socket": 4
     }
     "domes": [
         {
+            "latitude": 10.3,
+            "longitude": 44.2,
+            "altitude": 234,
             "name": "north dome",
             "modules": [
                 {
@@ -35,20 +36,23 @@ Example:
                     "ip_addr": "128.1.2.0",
                     "azimuth": 77,
                     "elevation": 77,
-                    "parallactic_angle": 77
+                    "position_angle": 77
                 },
                 ...
             ]
         },
         {
             "name": "south dome",
+            "latitude": 10.3,
+            "longitude": 44.2,
+            "altitude": 234,
             "modules": [
                 {
                     "mobo_serialno": "M12",
                     "ip_addr": "128.1.3.0",
                     "azimuth": 77,
                     "elevation": 77,
-                    "parallactic_angle": 77
+                    "position_angle": 77
                 },
                 ...
             ]
