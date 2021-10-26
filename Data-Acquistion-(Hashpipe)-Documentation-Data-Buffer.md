@@ -21,21 +21,31 @@ Packet constants consist of information for analyzing and stripping packets into
     OUTPUTBLOCKSIZE         OUT_MOD_PER_BLOCK*MODULEDATASIZE    //Output Stream Block size excludes headers
     OUTPUTCOICBLOCKSIZE     COINC_PKT_PER_BLOCK*PKTDATASIZE     //Output Coinc Block size excluding headers 
 
+Block constants consist of values used to help define the size and number of each block within both input and output buffers. The input buffer and output buffer has a standard stream that allows for high cadence data such as imaging data to pass through. However specific to the output thread there is a coincidence stream that allows for passing images that might be interesting or if we are able to detect a coincidence signal between two frames. This is defined in the COINC_PK_PER_BLOCK. Standard output stream doesn't store images as packets but rather as modules. Each modules contains 4 images from 4 quabos with the config file determining which quabo corresponds to which modules.
+
 ### Imaging Constants
     QUABOPERMODULE          4                               //Number of Quabos associated with a Module
     SCIDATASIZE             256                             //Size of image data size in bytes
     MODULEDATASIZE          QUABOPERMODULE*SCIDATASIZE*2    //Size of module image allocated in buffer
 
+Imaging constants defines properties of the data from the equipment. This includes the number of quabos associated with each module, the size of the science data and size of the module data. 
+
 ### Redis Database Constants
-    HKDATASIZE              464
-    HKFIELDS                27
-    GPSFIELDS               10
-    NANOSECTHRESHOLD        20
-    MODULEINDEXSIZE         0xffff
+    HKDATASIZE              464        //The size of housekeeping data in bytes
+    HKFIELDS                27         //The number of housekeeping fields
+    GPSFIELDS               10         //The number of GPS primary fields
+
+Redis Database Constants defines as the values expected from metadata from redis database.
 
 ### Config Constants
     DATAFILE_DEFAULT "./"
     CONFIGFILE_DEFAULT "./module.config"
+
+Config Constants define default locations to search for save locations for data files and config files.
+
+### Other Constants
+    NANOSECTHRESHOLD        20
+    MODULEINDEXSIZE         0xffff
 
 ## Buffer Structures
     struct packet_header {
