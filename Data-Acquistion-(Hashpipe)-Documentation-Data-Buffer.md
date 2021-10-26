@@ -47,7 +47,11 @@ Config Constants define default locations to search for save locations for data 
     NANOSECTHRESHOLD        20
     MODULEINDEXSIZE         0xffff
 
-## Buffer Structures
+## Header Structures
+
+Header structures define the containers used to store and pass header information between the multiple threads in the data acquisition software. These values are associated with each imaging frame or combined to construct header information for their associated module
+
+### Packet Header
     struct packet_header {
         char acq_mode;
         uint16_t pkt_num;
@@ -63,6 +67,21 @@ Config Constants define default locations to search for save locations for data 
         int equal_to(packet_header *pkt_head);
     }
 
+Packet header contains information to allow for holding and passing packet header information between threads
+
+        int copy_to(packet_header* pkt_head);
+copy_to function copies all relavant information from the current instance of packet_header to the pointer of the new packet header that is passed.
+        
+        int clear();
+clear() function clears all values of the packet header
+
+        std::string toString();
+toString() returns a string representation of the packet header structure.
+
+        int equal_to(packet_header *pkt_head);
+equal_to function compares the exisiting packet header structure to the pointer of the one that is passed. 0 returned if the values are not equal and 1 is passed if they are equal.
+
+
     struct module_header {
         int mode;
         uint16_t mod_num;
@@ -73,6 +92,8 @@ Config Constants define default locations to search for save locations for data 
         std::string toString();
         int equal_to(module_header *mod_head);
     }
+
+
 
 ### Input Buffer Structure
     typedef struct HSD_input_block_header {
