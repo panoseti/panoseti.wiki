@@ -26,9 +26,9 @@ Example:
     }
     "domes": [
         {
-            "latitude": 10.3,
-            "longitude": 44.2,
-            "altitude": 234,
+            "obslat": 10.3,     // lat/long/alt in WGS84 coordinate system
+            "obslon": 44.2,
+            "obsalt": 234,
             "name": "north dome",
             "modules": [
                 {
