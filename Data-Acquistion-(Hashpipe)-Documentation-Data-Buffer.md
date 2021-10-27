@@ -67,10 +67,10 @@ Header structures define the containers used to store and pass header informatio
         int equal_to(packet_header *pkt_head);
     }
 
-Packet header contains information to allow for holding and passing packet header information between threads
+Packet header contains information to allow for holding and passing packet header information between threads.
 
         int copy_to(packet_header* pkt_head);
-copy_to function copies all relavant information from the current instance of packet_header to the pointer of the new packet header that is passed.
+copy_to function copies all relevant information from the current instance of packet_header to the pointer of the new packet header that is passed.
         
         int clear();
 clear() function clears all values of the packet header
@@ -79,9 +79,9 @@ clear() function clears all values of the packet header
 toString() returns a string representation of the packet header structure.
 
         int equal_to(packet_header *pkt_head);
-equal_to function compares the exisiting packet header structure to the pointer of the one that is passed. 0 returned if the values are not equal and 1 is passed if they are equal.
+equal_to function compares the existing packet header structure to the pointer of the one that is passed. 0 returned if the values are not equal and 1 is passed if they are equal.
 
-
+### Module Header
     struct module_header {
         int mode;
         uint16_t mod_num;
@@ -93,6 +93,19 @@ equal_to function compares the exisiting packet header structure to the pointer 
         int equal_to(module_header *mod_head);
     }
 
+Module header contains information to allow for holding and passing module header information between threads
+
+        int copy_to(module_header* mod_head);
+copy_to function copies all relevant information from the current instance of module_header to the pointer of the new packet header that is passed.
+        
+        int clear();
+clear() function clears all values of the packet header
+
+        std::string toString();
+toString() returns a string representation of the packet header structure.
+
+        int equal_to(module_header* mod_head);
+equal_to function compares the existing packet header structure to the pointer of the one that is passed. 0 returned if the values are not equal and 1 is passed if they are equal.
 
 
 ### Input Buffer Structure
@@ -103,17 +116,23 @@ equal_to function compares the exisiting packet header structure to the pointer 
         int INTSIG;
     } HSD_input_block_header_t;
 
+Input block header tracks all header information for the block. The pkt_head array contains all header information for imaging stored in the input block. The data_block_size tracks the number of images current in the block. Ideally it would be full of images before it is passed to the compute thread but there might be instances where it is not necessarily full. Finally we have the INTSIG, which is the interrupt signal that is sent by user and this allows for closing of the compute thread gracefully.
+
     typedef struct HSD_input_block {
         HSD_input_block_header_t header;
         HSD_input_header_cache_alignment padding;       // Maintain cache alignment
         char data_block[INPUTBLOCKSIZE*sizeof(char)];   //define input buffer
     } HSD_input_block_t;
 
+The input block stores all the main information that needs to be passed on to the compute thread. It contains the header for this respective block. There is also the main data_block which contains all of the images from all of the packets. Finally there is a cache_alignment padding to allow for the data acquisition data blocks to run as smooth and quickly as possible.
+
     typedef struct HSD_input_databuf {
         hashpipe_databuf_t header;
         HSD_input_header_cache_alignment padding;   // Maintain chache alignment
         HSD_input_block_t block[N_INPUT_BLOCKS];
     } HSD_input_databuf_t;
+
+The input buffer contains and stores all of the data blocks with additional padding. It also contains header information for data buffer which is defined by the hashpipe framework.
 
 ### Output Buffer Structure
     typedef struct HSD_output_block_header {
@@ -126,6 +145,8 @@ equal_to function compares the exisiting packet header structure to the pointer 
 
         int INTSIG;
     } HSD_output_block_header_t;
+
+The output header contains header information for both streams of data. The output buffer allows for the header information of module imaging data and coincidence or single packet header information. They also contains the block size which determines the number of data that are within each data product stream. More streams could be added to accommodate for different types of types of data. Lastly INTSIG is passed to know when an interrupt signal is passed by the user and allows for the closing of the output thread gracefully.
 
     typedef struct HSD_output_block {
         HSD_output_block_header_t header;
