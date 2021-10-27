@@ -162,3 +162,5 @@ The input block contains all the main information that needs to be passed on to 
         HSD_output_header_cache_alignment padding;
         HSD_output_block_t block[N_OUTPUT_BLOCKS];
     } HSD_output_databuf_t;
+
+The output buffer contains and stores all of the data blocks with additional padding. It also contains header information for data buffer which is defined by the hashpipe framework.
