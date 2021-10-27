@@ -92,14 +92,13 @@ To install you will want to get the package and install it.  You can also start 
 
 ## Installing Python and Python libraries
 or intall conda environment 
-The python version should be 3.6.9.
 There are only 2 python libraries needed to communicate with redis and influxdb through the following
 
     sudo install pip
     pip install redis
     pip install influxdb
     pip install pyserial
-    
+ The python version should be 3.6.9.   
 
 ## Installing C libraries
 
