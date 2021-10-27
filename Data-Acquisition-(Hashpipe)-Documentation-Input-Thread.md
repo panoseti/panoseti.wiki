@@ -7,3 +7,5 @@ The purpose of the input thread is mainly gather information from the network an
 Check_acqmode checks the acquisition mode that is coming off the network. This helps to prevent the issue for when packets that are not recognizable issues 
 
     void get_header(unsigned char* pkt_data, int i, HSD_input_block_header_t* block_header)
+
+get_header function strips the head from the packet data stream and write that information into the input block header in its correct format.
