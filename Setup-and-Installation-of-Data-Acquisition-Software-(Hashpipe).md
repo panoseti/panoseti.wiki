@@ -96,6 +96,7 @@ There are only 2 python libraries needed to communicate with redis and influxdb 
     sudo install pip
     pip install redis
     pip install influxdb
+    pip install serial
 
 ## Installing C libraries
 
