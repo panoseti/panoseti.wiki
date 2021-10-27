@@ -26,7 +26,11 @@ Once autoconf, automake, and libtool are installed properly, navigate into the h
     make
     sudo make install
 
-Instead of ”sudo make install”, you can also run ”make staging”, which will perform a local install to a directory named ”staging” under the ”src” subdirectory. Installation of rb-hashpipe or ruby-hashpipe,  which is a collection of ruby script used to monitor hashpipe,  is  recommended  but  not  required.   This  is  highly  recommended  if  you  are  planning  to change the source code to ensure that you are getting the correct behavior once the code has been changed.  To install follow the following step
+Note that sometime if hashpipe is unable to compile and install, it could be due to all warnings being treated as errors during compilation. To fix this issue you can attempt to comment out -Werror within the hashpipe make file to compile and install successfully.
+
+Instead of ”sudo make install”, you can also run ”make staging”, which will perform a local install to a directory named ”staging” under the ”src” subdirectory. 
+
+Installation of rb-hashpipe or ruby-hashpipe,  which is a collection of ruby script used to monitor hashpipe,  is  recommended  but  not  required.   This  is  highly  recommended  if  you  are  planning  to change the source code to ensure that you are getting the correct behavior once the code has been changed.  To install follow the following step
 
     ### download rb-hashpipe
     git clone https://github.com/david-macmahon/rb-hashpipe.git
