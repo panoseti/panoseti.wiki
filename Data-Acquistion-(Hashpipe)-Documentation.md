@@ -1,6 +1,6 @@
 Data Acquisition is done using the Hashpipe framework 
 
-## [Installation](https://github.com/panoseti/panoseti/wiki/Setup-and-Installation-of-Data-Acquisition-Software-(Hashpipe))
+## [Installation Manual](https://github.com/panoseti/panoseti/wiki/Setup-and-Installation-of-Data-Acquisition-Software-(Hashpipe))
 
 ## [Data Buffer](https://github.com/panoseti/panoseti/wiki/Data-Acquistion-(Hashpipe)-Documentation-Data-Buffer)
 
