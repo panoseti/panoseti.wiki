@@ -124,7 +124,7 @@ Input block header tracks all header information for the block. The pkt_head arr
         char data_block[INPUTBLOCKSIZE*sizeof(char)];   //define input buffer
     } HSD_input_block_t;
 
-The input block stores all the main information that needs to be passed on to the compute thread. It contains the header for this respective block. There is also the main data_block which contains all of the images from all of the packets. Finally there is a cache_alignment padding to allow for the data acquisition data blocks to run as smooth and quickly as possible.
+The input block contains all the main information that needs to be passed on to the compute thread. It contains the header for the respective block. There is also the main data_block which contains all of the images from all of the packets. Finally there is a cache_alignment padding to allow for the data acquisition data blocks to run as smooth and quickly as possible.
 
     typedef struct HSD_input_databuf {
         hashpipe_databuf_t header;
@@ -154,6 +154,8 @@ The output header contains header information for both streams of data. The outp
         char stream_block[OUTPUTBLOCKSIZE*sizeof(char)];
         char coinc_block[OUTPUTCOICBLOCKSIZE*sizeof(char)];
     } HSD_output_block_t;
+
+The input block contains all the main information that needs to be passed on to the output thread. It contains the header for the respective block. There is also the stream_block which contains all of the images from modules and is meant for high cadence data such as that of imaging data. There is aalso a coinc_block which contains all single quabo images for "slower" data rates in which we are able to identify interesting or important images that needs to be stored sparately. This is also where Pulse Height packets are passed through to output thread. Finally there is a cache_alignment padding to allow for the data acquisition data blocks to run as smooth and quickly as possible.
 
     typedef struct HSD_output_databuf {
         hashpipe_databuf_t header;
