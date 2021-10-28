@@ -1,4 +1,4 @@
-# Output Thread (HSD_output_thread.c)
+Source: [HSD_output_thread.c](https://github.com/panoseti/panoseti/blob/master/daq/HSD_output_thread.c)
 
     struct PF {
         DATA_PRODUCT dataProduct;
@@ -7,7 +7,11 @@
         PF(const char *dirName, const char *fileName);
     };
 
-PF(Panoseti files) structure contains all of the necessary file information for a given panoseti file. Panoseti files follow the file format as described in the [file format page](https://github.com/panoseti/panoseti/wiki/Data-file-format). The FP structure holds the data_product associated with this file pointer which allows user to determine the data product that needs to be written to the associated file. This check should always be made to ensure the correct type of data is written to the specified file. 
+The PF (Panoseti files) structure contains information for a given panoseti file.
+Panoseti files follow the file format as described in the [file format page](wiki/Data-file-format). 
+The PF structure holds the data_product associated with this file pointer,
+which allows user to determine the data product that needs to be written to the associated file.
+This check should always be made to ensure the correct type of data is written to the specified file. 
 
     struct FILE_PTRS{
         DIRNAME_INFO dir_info;
@@ -18,7 +22,11 @@ PF(Panoseti files) structure contains all of the necessary file information for 
         void new_dp_file(DATA_PRODUCT dp, const char *diskDir, const char *file_mode);
     };
 
-FILE_PTRS structure contains all of the necessary file pointers for a specified module. Each module should have a file created for all module dependent data product. Currently all data products created are dynamic meta(dynamicMeta), 16 bit imaging data(bit16Img), 8 bit imaging data(bit8Img), and pulse height data(PHImg). Any additional data products added should have their associated file pointer with their respective names as show above.
+FILE_PTRS structure contains all of the necessary file pointers for a specified module.
+Each module should have a file created for all module dependent data product.
+Currently all data products created are dynamic meta(dynamicMeta), 16 bit imaging data(bit16Img),
+8 bit imaging data(bit8Img), and pulse height data(PHImg).
+Any additional data products added should have their associated file pointer with their respective names as show above.
 
     FILE_PTRS *data_file_init(const char *diskDir, int dome, int module);
 
@@ -26,7 +34,8 @@ Initialize the file pointer object given a specific dome and module number
 
     int write_img_header_file(FILE *fileToWrite, HSD_output_block_header_t *dataHeader, int blockIndex);
 
-Write the image header to the file pointer given. This grabs the header of the img_block of the output block header at the block index.
+Write the image header to the file pointer given.
+This grabs the header of the img_block of the output block header at the block index.
 
     int write_module_img_file(HSD_output_block_t *dataBlock, int blockIndex);
 
@@ -34,7 +43,8 @@ Write the module image from the data block at the given block index.
 
     int write_coinc_header_file(FILE *fileToWrite, HSD_output_block_header_t *dataHeader, int blockIndex);
 
-Write the coincidence(single quabo image) image to the file pointer specificed. This grabs the header of the coinc_block of the output block header at the block index.
+Write the coincidence(single quabo image) image to the file pointer specificed.
+This grabs the header of the coinc_block of the output block header at the block index.
 
     int write_module_coinc_file(HSD_output_block_t *dataBlock, int blockIndex);
 
