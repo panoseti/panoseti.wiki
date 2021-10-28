@@ -37,7 +37,7 @@ Low-level interfaces:
 
 ## Data recorder
 * [Setting up a data recorder](wiki/Data-recorder:-setup-and-installation)
-* [Data buffer](wiki/Data-recorder:-data-buffer-structure)
+* [Data buffer structure](wiki/Data-recorder:-data-buffer-structure)
 * [Input thread](wiki/Data-recorder:-input-thread)
 * [Compute thread](wiki/Data-recorder:-compute-thread)
 * [Output thread](wiki/Data-recorder:-output-thread)
