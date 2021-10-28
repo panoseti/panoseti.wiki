@@ -1,4 +1,4 @@
-# Compute Thread (HSD_compute_thread.c)
+Source: [HSD_compute_thread.c](https://github.com/panoseti/panoseti/blob/master/daq/HSD_compute_thread.c)
 
     /**
      * The module ID structure that is used to store a lot of the information regarding the current pair of module.
@@ -17,7 +17,11 @@
         int equal_to(module_data *mod_data);
     } module_data_t;
 
-The module data is a structure which allows for the compute thread to hold module information to be manipulated. Any preprocessing step can use the module data and the amount of module data that is stored can be edited within the compute thread. This module data is not meant to hold a large amount of information, and any large amount of data that needs to be passed between processes should use the data buffers provided within the hashpipe framework. The data buffers in the hashpipe framework is better optimized.
+The module data is a structure which allows for the compute thread to hold module information to be manipulated.
+Any preprocessing step can use the module data and the amount of module data that is stored can be edited within the compute thread.
+This module data is not meant to hold a large amount of information,
+and any large amount of data that needs to be passed between processes should use the data buffers provided within the hashpipe framework.
+The data buffers in the hashpipe framework is better optimized.
 
     void write_img_to_out_buffer(module_data_t* mod_data, HSD_output_block_t* out_block);
 
