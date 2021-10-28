@@ -35,7 +35,12 @@ Low-level interfaces:
 * [Quabo command-line interface](wiki/Quabo-command-line-interface)
 * [Controlling the DLI power supply](DLI-power-supply)
 
-[Setting up a data recorder](wiki/Setup-and-Installation-of-daq)
+## Data recorder
+* [Setting up a data recorder](wiki/Data-recorder:-setup-and-installation)
+* [Data buffer](wiki/Data-recorder:-data-buffer-structure)
+* [Input thread](wiki/Data-recorder:-input-thread)
+* [Compute thread](wiki/Data-recorder:-compute-thread)
+* [Output thread](wiki/Data-recorder:-output-thread)
 
 ## Data files
 * [File format](wiki/Data-file-format)
