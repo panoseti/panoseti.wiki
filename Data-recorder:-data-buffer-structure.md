@@ -1,4 +1,4 @@
-# Data Buffer Structure (HSD_databuf.h)
+Source: [HSD_databuf.h](blob/master/daq/HSD_output_thread.c)
 
 Data buffer consists of the input and output circular buffers. These buffers passes information between the input, compute, and output threads in specified format and data structures. Circular buffers are created through a creation of series of buffer blocks with indexing to allow for blocks to be reused constantly. When the all the blocks within a buffer is full, the threads will stall and data coming from the network could be potentially missed. Buffers are stored within the system ram so blocks could be added up to the amount of ram on the machine. Constants for the buffers are defined at the top of the file and should be changed and compiled. Buffer size should not be changed dynamically as they are created as semaphore arrays. This means that when you are recompiling a new version with different size data buffers you should remove the pervious semaphore arrays to prevent errors. 
 
