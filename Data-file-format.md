@@ -79,11 +79,12 @@ See [pff_test.py](https://github.com/panoseti/panoseti/blob/master/util/pff_test
 
 ## Docs on other formats
 
-FITS docs:
-[short](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/quick/),
-[long](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/c/c_user/cfitsio.html),
-[cookbook](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/cexamples/cookbook.c),
-[PDF](https://www.astro.louisville.edu/software/xmccd/archive/xmccd-4.1/xmccd-4.1e/docs/cfitsio/cfitsio.pdf)
+FITS:
+* [short](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/quick/)
+* [long](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/c/c_user/cfitsio.html)
+* [cookbook](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/cexamples/cookbook.c)
+* [PDF](https://www.astro.louisville.edu/software/xmccd/archive/xmccd-4.1/xmccd-4.1e/docs/cfitsio/cfitsio.pdf)
+* [keywords](https://heasarc.gsfc.nasa.gov/docs/fcg/standard_dict.html)
 
 [HDF5](https://support.hdfgroup.org/HDF5/doc/RM/RM_H5Front.html#LowLevelAPIs)
 
