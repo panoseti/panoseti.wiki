@@ -26,7 +26,7 @@ Once autoconf, automake, and libtool are installed properly, navigate into the h
     make
     sudo make install
 
-Note that sometime if hashpipe is unable to compile and install, it could be due to all warnings being treated as errors during compilation. To fix this issue you can attempt to comment out -Werror within the hashpipe make file to compile and install successfully.
+**Note** Sometime if hashpipe is unable to compile and install, it could be due to all warnings being treated as errors during compilation. To fix this issue you can attempt to comment out -Werror within the hashpipe make file to compile and install successfully.
 
 Instead of ”sudo make install”, you can also run ”make staging”, which will perform a local install to a directory named ”staging” under the ”src” subdirectory. 
 
