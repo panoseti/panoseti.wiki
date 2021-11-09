@@ -9,7 +9,7 @@ source:  https://casper.ssl.berkeley.edu/wiki/HASHPIPE
 
 First clone the git repository to a local directory.  The home directory is recommend.
 
-    git clone http://astro.berkeley.edu/∼davidm/hashpipe.git
+    git clone http://astro.berkeley.edu/~davidm/hashpipe.git
 
 This is written by David Macmahon from UC Berkeley.  To build the code from above autoconf, automake, and libtool installed.  This can be installed simply by running the following commands.
 
