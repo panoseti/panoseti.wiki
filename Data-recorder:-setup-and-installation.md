@@ -176,3 +176,9 @@ If you can see a similar output below everything is working.
     starting thread 'HSD_net_thread' with databufs 0 and 1
 
     ---------------Running Input Thread-----------------
+
+## Notes
+
+Some scripts such as the GPS receiver might need certain permissions to access certain ports like for USB. To solve this issue you will need to add the user to the dialout group
+
+    sudo usermod -a -G dialout $USER
