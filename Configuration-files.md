@@ -19,11 +19,11 @@ Example:
 ```
 {
     "name": "Lick",
-
+    "comment": "Example config file",
     "ups": {
         "url": "http://admin:1234@192.168.0.100",
         "quabo_socket": 4
-    }
+    },
     "domes": [
         {
             "obslat": 10.3,     // lat/long/alt in WGS84 coordinate system
