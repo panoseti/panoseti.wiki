@@ -33,7 +33,7 @@ Proposal for new system:
 Low-level interfaces:
 * [Quabo device driver](wiki/Quabo-device-driver)
 * [Quabo command-line interface](wiki/Quabo-command-line-interface)
-* [Controlling the DLI power supply](DLI-power-supply)
+* [Controlling the DLI power supply](Controlling-quabo-power)
 
 ## Data recorder
 * [Setting up a data recorder](wiki/Data-recorder:-setup-and-installation)
