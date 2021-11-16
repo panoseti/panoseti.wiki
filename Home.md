@@ -30,7 +30,8 @@ Proposal for new system:
 * [PanoSETI control system](wiki/Panoseti-control-system)
 
 Low-level interfaces:
-* [Quabo device driver](wiki/Quabo-device-driver)
+* [Panoseti TFTP](wiki/Panoseti-tftp): API for booting quabos
+* [Quabo device driver](wiki/Quabo-device-driver): API for controlling booted quabos
 * [Quabo command-line interface](wiki/Quabo-command-line-interface)
 * [Controlling the DLI power supply](Controlling-quabo-power)
 
