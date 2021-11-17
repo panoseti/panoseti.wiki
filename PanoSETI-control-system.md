@@ -2,13 +2,13 @@ This is a proposal for a high-level interface for controlling a PanoSETI telesco
 A telescope consists of:
 * One or more domes, each with one or more modules.
 * One or more data recorder computers.
-* A head node (which is where the control commands are run).
+* A head node (where control scripts are run).
 
 This is based on the Matlab-based system developed by Jerome.
 Goals of the new version:
 
 * Easy to use, even for complex configurations (e.g. lots of modules and data recorders).
-* All configuration info is in [JSON config files](wiki:Configuratin-files) (not source code).
+* All configuration info is in [JSON config files](wiki:Configuratin-files), not source code.
 * Written in Python (open source, more widely used than Matlab).
 * Runs on Linux, on the command line.
 * Everything is scriptable (even the top-level commands).
@@ -17,7 +17,7 @@ Goals of the new version:
 
 To do an observing run:
 1. Turn on Quabo power: ``power.py on``
-1. Configure the Quabos: ``config.py`` (see below).
+1. Boot the Quabos: ``config.py --reboot`` (see below).
 1. Start/stop recording data: ``start.py`` (see below).
 1. Turn off Quabo power: ``power.py off``
 
@@ -27,26 +27,24 @@ Steps 2 and 3 can be repeated as needed.
 
 This script configures Quabos.  Options:
 
-``--show``: show list of domes/modules/quabos.  Items are numbered 0,1,... .
+``--show``: show list of domes/modules/quabos.  Domes and modules are numbered 0,1,... .
 These numbers are used to identify them in the options below.
 
 ``--reboot``: reboot selected quabos.
 
 ``--loads``: load silver firmware in selected quabos
 
-``--loadg``: load gold firmware in selected quabos
-
 ``--dome N``: select quabos in given dome
 
 ``--module N``: select quabos in given module
 
-``--quabo N``: select given quabo
+``--quabo ip_addr``: select quabo with given IP address
 
 Notes:
 To boot the quabos in a module,
 boot quabo 0 first,
 wait for it to come up, then boot quabo 1, etc.
-A quabo is up if it echoes a command packet.
+(A quabo is up if it echoes a command packet or transmits housekeeping packets.)
 This ordering is needed because of the way clock is distributed.
 
 This might take a while, so if there are lots of modules
