@@ -1,4 +1,4 @@
-[qc.py](https://github.com/panoseti/panoseti/blob/master/util/qc.py) is a command-line interface
+[qc.py](https://github.com/panoseti/panoseti/blob/master/control/qc.py) is a command-line interface
 to [the Quabo device driver](wiki/Quabo-device-driver).
 It can be used in two ways: interactive and non-interactive.
 
@@ -27,6 +27,7 @@ You will then be prompted to enter a command:
     "SHC_NEW" to close shutter with new firmware(> V11.1),
     "LF0" to select Led Flasher0 on mobo with new firmware(>= V11.8)
     "LF1" to select Led Flasher1 on mobo with new firmware(>= V11.8)
+    "HK": read a housekeeping packet
     or "q" to quit
 
 ## Non-interactive mode
