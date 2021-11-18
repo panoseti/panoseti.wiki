@@ -34,21 +34,13 @@ These numbers are used to identify them in the options below.
 
 ``--loads``: load silver firmware in selected quabos
 
+``--get_uids``: get quabo UIDs and write to quabo_uids.json
+
 ``--dome N``: select quabos in given dome
 
 ``--module N``: select quabos in given module
 
-``--quabo ip_addr``: select quabo with given IP address
-
-Notes:
-To boot the quabos in a module,
-boot quabo 0 first,
-wait for it to come up, then boot quabo 1, etc.
-(A quabo is up if it echoes a command packet or transmits housekeeping packets.)
-This ordering is needed because of the way clock is distributed.
-
-This might take a while, so if there are lots of modules
-it should be done in parallel.
+``--quabo N``: select quabo N (0..3)
 
 ## start.py
 
