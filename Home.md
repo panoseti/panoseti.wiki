@@ -26,7 +26,7 @@ The current system:
 
 Proposal for new system:
 
-* [Data recording architecture](wiki/Daq-architecture)
+* [Data acquisition architecture](wiki/Daq-architecture)
 * [Configuration files](wiki/Configuration-files)
 * [PanoSETI control system](wiki/Panoseti-control-system)
 
