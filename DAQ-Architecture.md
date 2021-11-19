@@ -1,8 +1,9 @@
-This document summarizes the data acquisition system.
+This document summarizes the data acquisition (DAQ) system.
 
 # Computers
 
 There is a single **head node**.
+The operator (the person doing observing) logs into this (using SSH) and types commands.
 It hosts the Redis and Influx database,
 and the programs that populate them.
 It has a copy of the PanoSETI repo,
@@ -14,13 +15,14 @@ If there are multiple domes, data from corresponding modules is
 sent to the same DAQ node to allow coincidence testing.
 Each DAQ node has a copy of "DAQ software" which includes
 the Hashpipe-based DAQ program, and one or two control scripts.
+The operator doesn't normally log into the DAQ nodes.
 
 The nodes all run Linux.
 The DAQ nodes don't need a desktop or gcc tools.
 
 The nodes don't share file systems.
-The only way to move files is rysnc or scp.
-The only way to run programs is ssh.
+The only way to move files between nodes is rysnc or scp.
+The only way to run programs on a remote node is ssh.
 
 # Distributing DAQ software
 
@@ -29,41 +31,52 @@ the head node to the DAQ nodes.
 When there is an update to the software,
 compile it on the head node and run this script.
 
-# A recording run
+# Anatomy of a recording run
 
 A recording run has four parts: start, monitor, stop, and collect.
 
 ## Start
+
+A run is started using the **power.py**, **config.py**, and **start.py** scripts.
+These do the following steps:
+
 * Power up the quabos if needed.
 * Boot quabos if needed
 * Set DAQ mode in the quabos: tell them what data to generate.
 * Set DAQ target in the quabos: tell them the IP addr of the appropriate data recorder.
 * Use rsync to distribute configuration files to the DAQ nodes
-* Create a name for the run (the directory name where its files will end up).
-* Use ssh to run a script on each DAQ node that starts the DAQ program.
+* Create a name for the run (the directory name where its files are written); create the directory.
+* Run a program **daq_hk.py** (on the head node) to collect housekeeping and meta-data and write it to a file
+  in the output directory.
+  Record this PID of this process in a file.
+* Use ssh to run a script **start_daq.py** on each DAQ node that creates
+  the output directory and starts the DAQ program.
   The parameters include the name of the run.
+  The script records the PID of the DAQ process in a file.
 
 ## Monitor
 
-While a run is in progress you can monitor it by running a script on the head node.
-This in turn uses ssh to run a script on each DAQ node,
+While a run is in progress you can monitor it by running a script **daq_status.py** on the head node.
+This has options for getting various types of status.
+It in turn uses SSH to run a script **daq_status_aux.py** on each DAQ node,
 returning e.g. file sizes.
+In can also show current meta/HK data.
 
-We could have a fancier program that would copy all or part of data files
-from each DAQ node, so that we could show pictures of data.
+We could have a fancier program that copies all or part of data files
+from each DAQ node, and then show pictures of data.
 This would be done via a web interface using existing PHP code.
 
 ## Stop
 
-The script to stop a run does the following:
+To stop a run, run **stop_daq.py** on the head node.
 
-* Use ssh to run a script on each DAQ node that stops the DAQ program
+* Use SSH to run a script **stop_daq_aux.py** on each DAQ node that stops the DAQ program
  (by sending it a signal, and waiting for it to exit).
-* Stop the housekeeping recorder.
+* Stop the housekeeping recorder process.
 
 ## Collect
 
-The collect script copies all data files from the run directory
+The collect script **collect.py** copies all data files from the run directory
 on each DAQ node to the run directory on the head node.
 It optionally deletes the files on the DAQ nodes.
 
