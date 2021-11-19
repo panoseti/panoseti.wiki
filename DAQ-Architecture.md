@@ -7,7 +7,8 @@ The operator (the person doing observing) logs into this (using SSH) and types c
 It hosts the Redis and Influx database,
 and the programs that populate them.
 It has a copy of the PanoSETI repo,
-and a gcc environment for compiling C++.
+and a gcc environment for compiling C++,
+and the Hashpipe library.
 
 There are one or more **DAQ nodes**.
 Each DAQ node records data from some set of modules.
@@ -22,7 +23,7 @@ The DAQ nodes don't need a desktop or gcc tools.
 
 The nodes don't share file systems.
 The only way to move files between nodes is rysnc or scp.
-The only way to run programs on a remote node is ssh.
+The only way to run programs on a remote node is SSH.
 
 # Distributing DAQ software
 
@@ -49,7 +50,7 @@ These do the following steps:
 * Run a program **daq_hk.py** (on the head node) to collect housekeeping, GPS, White Rabbit, and other meta-data and write it to a file
   in the output directory.
   Record this PID of this process in a file.
-* Use ssh to run a script **start_daq.py** on each DAQ node that creates
+* Use SSH to run a script **start_daq.py** on each DAQ node that creates
   the output directory and starts the DAQ program.
   The parameters include the name of the run.
   The script records the PID of the DAQ process in a file.
@@ -65,6 +66,7 @@ In can also show current meta/HK data.
 We could have a fancier program that copies all or part of data files
 from each DAQ node, and then show pictures of data.
 This would be done via a web interface using existing PHP code.
+For this purpose, it would be desirable for the head node to be accessible from the outside Internet.
 
 ## Stop
 
