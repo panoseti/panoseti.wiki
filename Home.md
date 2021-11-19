@@ -2,7 +2,7 @@
 
 This wiki is for documentation of PanoSETI software above the board level,
 i.e.
-* The master node and data recorder nodes at observatories.
+* The head node and data acquisition nodes at observatories.
 * Back-end data storage and analysis.
 
 The target audience is PanoSETI software developers.
