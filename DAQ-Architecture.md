@@ -1,4 +1,4 @@
-This document summarizes the data acquisition (DAQ) system.
+This document summarizes proposed design the data acquisition (DAQ) system.
 
 # Computers
 
