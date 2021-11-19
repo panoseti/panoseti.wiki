@@ -46,7 +46,7 @@ These do the following steps:
 * Set DAQ target in the quabos: tell them the IP addr of the appropriate data recorder.
 * Use rsync to distribute configuration files to the DAQ nodes
 * Create a name for the run (the directory name where its files are written); create the directory.
-* Run a program **daq_hk.py** (on the head node) to collect housekeeping and meta-data and write it to a file
+* Run a program **daq_hk.py** (on the head node) to collect housekeeping, GPS, White Rabbit, and other meta-data and write it to a file
   in the output directory.
   Record this PID of this process in a file.
 * Use ssh to run a script **start_daq.py** on each DAQ node that creates
