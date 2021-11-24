@@ -44,6 +44,7 @@ Low-level interfaces:
     * [Input thread](wiki/Data-recorder:-input-thread)
     * [Compute thread](wiki/Data-recorder:-compute-thread)
     * [Output thread](wiki/Data-recorder:-output-thread)
+    * [Building and testing](wiki/Data-recorder:-build-and-test)
 
 ## Data files
 * [File format](wiki/Data-file-format)
