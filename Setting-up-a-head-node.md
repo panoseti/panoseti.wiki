@@ -1,0 +1,62 @@
+## Installing Redis
+Redis can be installed by running the following commands
+
+    sudo apt update
+    sudo apt install redis-server
+
+Because we are running on a linux machine we will need to make a change to the redis.conf file. Open the file using your preferred text editor
+
+    sudo vim /etc/redis/redis.conf
+
+Inside  the  file,  find  the  supervised  directive.   This  directive  allows  you  to  declare  an  init  system to manage Redis as a service, providing you with more control over its operation.  The supervided directive is set to no by default.
+
+Within /etc/redis/redis.conf
+
+    ...
+    # If you run Redis from upstart or systemd, Redis can interact with your
+    # supervision tree.  Options:
+    # supervised no - no supervision interaction
+    # supervised upstart - signal upstart by putting Redis into SIGSTOP mode
+    # supervised systemd - signal systemd by writing READY=1 to NOTIFYSOCKET
+    # supervised auto - detect upstart or systemd method based on
+    # UPSTARTJOB or NOTIFYSOCKET environment variables
+    # Note:  these supervision methods only signal ”process is ready.”
+    # They do not enable continuous liveness pings back to your supervisor.
+    supervised systemd
+    ...
+
+Lastly you want to test Redis to ensure that it is working.  You can do so by running
+
+    sudo systemctl status redis
+
+## Installing InfluxDB
+
+source:  https://docs.influxdata.com/influxdb/v1.7/introduction/installation/
+
+To install you will want to get the package and install it.  You can also start the service so that influx will initialize on startup
+
+    wget https://dl.influxdata.com/influxdbv/releases/influxdb1.8.3amd64.deb
+    sudo dpkg -i influxdb1.8.3amd64.deb
+    sudo service influxdb start
+    sudo systemctl unmask influxdb.service
+    sudo systemctl start influxdb
+
+## Installing Python and Python libraries
+or intall conda environment 
+There are only 2 python libraries needed to communicate with redis and influxdb through the following
+
+    sudo install pip
+    pip install redis
+    pip install influxdb
+    pip install pyserial
+ The python version should be 3.6.9.   
+
+## Installing C libraries
+
+### Hiredis Libraries
+source:https://github.com/redis/hiredis
+
+    sudo make 
+    sudo make install
+
+run sudo ldconfig after installation to cache the library
