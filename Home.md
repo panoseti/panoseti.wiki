@@ -37,7 +37,8 @@ Low-level interfaces:
 * [Controlling the DLI power supply](Controlling-quabo-power)
 
 ## Data recorder
-* [Setting up a data recorder](wiki/Data-recorder:-setup-and-installation)
+* [Setting up a head node](wiki/Head-note-setup)
+* [Setting up a DAQ node](wiki/Data-recorder:-setup-and-installation)
 * Hashpipe implementation notes
     * [Data buffer structure](wiki/Data-recorder:-data-buffer-structure)
     * [Input thread](wiki/Data-recorder:-input-thread)
