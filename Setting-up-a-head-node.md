@@ -1,4 +1,22 @@
-## Installing Redis
+This describes how to configure a head node.
+
+## Install Hashpipe
+
+This is described [here](wiki/Setting-up-a-daq-node)
+
+## Install the PanoSETI software
+
+Run
+
+    git clone https://github.com/panoseti/panoseti.git
+
+In the panoseti/ directory, run
+
+    git clone https://github.com/Tencent/rapidjson.git
+
+Then run make in panoseti/.
+
+## Install Redis
 Redis can be installed by running the following commands
 
     sudo apt update
@@ -29,7 +47,7 @@ Lastly you want to test Redis to ensure that it is working.  You can do so by ru
 
     sudo systemctl status redis
 
-## Installing InfluxDB
+## Install InfluxDB
 
 source:  https://docs.influxdata.com/influxdb/v1.7/introduction/installation/
 
@@ -41,9 +59,9 @@ To install you will want to get the package and install it.  You can also start 
     sudo systemctl unmask influxdb.service
     sudo systemctl start influxdb
 
-## Installing Python and Python libraries
-or intall conda environment 
-There are only 2 python libraries needed to communicate with redis and influxdb through the following
+## Install Python and Python libraries
+
+There are 2 python libraries needed to communicate with redis and influxdb
 
     sudo install pip
     pip install redis
@@ -51,7 +69,7 @@ There are only 2 python libraries needed to communicate with redis and influxdb 
     pip install pyserial
  The python version should be 3.6.9.   
 
-## Installing C libraries
+## Install C libraries
 
 ### Hiredis Libraries
 source:https://github.com/redis/hiredis
@@ -60,3 +78,10 @@ source:https://github.com/redis/hiredis
     sudo make install
 
 run sudo ldconfig after installation to cache the library
+
+## USB port permissions
+
+Some scripts such as the GPS receiver might need certain permissions to access certain ports like for USB.
+To solve this issue you will need to add the user to the dialout group
+
+    sudo usermod -a -G dialout $USER
