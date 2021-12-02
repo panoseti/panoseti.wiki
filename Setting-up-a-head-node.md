@@ -79,6 +79,13 @@ source:https://github.com/redis/hiredis
 
 run sudo ldconfig after installation to cache the library
 
+## Create SSH keys
+
+To communicate with DAQ nodes you'll need an SSH key pair.
+
+    cd .ssh
+    ssh-keygen -t ecdsa -b 521
+
 ## USB port permissions
 
 Some scripts such as the GPS receiver might need certain permissions to access certain ports like for USB.
