@@ -179,19 +179,30 @@ Example:
     "data_recorders": [
         {
             "ip_addr": "128.1.1.1.1",
-            "modules": "0-15"
+            "modules": "0-15",
+            "username": "u",
+            "dir": "d"
         },
         {
             "ip_addr": "128.1.1.1.2"
             "modules": "16-31"
+            "username": "u",
+            "dir": "d"
         },
-        {
-            "ip_addr": "128.1.1.1.3"
-            "modules": "32-47"
-        }
+        ...
     ],
 }
 ```
+
+**ip_addr**: the IP address of the node.
+
+**modules**: the range of modules that this node should handle.
+Each DAQ handles corresponding modules in all domes.
+If **modules** is "0-3", the node will handle the first 4 modules from all domes.
+
+**username**: the account on the node to use.
+
+**dir**: the directory (relative to ~username) in which to store files.
 
 ## Data products
 
