@@ -36,18 +36,10 @@ These numbers are used to identify them in the options below.
 
 ``--get_uids``: get quabo UIDs and write to quabo_uids.json
 
-``--dome N``: select quabos in given dome
-
-``--module N``: select quabos in given module
-
-``--quabo N``: select quabo N (0..3)
-
 ## start.py
 
 Start/stop producing data on selected quabos, and recording it.
 Options:
-
-``--dome``, ``--module``, ``--quabo``: same as above.
 
 ``--start``: start recording data
 
