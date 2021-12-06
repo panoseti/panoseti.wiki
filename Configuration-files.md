@@ -5,7 +5,7 @@ Proposed config files:
 * [Quabo Info](#quabo-info)
 * [Detector info](#detector-info)
 * [Quabo calibration](#quabo-calibration)
-* [Data recorders](#data-recorder)
+* [DAQ nodes](#daq-nodes)
 * [Data products](#data-products)
 
 ## Observatory config (obs_config.json)
