@@ -224,6 +224,7 @@ and what's done in software on the data recorders.
 Example:
 ```
 {
+    "run_type": "engineering",
     "image": {
         "frames_per_second": 50000,
         "bits_per_pixel": 16
@@ -239,3 +240,4 @@ Example:
 }
 
 ```
+run_type is **science**, **engineering**, or **calibration**.
