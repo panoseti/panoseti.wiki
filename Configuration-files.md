@@ -186,15 +186,15 @@ Example:
     "run_type": "engineering",
     "image": {
         "integration_time_usec": 20,
-        "counter_threshold": 3,
+        "pe_threshold": 3,
         "quabo_sample_size": 8,
-        "nsum": 64
-    },
-    "targeted": {
+        "nsum": 64,
+        "quabo_num": 0    // omit for all 4
     },
     "pulse_height": {
+        "pe_threshold": 3
     },
-    "software_pulse": {
+    "long_pulse": {
         "octaves": 16,
         "threshold_sigma": [
              x,x,x     // per octave
@@ -203,6 +203,7 @@ Example:
 }
 
 ```
+All elements are optional.
 Can have only one image element.
 Integration time must by multiple of 10??  Must divide 1000000.
 Image files are always 16 bit.
