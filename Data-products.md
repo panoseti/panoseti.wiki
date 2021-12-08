@@ -86,14 +86,3 @@
 ## all sky fish eye lens CCD camera  -   (to see clouds, airplanes, satellites). 
            archive sky image about once per second, with time/date stamp...
     the observatory usually has a camera like this - we could install one of our own, or use theirs...
-
-
-
-
-           
-
- 
-
-
-Attachments area
-Displaying TALKING PIANO - Can You Understand What the Piano Says and Sing?.
