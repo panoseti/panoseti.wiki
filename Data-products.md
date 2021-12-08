@@ -1,14 +1,20 @@
 ## image data:
 
-pkt_nsec: integer, nsec since last WR second (from quabo)
-pkt_sec: integer, 10 bits (from quabo)
-pkt_num: integer
-local_unix_time_sec: integer
-local_unix_time_usec: integer
+    pkt_nsec: integer, nsec since last WR second (from quabo)
+    pkt_sec: integer, 10 bits (from quabo)
+    pkt_num: integer
+    local_unix_time_sec: integer
+    local_unix_time_usec: integer
 
-1024 pixels, unsigned 16 bit
- (If quabo_num is specified, 256 pixel, unsigned 8 bit data)
-possibly sum of several raw frames
+    1024 pixels, unsigned 16 bit
+     (If quabo_num is specified, 256 pixel, unsigned 8 bit data)
+    possibly sum of several raw frames
+
+## pulse height data
+    time (same as image mode)
+    quabo_num: integer 0..3
+    pkt_num: integer
+    256 pixels, 16 bit signed
 
 ## long pulse
 
@@ -29,12 +35,6 @@ triggered by real search of 20 us high cadence data in octave steps, 90 degree p
      at different octaves and phases. 
       might be useful to cull this so we don't write all triggers to file. 
 
-
-## pulse height data
-    time (same as image mode)
-    quabo_num: integer 0..3
-    pkt_num: integer
-    256 pixels, 16 bit signed
 
 ## high cadence meta data (record every second) 
              voltages, currents, temperatures,  GPS time, WR time, NTP time
