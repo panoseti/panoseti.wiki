@@ -17,11 +17,17 @@ Goals of the new version:
 
 To do an observing run:
 1. Turn on Quabo power: ``power.py on``
-1. Boot the Quabos: ``config.py --reboot`` (see below).
-1. Start/stop recording data: ``start.py`` (see below).
+1. See which quabos are there: ``get_uids.py``
+1. Boot the Quabos: ``config.py --reboot``.
+1. Start/stop recording data: ``start.py``.
 1. Turn off Quabo power: ``power.py off``
 
 Steps 2 and 3 can be repeated as needed.
+
+## get_uids.py
+
+Get quabo UIDs and write to quabo_uids.json.
+This sees which quabos are present and working.
 
 ## config.py
 
@@ -30,11 +36,9 @@ This script configures Quabos.  Options:
 ``--show``: show list of domes/modules/quabos.  Domes and modules are numbered 0,1,... .
 These numbers are used to identify them in the options below.
 
-``--reboot``: reboot selected quabos.
+``--reboot``: reboot quabos.
 
-``--loads``: load silver firmware in selected quabos
-
-``--get_uids``: get quabo UIDs and write to quabo_uids.json
+``--loads``: load silver firmware in quabos
 
 ## start.py
 
