@@ -29,6 +29,7 @@ Proposal for new system:
 * [Data acquisition architecture](wiki/Daq-architecture)
 * [Configuration files](wiki/Configuration-files)
 * [PanoSETI control system](wiki/Panoseti-control-system)
+* [Data products](wiki/Data-products)
 
 Low-level interfaces:
 * [Panoseti TFTP](wiki/Panoseti-tftp): API for booting quabos
