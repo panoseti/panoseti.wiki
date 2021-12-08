@@ -185,8 +185,12 @@ Example:
 {
     "run_type": "engineering",
     "image": {
-        "frames_per_second": 50000,
-        "bits_per_pixel": 16
+        "integration_time_usec": 20,
+        "counter_threshold": 3,
+        "quabo_sample_size": 8,
+        "nsum": 64
+    },
+    "targeted": {
     },
     "pulse_height": {
     },
@@ -199,6 +203,9 @@ Example:
 }
 
 ```
+Can have only one image element.
+Integration time must by multiple of 10??  Must divide 1000000.
+Image files are always 16 bit.
 run_type is **science**, **engineering**, or **calibration**.
 
 ## Quabo UIDs (quabo_uids.json)
