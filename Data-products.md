@@ -1,36 +1,22 @@
-## 8 bit raw image data: 
+## image data:
 
-             1024 pixels from dome A module
-             1024 pixels from corresponding dome B module 
-                  time stamp  (start of integration)
-                  module number
-                  integration time
-                  threshold used for photon counting in A
+pkt_nsec: integer, nsec since last WR second (from quabo)
+pkt_sec: integer, 10 bits (from quabo)
+pkt_num: integer
+local_unix_time_sec: integer
+local_unix_time_usec: integer
 
-## 16 bit raw image data:
+1024 pixels, unsigned 16 bit
+ (If quabo_num is specified, 256 pixel, unsigned 8 bit data)
+possibly sum of several raw frames
 
-             1024 pixels from dome A module
-             1024 pixels from corresponding dome B module 
-              time stamp
-              module number
-              threshold used for photon counting in A
-              threshold used for photon counting in B
+## long pulse
 
-## 16 bit sum of several image frames:
+TO BE DETERMINED
 
-         eg: when we add 64  20us frames together to get a 1.28 ms frame
+would be nice to write recent history of 20us frames
 
-             1024 pixels from dome A module
-             1024 pixels from corresponding dome B module 
-                  time stamp  (start of integration)
-                   module number
-                   threshold used for photon counting in A
-                   threshold used for photon counting in B
-                   number of images added together
-
-## triggered image data: 
-
-         triggered by real search of 20 us high cadence data in octave steps, 90 degree phases..
+triggered by real search of 20 us high cadence data in octave steps, 90 degree phases..
            
        we need to store meta data that described the trigger:  
       (what octave and phase, what time, SNRa, SNRb, thresholdA, thresholdB, meanA, meanB) 
@@ -44,28 +30,11 @@
       might be useful to cull this so we don't write all triggers to file. 
 
 
-## pulse height data  (all pulse height data is 16 bit) 
-         1024 pixels from dome A module
-         1024 pixels from corresponding dome B module 
-                   time stamp  
-                   module number
-                   threshold used for pulse height trigger in A
-                   threshold used for pulse height trigger in B
-         
-
-## very high cadence targetted imaging data
-
-              (when we want to record images at very high cadence (10 or 20 us), and we know where the source is on the sky,  
-                we only have to write 256 pixels from two modules, one module in each dome)
-  
-               256 pixels from dome A module, (1 byte per pixel) 
-               256 pixels from corresponding dome B module  (1 byte per pixel)
-                   time stamp  
-                   module number
-                   quabo number  
-                   threshold used for photon counting in A
-                   threshold used for photon counting in B
-
+## pulse height data
+    time (same as image mode)
+    quabo_num: integer 0..3
+    pkt_num: integer
+    256 pixels, 16 bit signed
 
 ## high cadence meta data (record every second) 
              voltages, currents, temperatures,  GPS time, WR time, NTP time
