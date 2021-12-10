@@ -2,15 +2,21 @@
 ## Commands
 
 To do an observing run:
+
+Setup:
 1. Turn on Quabo power: ``power.py on``
 1. See which quabos are there: ``get_uids.py``
 1. Boot the Quabos: ``config.py --reboot``.
+
+For each run (repeat as needed; edit config files as needed):
+
 1. Start recording data: ``start.py``.
 1. Show recording status: ``status.py``
 1. Stop recording: ``stop.py``
-1. Turn off Quabo power: ``power.py off``
 
-Steps 4-6 can be repeated as needed.
+Shut down:
+
+1. Turn off Quabo power: ``power.py off``
 
 ## get_uids.py
 
