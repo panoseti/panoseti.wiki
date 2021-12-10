@@ -5,10 +5,12 @@ To do an observing run:
 1. Turn on Quabo power: ``power.py on``
 1. See which quabos are there: ``get_uids.py``
 1. Boot the Quabos: ``config.py --reboot``.
-1. Start/stop recording data: ``start.py``.
+1. Start recording data: ``start.py``.
+1. Show recording status: ``status.py``
+1. Stop recording: ``stop.py``
 1. Turn off Quabo power: ``power.py off``
 
-Steps 2 and 3 can be repeated as needed.
+Steps 4-6 can be repeated as needed.
 
 ## get_uids.py
 
@@ -28,14 +30,19 @@ These numbers are used to identify them in the options below.
 
 ## start.py
 
-Start/stop producing data on selected quabos, and recording it.
+Start producing data on selected quabos, and recording it.
+
 Options:
 
-``--start``: start recording data
+--no_record    set up for recording, but don't record (for Hashpipe debugging)
 
-``--stop``: stop recording data
+## status.py
 
-``--status``: if recording in progress, show status (e.g. disk space left)
+Show status of current recording (e.g. disk space left)
+
+## stop.py
+
+Stop current recording and collect data files on head node.
 
 ## Implementation notes
 
