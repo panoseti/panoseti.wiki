@@ -37,8 +37,7 @@ triggered by real search of 20 us high cadence data in octave steps, 90 degree p
 
 
 ## high cadence meta data (record every second) 
-             voltages, currents, temperatures,  GPS time, WR time, NTP time
-                see long list of meta data in my software description doc attached. 
+     voltages, currents, temperatures,  GPS time, WR time, NTP time
                 thresholds used (important if dynamic thresholds)
                 
 ## low cadence meta data  (once per night ?) 
