@@ -29,7 +29,7 @@ Proposal for new system:
 * [Overview](wiki/daq-system-overview)
 * [Head and DAQ nodes](wiki/Daq-architecture)
 * [Configuration files](wiki/Configuration-files)
-* [Scripts](wiki/Panoseti-control-system)
+* [Scripts](wiki/control-scripts)
 * [Data products](wiki/Data-products)
 
 Low-level interfaces:
