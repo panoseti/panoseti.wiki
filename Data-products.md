@@ -149,6 +149,9 @@ Example
 }
 ```
 ## White Rabbit Switch Data
+
+In future we would like to add some sort of way to allow for specifying the difference between different white rabbit switches, such as grand master, master, or slave.
+
 Example
 ```
 {
