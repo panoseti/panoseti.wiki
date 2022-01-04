@@ -4,7 +4,7 @@ Proposed config files:
 * [Quabo Info](#quabo-info-quabo_infojson)
 * [Detector info](#detector-info-detector_infojson)
 * [Quabo calibration](#quabo-calibration-quabo_calibrationjson)
-* [DAQ nodes](#daq-nodes-daq_configjson)
+* [DAQ config](#daq-config-daq_configjson)
 * [Data products](#data-products-data_configjson)
 * [Quabo UIDs](#quabo-uids-quabo_uidsjson)
 
@@ -135,7 +135,7 @@ Example:
 ]
 ```
 
-## DAQ nodes (daq_config.json)
+## DAQ config (daq_config.json)
 
 This describes the set of DAQ nodes at an observatory,
 and the range of modules that each one should handle.
@@ -145,8 +145,9 @@ the node will handle corresponding modules from all domes.
 Example:
 ```
 {
-    "username": "u",
-    "data_dir": "d"
+    "head_node_data_dir": "~/data",
+    "daq_node_username": "u",
+    "daq_node_data_dir": "d"
     "daq_nodes": [
         {
             "ip_addr": "128.1.1.1.1",
