@@ -12,7 +12,7 @@ how to use them, and how they're implemented.
 ## Hardware and firmware documentation
 
 * [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf): theory of operations of the PanoSETI sensors.
-* [Quabo Packet Interface](https://docs.google.com/document/d/1BZGtSek-2-bnVWhOg8FnUwdptKIEc91L/edit): Network protocol for talking to Quabos.
+* [Quabo Packet Interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface_rev5.pdf): Network protocol for talking to Quabos.
 * [Pano Meta-Data](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Pano_metadata): formats of various config files.
 
 Other documents are on
