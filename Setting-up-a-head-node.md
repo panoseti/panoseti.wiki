@@ -92,3 +92,10 @@ Some scripts such as the GPS receiver might need certain permissions to access c
 To solve this issue you will need to add the user to the dialout group
 
     sudo usermod -a -G dialout $USER
+
+## White Rabbit software
+
+You need to install some binary libraries (apt-get)
+and Python libraries (pip3).
+Instructions are
+[here](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_SNMP_User_Manual_V1.1.pdf).
