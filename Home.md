@@ -12,7 +12,6 @@ how to use them, and how they're implemented.
 ## Hardware and firmware documentation
 
 * [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf): theory of operations of the PanoSETI sensors.
-* [Quabo Packet Interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface_rev5.pdf): Network protocol for talking to Quabos.
 * [Pano Meta-Data](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Pano_metadata): formats of various config files.
 
 Other documents are on
@@ -33,7 +32,8 @@ Proposal for new system:
 * [Data products](wiki/Data-products)
 
 Low-level interfaces:
-* [Panoseti TFTP](wiki/Panoseti-tftp): API for booting quabos
+* [Quabo Packet Interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface_rev5.pdf): Network protocol for talking to Quabos.
+* [Quabo TFTP interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_TFTP_PythonPackage_User_Manual_V1.0.1.pdf): API for booting quabos
 * [Quabo device driver](wiki/Quabo-device-driver): API for controlling booted quabos
 * [Quabo command-line interface](wiki/Quabo-command-line-interface)
 * [Controlling the DLI power supply](Controlling-quabo-power)
