@@ -41,6 +41,7 @@ Low-level interfaces:
 ## Data recorder
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
+* [Hashpipe cmdline](wiki/Hashpipe)
 * Hashpipe implementation notes
     * [Data buffer structure](wiki/Data-recorder:-data-buffer-structure)
     * [Input thread](wiki/Data-recorder:-input-thread)
