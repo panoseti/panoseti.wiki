@@ -200,7 +200,8 @@ Example:
         "threshold_sigma": [
              x,x,x     // per octave
         ]
-    }
+    },
+   "max_file_size_mb": 1000
 }
 
 ```
