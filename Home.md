@@ -30,6 +30,7 @@ Proposal for new system:
 * [Configuration files](wiki/Configuration-files)
 * [Scripts](wiki/control-scripts)
 * [Data products](wiki/Data-products)
+* [Control system implementation](wiki/control-system-implementation)
 
 Low-level interfaces:
 * [Quabo Packet Interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface_rev5.pdf): Network protocol for talking to Quabos.
