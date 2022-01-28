@@ -49,15 +49,3 @@ Show status of current recording (e.g. disk space left)
 ## stop.py
 
 Stop current recording and collect data files on head node.
-
-## Implementation notes
-
-During observation, the data recorders may mask and unmask pixels,
-from the (C++) hashpipe program.
-Currently the Quabo RPC interface requires knowing the state of the Quabo.
-In that case, there are 2 approaches:
-
-* maintain the state in a file
-* use a daemon that maintains state in memory
-
-Or we could change the RPCs to eliminate the need to remember state.
