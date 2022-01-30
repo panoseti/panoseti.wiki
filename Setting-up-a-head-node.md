@@ -67,6 +67,9 @@ There are 2 python libraries needed to communicate with redis and influxdb
     pip install redis
     pip install influxdb
     pip install pyserial
+    pip install shutil
+    pip install psutil
+
  The python version should be 3.6.9.   
 
 ## Install C libraries
