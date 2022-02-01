@@ -1,8 +1,6 @@
+## Building the hashpipe program
 
-
-## Building and Testing PANOSETI daq
-
-Clone HSD_PANOSETI from the github repository from above.  Navigate into the HSD_PANOSETI directory and then run the following
+Clone the github repository.  Navigate into the 'daq' directory and run the following
 
     sudo make
     sudo make install
@@ -61,3 +59,12 @@ If you can see a similar output below everything is working.
     starting thread 'HSD_net_thread' with databufs 0 and 1
 
     ---------------Running Input Thread-----------------
+
+
+## Debugging the Hashpipe program
+
+The start script has an option telling it to start the quabos,
+and have them generate data,
+but not start recording data.
+You can then log into a DAQ nodes
+and manually start/stop the DAQ program.
