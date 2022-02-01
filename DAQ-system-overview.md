@@ -5,7 +5,7 @@ a high-level interface for controlling a PanoSETI observatory consisting of:
 * A [set of computers](wiki/DAQ-architecture) consisting of a head node
 and one or more DAQ nodes (data recorders).
 
-This system is based on the Matlab-based system developed by Jerome.
+This system is evolved from the Matlab-based system developed by Jerome.
 Goals of the new system:
 
 * Easy to use, even for complex configurations (e.g. lots of modules and data recorders).
