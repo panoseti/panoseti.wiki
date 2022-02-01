@@ -11,7 +11,6 @@ how to use them, and how they're implemented.
 
 ## Hardware and firmware documentation
 
-
 Low-level interfaces:
 * [Quabo Packet Interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface_rev5.pdf): Network protocol for talking to Quabos.
 * [Quabo TFTP interface](wiki/tftp): API for booting quabos and other FTP-based operations
@@ -21,16 +20,12 @@ Low-level interfaces:
 
 Other documents (let's try to move these here):
 * [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf): theory of operations of the PanoSETI sensors.
+* [The current (Matlab-based) control system](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit).
 * [Pano Meta-Data](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Pano_metadata): formats of various config files.
 * [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w)
 * [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
 
 ## Configuration and control
-
-The old system:
-[Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit).
-
-The new system:
 
 * [Overview](wiki/daq-system-overview)
 * [Head and DAQ nodes](wiki/Daq-architecture)
