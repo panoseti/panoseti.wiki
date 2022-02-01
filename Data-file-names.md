@@ -21,27 +21,24 @@ but we may as well keep the convention described here.
 
 ## Name structure
 
-Each name is a set of name/value pairs, notated as 'name=value'.
-These pairs are separated with commas.
+Each name is a set of name/value pairs, notated as 'name_value'.
+These pairs are separated with periods.
 
-Names and values may not contain '=', ',', or space.
+Names and values may not contain '_', '.', or space.
 
 In theory the order of pairs shouldn't matter,
 but for readability let's use the order below.
 
 ## Directory names
 
-Name format: `loc=LOC,st=START_TIME,run_type=RUN_TYPE`
+Name format: `obs_Lick.start_2022-02-01T05:29:34Z.runtype_=eng`
 
-LOC is the observing location: 'Lick', 'Palomar', etc.
+'obs' is the observing location: 'Lick', 'Palomar', etc.
 
-START_TIME is the date/time when the observing run started,
-formatted as `Fri_Aug_27_14:27:37_2021`.
-Note: this is in the time zone of the computer used to record data.
-In theory it should include the time zone name,
-but curiously the glibc strptime() function doesn't parse this.
+'start' is the date/time when the observing run started,
+in ISO 8601 format (the Z means UTC).
 
-RUN_TYPE is
+runtype is
 
 * SCI for science (on-sky observation)
 * CAL for calibration (pointing start, flux calibration, internal source)
@@ -49,19 +46,19 @@ RUN_TYPE is
 
 ## File names
 
-Name format: `st=START_TIME,dp=DATA_PRODUCT,bpp=BYTES_PER_PIXEL,dome=DOME,module=MODULE,seqno=SEQNO`
+Name format: `start_2022-02-01T07:30:08Z.dp_3.bpp_2.dome_0.module_14.seqno_5.pff`
 
-START_TIME is the start date/time for this file, formatted as above.
+'start' is the start date/time for this file, formatted as above.
 
-DATA_PRODUCT is the data product:
+'dp'is the data product:
 
-BYTES_PER_PIXEL is the bytes per pixel: 1 or 2.
+'bpp' is the bytes per pixel: 1 or 2.
 
-DOME is the dome: 0/1.
+'dome'is the dome: 0/1.
 
-MODULE is the module number: 0..39
+'module' is the module ID: 0..255
 
-SEQNO is the sequence number for this combination of data product, dome, and module: 0,1,...
+'seqno' is the sequence number for this combination of data product, dome, and module: 0,1,...
 
 ## API (C++)
 
