@@ -47,7 +47,7 @@ Other documents (let's try to move these here):
     * [Input thread](wiki/Data-recorder:-input-thread)
     * [Compute thread](wiki/Data-recorder:-compute-thread)
     * [Output thread](wiki/Data-recorder:-output-thread)
-    * [Building and testing](wiki/Data-recorder:-build-and-test)
+    * [Building and debugging the hashpipe program](wiki/Building-and-debugging-the-hashpipe-program)
 
 ## Pulse finding
 * [Introduction](wiki/Pulse-finding:-intro)
