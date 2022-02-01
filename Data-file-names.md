@@ -1,5 +1,5 @@
 The output of a PanoSETI observation run is a directory containing a number of files.
-This document describes the rules for naming these files and directories.
+This document describes how these files and directories are named.
 
 ## Goals
 
@@ -8,7 +8,7 @@ The directory and file names together should encode enough attributes
 (date/time, observatory, data product, etc.)
 that data analysis software can find the files it needs just by
 looking at their names,
-without needing to open and read the files themselves, or to consult a file catalog.
+without needing to open and read the files themselves, or consulting a file catalog.
 * Extensible: we may add more attributes over time.
 It should remain possible to parse older filenames.
 * Human readable: it should be fairly easy to see
@@ -22,7 +22,7 @@ but we may as well keep the convention described here.
 ## Name structure
 
 Each name is a set of name/value pairs, notated as 'name_value'.
-These pairs are separated with periods.
+These pairs are separated by periods.
 
 Names and values may not contain '_', '.', or space.
 
@@ -40,9 +40,9 @@ in ISO 8601 format (the Z means UTC).
 
 runtype is
 
-* SCI for science (on-sky observation)
-* CAL for calibration (pointing start, flux calibration, internal source)
-* ENG for engineering (testing, debugging)
+* 'sci'for science (on-sky observation)
+* 'cal' for calibration (pointing start, flux calibration, internal source)
+* 'eng' for engineering (testing, debugging)
 
 ## File names
 
@@ -50,7 +50,7 @@ Name format: `start_2022-02-01T07:30:08Z.dp_3.bpp_2.dome_0.module_14.seqno_5.pff
 
 'start' is the start date/time for this file, formatted as above.
 
-'dp'is the data product:
+'dp' is the data product:
 
 'bpp' is the bytes per pixel: 1 or 2.
 
