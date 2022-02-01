@@ -5,7 +5,7 @@ i.e.
 * The head node and data acquisition nodes at observatories.
 * Back-end data storage and analysis.
 
-The target audience is PanoSETI software developers.
+The target audience is PanoSETI users and software developers.
 The goal is to say what the various pieces of software do,
 how to use them, and how they're implemented.
 
@@ -14,24 +14,6 @@ how to use them, and how they're implemented.
 * [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf): theory of operations of the PanoSETI sensors.
 * [Pano Meta-Data](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Pano_metadata): formats of various config files.
 
-Other documents are on
-* [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w)
-* [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
-
-## Configuration and control
-
-The current system:
-[Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit).
-
-Proposal for new system:
-
-* [Overview](wiki/daq-system-overview)
-* [Head and DAQ nodes](wiki/Daq-architecture)
-* [Configuration files](wiki/Configuration-files)
-* [Scripts](wiki/control-scripts)
-* [Data products](wiki/Data-products)
-* [Control system implementation](wiki/control-system-implementation)
-
 Low-level interfaces:
 * [Quabo Packet Interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface_rev5.pdf): Network protocol for talking to Quabos.
 * [Quabo TFTP interface](wiki/tftp): API for booting quabos and other FTP-based operations
@@ -39,9 +21,31 @@ Low-level interfaces:
 * [Quabo command-line interface](wiki/Quabo-command-line-interface)
 * [Controlling the DLI power supply](Controlling-quabo-power)
 
-## Data recorder
+Other documents are on
+* [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w)
+* [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
+
+## Configuration and control
+
+The old system:
+[Observing manual](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit).
+
+The new system:
+
+* [Overview](wiki/daq-system-overview)
+* [Head and DAQ nodes](wiki/Daq-architecture)
+* [Configuration files](wiki/Configuration-files)
+* [Scripts](wiki/control-scripts)
+* [Data products](wiki/Data-products)
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
+* [Control system implementation](wiki/control-system-implementation)
+
+## Data files
+* [File format](wiki/Data-file-format)
+* [File names](wiki/Data-file-names)
+
+## Hashpipe
 * [Hashpipe cmdline](wiki/Hashpipe)
 * Hashpipe implementation notes
     * [Data buffer structure](wiki/Data-recorder:-data-buffer-structure)
@@ -49,10 +53,6 @@ Low-level interfaces:
     * [Compute thread](wiki/Data-recorder:-compute-thread)
     * [Output thread](wiki/Data-recorder:-output-thread)
     * [Building and testing](wiki/Data-recorder:-build-and-test)
-
-## Data files
-* [File format](wiki/Data-file-format)
-* [File names](wiki/Data-file-names)
 
 ## Pulse finding
 * [Introduction](wiki/Pulse-finding:-intro)
