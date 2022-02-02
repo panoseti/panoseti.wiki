@@ -12,7 +12,7 @@ how to use them, and how they're implemented.
 ## Configuration and control
 
 * [Overview](wiki/daq-system-overview)
-* [Head and DAQ nodes](wiki/Daq-architecture)
+* [Nodes and modules](wiki/Daq-architecture)
 * [Configuration files](wiki/Configuration-files)
 * [Commands](wiki/control-scripts)
 * [Data products](wiki/Data-products)
