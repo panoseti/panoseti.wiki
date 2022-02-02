@@ -47,14 +47,14 @@ between runs.
 # A recording run
 
 A "recording run" records data from a set of quabos
-and stores it in a set of files in a directory on the head node.
+and stores it in a set of files in a "run directory" on the head node.
 Each run has a name, which is the directory name.
 
 Doing a run involves:
 
 * Start the recording run using **start.py**.
 * Monitor the run using **status.py**.
- This shows the recording time left on each DAQ node, and so on.
+ This shows info on the run, such as the recording time left on each DAQ node.
 * Stop the run using **stop.py**.
   This "collects" the data files from the DAQ nodes,
   i.e. moves them to the run directory on the head node.
@@ -63,14 +63,14 @@ Doing a run involves:
 
 **start.py** does the following steps:
 
-* Set DAQ target in the quabos: tell them the IP addr of the appropriate data recorder.
+* Set DAQ target in the quabos: tell them the IP addr of the appropriate DAQ node.
 * Set DAQ mode in the quabos: tell them what data to generate.
 * Distribute configuration files to the DAQ nodes.
-* Create a name for the run (the directory name where its files are written); create the directory.
+* Create a name for the run (the directory name where its files are written); create the run directory.
 * Run a program (on the head node) to collect housekeeping, GPS, White Rabbit, and other meta-data and write it to a file
-  in the output directory.
-* Use SSH to create the run directory on each DAQ node.
-* Use SSH to run a script on each DAQ node that starts the hashpipe program.
+  in the run directory.
+* Use SSH to create a run directory on each DAQ node.
+* Use SSH to start the hashpipe program on each DAQ node.
 
 **stop.py** uses SSH to run a script on each DAQ node that stops the DAQ program.
 It stops the housekeeping recorder process.
