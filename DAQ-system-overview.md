@@ -79,9 +79,13 @@ It then copies all data files from the run directory
 on each DAQ node to the run directory on the head node.
 It optionally deletes the files on the DAQ nodes.
 
-# Possible fancier interfaces
+# Possible graphical interfaces
 
-We could have a fancier program that copies all or part of data files
-from each DAQ node, and then show pictures of data.
-This would be done via a web interface using existing PHP code.
+It would be possible to make:
+
+* A web-based interface for doing configuration, and starting/stopping runs.
+* A web-based interface for showing the status of a run in progress,
+ and graphically displaying some of its data.
+ This would involve copying all or part of data files
+from each DAQ node, and then showing pictures of data.
 For this purpose, it would be desirable for the head node to be accessible from the outside Internet.
