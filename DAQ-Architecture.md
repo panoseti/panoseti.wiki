@@ -25,6 +25,22 @@ The nodes don't share file systems.
 Files are moved between nodes with rysnc or scp.
 Programs can be run on a remote node with SSH.
 
+# Directory structure
+
+Clone the PanoSETI repo (this repo) on the head node.
+cd into the **control** directory.
+Run all scripts from there.
+The files for observation runs will be stored in directories
+within control/data:
+
+    panoseti/
+        control/
+            data/
+                obs=lick,start=2021-12-09T19:30:10,run_type=science/
+                    (data files)
+                obs=lick,start=2021-12-09T21:35:10,run_type=science/
+                ...
+
 # Distributing DAQ software
 
 There is a script for copying DAQ software from
