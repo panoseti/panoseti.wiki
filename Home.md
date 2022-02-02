@@ -14,11 +14,11 @@ how to use them, and how they're implemented.
 * [Overview](wiki/daq-system-overview)
 * [Head and DAQ nodes](wiki/Daq-architecture)
 * [Configuration files](wiki/Configuration-files)
-* [Scripts](wiki/control-scripts)
+* [Commands](wiki/control-scripts)
 * [Data products](wiki/Data-products)
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
-* [Control system implementation](wiki/control-system-implementation)
+* [Implementation notes](wiki/control-system-implementation)
 
 ## Data files
 * [File format](wiki/Data-file-format)
