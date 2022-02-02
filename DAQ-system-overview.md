@@ -2,7 +2,7 @@ This document describes the PanoSETI data acquisition (DAQ) system.
 This system provides
 a high-level interface for controlling a PanoSETI observatory consisting of:
 * One or more domes, each with one or more modules.
-* A [set of computers](wiki:Nodes-and-modules) consisting of a "head node"
+* A [set of computers](https://github.com/panoseti/panoseti/wiki/Nodes-and-modules) consisting of a "head node"
 and one or more "DAQ nodes" (data recorders).
 
 Goals of the system:
