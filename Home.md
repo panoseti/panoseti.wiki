@@ -9,6 +9,31 @@ The target audience is PanoSETI users and software developers.
 The goal is to say what the various pieces of software do,
 how to use them, and how they're implemented.
 
+## Configuration and control
+
+* [Overview](wiki/daq-system-overview)
+* [Head and DAQ nodes](wiki/Daq-architecture)
+* [Configuration files](wiki/Configuration-files)
+* [Scripts](wiki/control-scripts)
+* [Data products](wiki/Data-products)
+* [Setting up a head node](wiki/Setting-up-a-head-node)
+* [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
+* [Control system implementation](wiki/control-system-implementation)
+
+## Data files
+* [File format](wiki/Data-file-format)
+* [File names](wiki/Data-file-names)
+
+## Pulse finding
+* [Introduction](wiki/Pulse-finding:-intro)
+* [Algorithm](wiki/Pulse-finding:-algorithm)
+* [Statistics](wiki/Pulse-finding:-statistics)
+* [Performance](wiki/Pulse-finding:-performance)
+
+## Data analysis web interface
+
+* [Summary](wiki/Web-summary)
+
 ## Hardware and firmware documentation
 
 Low-level interfaces:
@@ -25,21 +50,6 @@ Other documents (let's try to move these here):
 * [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w)
 * [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
 
-## Configuration and control
-
-* [Overview](wiki/daq-system-overview)
-* [Head and DAQ nodes](wiki/Daq-architecture)
-* [Configuration files](wiki/Configuration-files)
-* [Scripts](wiki/control-scripts)
-* [Data products](wiki/Data-products)
-* [Setting up a head node](wiki/Setting-up-a-head-node)
-* [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
-* [Control system implementation](wiki/control-system-implementation)
-
-## Data files
-* [File format](wiki/Data-file-format)
-* [File names](wiki/Data-file-names)
-
 ## Hashpipe
 * [Hashpipe cmdline](wiki/Hashpipe)
 * Hashpipe implementation notes
@@ -48,13 +58,3 @@ Other documents (let's try to move these here):
     * [Compute thread](wiki/Data-recorder:-compute-thread)
     * [Output thread](wiki/Data-recorder:-output-thread)
     * [Building and debugging the hashpipe program](wiki/Building-and-debugging-the-hashpipe-program)
-
-## Pulse finding
-* [Introduction](wiki/Pulse-finding:-intro)
-* [Algorithm](wiki/Pulse-finding:-algorithm)
-* [Statistics](wiki/Pulse-finding:-statistics)
-* [Performance](wiki/Pulse-finding:-performance)
-
-## Data analysis web interface
-
-* [Summary](wiki/Web-summary)
