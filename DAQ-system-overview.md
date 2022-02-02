@@ -2,7 +2,7 @@ This document describes the PanoSETI data acquisition (DAQ) system.
 This system provides
 a high-level interface for controlling a PanoSETI observatory consisting of:
 * One or more domes, each with one or more modules.
-* A [set of computers](wiki/DAQ-architecture) consisting of a "head node"
+* A [set of computers](wiki/Nodes-and-modules) consisting of a "head node"
 and one or more "DAQ nodes" (data recorders).
 
 Goals of the system:
@@ -20,8 +20,7 @@ Goals of the system:
 # An observing session
 
 An "observing session" is one night of observing.
-A user manages a session by logging in to the head node
-and typing commands.
+A user manages a session by logging in to a head node and typing commands.
 A session has three phases:
 
 ## Start session
