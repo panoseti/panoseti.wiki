@@ -9,6 +9,8 @@ Programs are run on remote nodes using ssh.
 Users control a PanoSETI observatory by logging into a "head node" via SSH,
 and typing commands.
 
+The head node must be connected to the GPS receiver (via RS232).
+
 Currently, the computers we use as head nodes (at Lick and UCB)
 have accounts ("panoseti" and "panosetigraph") that we use.
 In the future we may use other accounts, or add per-user accounts.
