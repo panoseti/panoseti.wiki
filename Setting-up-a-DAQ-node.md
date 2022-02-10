@@ -12,7 +12,7 @@ where "user" is your username on the DAQ node, and IP_ADDR is its IP address.
 
 ## Install HASHPIPE
 
-See:  https://casper.ssl.berkeley.edu/wiki/HASHPIPE
+See:  https://casper.astro.berkeley.edu/wiki/HASHPIPE
 
 First clone the git repository.
 
@@ -45,9 +45,9 @@ Installation of rb-hashpipe or ruby-hashpipe, which is a collection of ruby scri
     git clone https://github.com/david-macmahon/rb-hashpipe.git
     ### install rvm from https://rvm.io/rvm/install
     gpg --keyserver hkp://keys.gnupg.net –-recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
-    \curl -sSL https://get.rvm.io | bash
-    \curl -sSL https://get.rvm.io | bash -s stable –-ruby
-    source  /.rvm/scripts/rvm
+    curl -sSL https://get.rvm.io | bash
+    curl -sSL https://get.rvm.io | bash -s stable –-ruby
+    source  .rvm/scripts/rvm
     rvm list known
     rvm install 2.1.10
     rvm use 2.1.10 –-default
