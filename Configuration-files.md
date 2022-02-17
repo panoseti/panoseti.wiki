@@ -33,6 +33,7 @@ Example:
             "modules": [
                 {
                     "mobo_serialno": "M11",
+                    "quabo_version": "qfp",
                     "ip_addr": "128.1.2.0",
                     "azimuth": 77,
                     "elevation": 77,
@@ -42,13 +43,14 @@ Example:
             ]
         },
         {
+            "obslat": 10.3,
+            "obslon": 44.2,
+            "obsalt": 234,
             "name": "south dome",
-            "latitude": 10.3,
-            "longitude": 44.2,
-            "altitude": 234,
             "modules": [
                 {
                     "mobo_serialno": "M12",
+                    "quabo_version": "qfp",
                     "ip_addr": "128.1.3.0",
                     "azimuth": 77,
                     "elevation": 77,
@@ -62,11 +64,15 @@ Example:
 }
 ```
 
+**quabo_version** is either 'qfp' (for the old quabo hardware version)
+or 'bga' (for the new version).
+If the module has a mixture you the two, use an array, e.g.:
+
+    "quabo_version": ["qfp", "qfp", "bga", "qfp"],
+
 The repo has config files for current sites
 (obs_config_lick.json, obs_config_ucb.json).
 At a given site, make a symbolic link 'obs_config.json' to the appropriate file.
-
-
 
 ## DAQ config (daq_config.json)
 
