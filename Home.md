@@ -37,7 +37,7 @@ how to use them, and how they're implemented.
 ## Hardware and firmware documentation
 
 Low-level interfaces:
-* [Quabo Packet Interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface_rev5.pdf): Network protocol for talking to Quabos.
+* [Quabo Packet Interface](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface.pdf): Network protocol for talking to Quabos.
 * [Quabo TFTP interface](wiki/tftp): API for booting quabos and other FTP-based operations
 * [Quabo device driver](wiki/Quabo-device-driver): API for controlling booted quabos
 * [Quabo command-line interface](wiki/Quabo-command-line-interface)
