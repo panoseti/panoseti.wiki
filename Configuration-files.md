@@ -1,4 +1,4 @@
-Proposed config files:
+The PanoSETI control system uses several configuration files:
 
 * [Observatory config](#observatory-config-obs_configjson)
 * [Quabo Info](#quabo-info-quabo_infojson)
@@ -7,6 +7,17 @@ Proposed config files:
 * [DAQ config](#daq-config-daq_configjson)
 * [Data products](#data-products-data_configjson)
 * [Quabo UIDs](#quabo-uids-quabo_uidsjson)
+
+When you do observing, you'll need to make your own instances of
+these files.
+We recommend that you use Github to keep track of them.
+
+* Give your config files names like "daq_config_lick_david_2.json".
+ Add these files to the repo and commit them regularly.
+* As you work, make symbolic links to the config files you're using.
+ For example, link "daq_config.json" to "daq_config_lick_david_2.json":
+
+    ln -s daq_config_lick_david_2.json daq_config.json
 
 ## Observatory config (obs_config.json)
 
