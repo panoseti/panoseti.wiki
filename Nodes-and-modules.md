@@ -6,10 +6,11 @@ Programs are run on remote nodes using ssh.
 
 # Head node
 
-Users control a PanoSETI observatory by logging into a "head node" via SSH,
+You control a PanoSETI observatory by logging into a "head node" via SSH,
 and typing commands.
 
-The head node must be connected to the GPS receiver (via RS232).
+The head node must have IP address 192.168.1.100,
+and it must be connected to the GPS receiver (via RS232).
 
 Currently, the computers we use as head nodes (at Lick and UCB)
 have accounts ("panoseti" and "panosetigraph") that we use.
@@ -33,7 +34,7 @@ This is done using a program called "hashpipe".
 
 Each DAQ node has a user account and a data directory;
 these must be specified in your daq_config.json config file.
-That's all that you (the user) need to know about DAQ nodes.
+That's all that you need to know about DAQ nodes.
 Typically you never need to log into them.
 
 Each DAQ node has a copy of DAQ-related software,
