@@ -19,17 +19,6 @@ In any case, you run commands in the "control" directory of a
 copy of the PanoSETI repo.
 You can clone your own copy of this repo if you like.
 
-When you do observing, you'll need to make your own versions of
-various [configuration files](wiki/Configuration-files).
-We recommend that you use Github to keep track of these.
-
-* Give your config files names like "daq_config_lick_david_2.json".
- Add these files to the repo and commit them regularly.
-* As you work, make symbolic links to the config files you're using.
- For example, link "daq_config.json" to "daq_config_lick_david_2.json":
-
-    ln -s daq_config_lick_david_2.json daq_config.json
-
 The data files you record will be stored in a "data directory"
 that you specify in the daq_config.json config file.
 This generally should be under your home directory
@@ -41,7 +30,6 @@ All files created in the recording process are stored in this directory.
 A PanoSETI observatory has one or more **DAQ nodes**,
 which receive data from quabos, process it, and write it to files.
 This is done using a program called "hashpipe".
-
 
 Each DAQ node has a user account and a data directory;
 these must be specified in your daq_config.json config file.
