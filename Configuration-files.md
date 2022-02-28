@@ -1,12 +1,15 @@
 The PanoSETI control system uses several configuration files:
 
 * [Observatory config](#observatory-config-obs_configjson)
-* [Quabo Info](#quabo-info-quabo_infojson)
-* [Detector info](#detector-info-detector_infojson)
-* [Quabo calibration](#quabo-calibration-quabo_calibrationjson)
 * [DAQ config](#daq-config-daq_configjson)
 * [Data products](#data-products-data_configjson)
 * [Quabo UIDs](#quabo-uids-quabo_uidsjson)
+
+The following config files are planned but not yet implemented:
+
+* [Quabo Info](#quabo-info-quabo_infojson)
+* [Detector info](#detector-info-detector_infojson)
+* [Quabo calibration](#quabo-calibration-quabo_calibrationjson)
 
 When you do observing, you'll need to make your own instances of
 these files.
@@ -21,9 +24,10 @@ We recommend that you use Github to keep track of them.
 
 ## Observatory config (obs_config.json)
 
-This describes an observatory and its telescopes.
-It's generated manually and stored in the repo.
-It's updated whenever something changes
+This has general info about the observatory,
+and describes the domes and modules you are going to use
+(this can be a subset of the actual hardware).
+You'll need to update it when something changes
 (telescope is added, mobo is swapped, etc.).
 
 Example:
@@ -90,7 +94,7 @@ At a given site, make a symbolic link 'obs_config.json' to the appropriate file.
 This describes the set of DAQ nodes at an observatory,
 and the range of modules that each one should handle.
 If there are multiple domes,
-the node will handle corresponding modules from all domes.
+a node should handle corresponding modules from all domes.
 
 Example:
 ```
