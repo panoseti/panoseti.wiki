@@ -54,7 +54,7 @@ Other documents (let's try to move these here):
 ## Hashpipe
 * [Hashpipe cmdline](wiki/Hashpipe)
 * Hashpipe implementation notes
-    * [Data buffer structure](wiki/Data-recorder:-data-buffer-structure)
+    * [Data buffers](wiki/Data-recorder:-data-buffers)
     * [Input thread](wiki/Data-recorder:-input-thread)
     * [Compute thread](wiki/Data-recorder:-compute-thread)
     * [Output thread](wiki/Data-recorder:-output-thread)
