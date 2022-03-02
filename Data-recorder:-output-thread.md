@@ -1,5 +1,22 @@
 Source: [HSD_output_thread.c](https://github.com/panoseti/panoseti/blob/master/daq/HSD_output_thread.c)
 
+# Thread Description
+
+The output thread is responsible for the writing of data into their respective and corresponding data files.  At startup server configuration is made to read command line arguments to configure many of the files. Lastly the main step for the output thread is to set up all of the data files that it would need.
+1. The RUNDIR command line argument is read. Because this argument is extremely important and should change for every run it is set to manually delete the last value in the shared status buffer.
+   1. If the directory exist the program continues and outputting the directory to standard output
+   2. If the directory doesn’t exist it exits and outputs an error message on standard error.
+   3. If the provided location is not a directory it exits and outputs an error message on standard error.
+   4. If there is some issue reading the directory (permission issue or something else) it exits and outputs an error message on standard error.
+2. Get the module configuration file from CONFIG key value. This file should contain a list of all modules that the data acquisition program should be expecting. If there is a module that is not listed here it will not be saved or stored.
+3. Get the max file size for the data files from MAXFILESIZE. The input of MAXFILESIZE is in units of megabytes.
+4. The function “created_data_files_from_config()” is called which will create all possible data types for the modules specified. This function also parses the config file just like how it is done in the compute thread and calls the function “data_file_init()” for each module.
+
+
+When the output thread is running it reads all the data from the two sections of the data block (ima_block and coinc_block) and calls the function “write_module_img_file()” and “write_module_coinc_file()” respectively. Both of these functions do something very similar. They read the file and determine the mode of the data and write that data into their respective files.
+
+# Documentation
+
     struct PF {
         DATA_PRODUCT dataProduct;
         FILE *filePtr;
