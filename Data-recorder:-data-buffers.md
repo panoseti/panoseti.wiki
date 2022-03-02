@@ -21,6 +21,7 @@ The shared status buffer is a buffer that is accessible by all of the threads ge
  Hashpipe uses semaphore arrays for its shared buffers between the 3 threads. The size and ids of these semaphore arrays are important since if one of them is incorrect the hashpipe framework will not start any of the threads. Semaphore arrays can change when certain configurations change the shared memory. An example is when the size of the shared buffers are changed within the HSD_databuf.h file. This could be intentional or accidental. For either case it is good to remove the old semaphore arrays and allow the hashpipe framework to initialize new arrays. 
 
 To check the semaphore arrays run: ipcs
+
 See sample [here](https://docs.google.com/document/d/1JXCUu6LojE50sWKdSIoU5zhk4TnXPZjS0qJ-AYsvR8w/edit#bookmark=id.fta1mvbxgbhn)
 
 The semaphore arrays belonging to the hashpipe framework usually belong to root, as it is run with elevated privileges. In addition, since the hashpipe framework locks these semaphore arrays they stay locked when you check them. Lastly the two input and output buffers are usually created one after another so their keys are usually 1 value apart from each other. As you can see from the example above the hashpipe shared memory segments have keys 0x80010002 and 0x80010003, with the semaphore arrays with those same keys. 
@@ -28,11 +29,13 @@ IMPORTANT: Hashpipe reuses the old semaphore arrays from the last run so unless 
 
 
 If you want to remove these semaphore memory segments and semaphore arrays use: ipcrm
+
 For example to remove the memory segments and arrays above you would run the following commands:
-ipcrm -M 0x80010002
-ipcrm -M 0x80010003
-ipcrm -S 0x80010002
-ipcrm -S 0x80010003
+
+    ipcrm -M 0x80010002
+    ipcrm -M 0x80010003
+    ipcrm -S 0x80010002
+    ipcrm -S 0x80010003
 
 
 NOTE: It seems that for a specific machine the semaphore array keys stays consistent even after being removed. However these keys can be different between machines.
