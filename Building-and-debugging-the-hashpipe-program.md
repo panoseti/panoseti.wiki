@@ -1,3 +1,5 @@
+Instructions for installation of Hashpipe can be found at https://casper.astro.berkeley.edu/wiki/HASHPIPE
+
 ## Building the hashpipe program
 
 Clone the github repository.  Navigate into the 'daq' directory and run the following
