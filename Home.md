@@ -52,6 +52,7 @@ Other documents (let's try to move these here):
 * [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
 
 ## Hashpipe
+* [Hashpipe Overview](wiki/Hashpipe-Overview)
 * [Hashpipe cmdline](wiki/Hashpipe)
 * Hashpipe implementation notes
     * [Data buffers](wiki/Data-recorder:-data-buffers)
