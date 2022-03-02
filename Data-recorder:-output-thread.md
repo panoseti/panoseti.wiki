@@ -1,6 +1,6 @@
 Source: [HSD_output_thread.c](https://github.com/panoseti/panoseti/blob/master/daq/HSD_output_thread.c)
 
-# Thread Description
+# Output Thread Description
 
 The output thread is responsible for the writing of data into their respective and corresponding data files.  At startup server configuration is made to read command line arguments to configure many of the files. Lastly the main step for the output thread is to set up all of the data files that it would need.
 1. The RUNDIR command line argument is read. Because this argument is extremely important and should change for every run it is set to manually delete the last value in the shared status buffer.
