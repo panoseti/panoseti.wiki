@@ -20,6 +20,7 @@ how to use them, and how they're implemented.
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
 * [Implementation notes](wiki/control-system-implementation)
+* [Metadata, Redis and Influx](wiki/metadata)
 
 ## Data files
 * [File format](wiki/Data-file-format)
