@@ -95,6 +95,3 @@ In that case, there are 2 approaches:
 * use a daemon that maintains state in memory
 
 Or we could change the RPCs to eliminate the need to remember state.
-
-## Meta-data flow
-![Meta data flow](https://github.com/panoseti/panoseti/blob/master/doc/meta_data.png?raw=true)
