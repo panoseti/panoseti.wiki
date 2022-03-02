@@ -59,7 +59,8 @@ triggered by real search of 20 us high cadence data in octave steps, 90 degree p
 # Metadata
 
 ## Quabo Housekeeping data
-Example
+
+Please see page 7-8 of Quabo Packet Interface Document [here](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface.pdf)
 ```
 {
     QUABO_1016: {
