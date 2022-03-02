@@ -61,6 +61,7 @@ triggered by real search of 20 us high cadence data in octave steps, 90 degree p
 ## Quabo Housekeeping data
 
 Please see page 7-8 of Quabo Packet Interface Document [here](https://github.com/panoseti/panoseti/blob/master/doc/Panoseti_Quadrant_Board_Interface.pdf)
+for descriptions of each field of the housekeeping data.
 ```
 {
     QUABO_1016: {
