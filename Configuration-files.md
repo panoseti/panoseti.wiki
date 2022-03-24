@@ -247,7 +247,7 @@ Example:
         "operating_voltage": 77,
         "avalanche_voltage": 77
     },
-    ...
+    ... one for each chip
 ]
 ```
 
@@ -266,7 +266,6 @@ Example:
 ],
 "quadrants": [
     {
-        "detector_id": ID,
         "a": 77,
         "b": 77,
         "n": 77,
