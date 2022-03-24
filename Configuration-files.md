@@ -40,6 +40,7 @@ Example:
         "quabo_socket": 4
     },
     "wr_ip_addr": "192.168.1.254",
+    "gps_port": "/dev/ttyUSB0",
     "domes": [
         {
             "obslat": 10.3,     // lat/long/alt in WGS84 coordinate system
@@ -86,8 +87,11 @@ If the module has a mixture you the two, use an array, e.g.:
 
     "quabo_version": ["qfp", "qfp", "bga", "qfp"],
 
-'''wr_ip_addr''' is the IP address of the White Rabbit receiver.
+**wr_ip_addr**: IP address of the White Rabbit receiver.
 Optional: default is '192.168.1.254'.
+
+**gps_port**: serial port path of the GPS receiver.
+Optional: default '/dev/ttyUSB0'.
 
 The repo has config files for current sites
 (obs_config_lick.json, obs_config_ucb.json).
