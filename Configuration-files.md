@@ -140,6 +140,7 @@ Example:
 ```
 {
     "run_type": "engineering",
+    "gain": 60,
     "image": {
         "integration_time_usec": 20,
         "pe_threshold": 3,
@@ -265,11 +266,12 @@ Example:
 ],
 "quadrants": [
     {
+        "detector_id": ID,
         "a": 77,
         "b": 77,
         "n": 77,
         "m": 77
     }
-    ...
+    ... 3 other quadrants
 ]
 ```
