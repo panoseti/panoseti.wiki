@@ -227,7 +227,6 @@ Example:
     {
         "uid": "xxx",
         "serialno": "xxx",
-        "maroc_package_type": "x",
         "board_version": "x",
         "detector_serialno": [
             "xx",
