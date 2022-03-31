@@ -251,8 +251,7 @@ Example:
 [
     {
         "serialno": "xx",
-        "operating_voltage": 77,
-        "avalanche_voltage": 77
+        "operating_voltage": 77
     },
     ... one for each chip
 ]
@@ -268,16 +267,23 @@ the filename includes the quabo UID.
 
 Example:
 ```
-"pixel_gain": [
-    77, 77, ...
+"pixel_gain_delta": [
+    -0.1, -0.03,  [256 numbers}
 ],
 "quadrants": [
     {
-        "a": 77,
-        "b": 77,
-        "n": 77,
-        "m": 77
+        "detserial": "ser#",
+        "a": 0.2,
+        "b": 166.8,
+        "n": 12,
+        "m": 0.08
     }
     ... 3 other quadrants
 ]
 ```
+
+**pixel_gain_delta**: per-pixel gain adjustment
+
+**a, b**: DAC 1 value = int(a(gain*PE_threshold) +b)  (from data_config.json)
+
+**n, m**: ADC = m*gain*PE_threshold + n
