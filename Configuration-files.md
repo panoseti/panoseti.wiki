@@ -284,6 +284,8 @@ Example:
 
 **pixel_gain_delta**: per-pixel gain adjustment
 
-**a, b**: DAC 1 value = int(a(gain*PE_threshold) +b)  (from data_config.json)
+**a, b**: DAC 1 value = int(a(gain * PE_threshold) +b)  (from data_config.json)
 
-**n, m**: ADC = m*gain*PE_threshold + n
+(used for quabo config)
+
+**n, m**: ADC = m * gain * PE_threshold + n
