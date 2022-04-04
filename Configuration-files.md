@@ -282,9 +282,9 @@ Example:
 ]
 ```
 
-**pixel_gain_delta**: per-pixel gain adjustment
+**pixel_gain_delta**: per-pixel gain adjustment in Maroc config
 
-**a, b**: DAC 1 value = int(a(gain * PE_threshold) +b)  (from data_config.json)
+**a, b**: determine DAC 1 value = int(a(gain * PE_threshold) +b)  (from data_config.json)
 
 (used for quabo config)
 
