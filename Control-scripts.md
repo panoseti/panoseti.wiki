@@ -34,6 +34,21 @@ These numbers are used to identify them in the options below.
 
 ``--loads``: load silver firmware in quabos
 
+``--ping``: ping quabos
+
+``--init_daq_nodes``: copy current software to DAQ nodes.
+
+``--redis_daemons``: start the daemons that write GPS, WR, and HK data to Redis
+
+``--stop_redis_daemons``: stop the above daemons
+
+``--hv_on``: enable detectors; set their high voltage to the per-chip value specified by Hamamatsu.
+
+``--hv_off``: set detector high voltage to zero.  Should do this when not observing.
+
+``--maroc_config`` set the MAROC parameters (DAC1, per-pixel gain) to the values in
+the quabo calibration files.
+
 ## start.py
 
 Start producing data on selected quabos, and recording it.
