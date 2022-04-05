@@ -3,7 +3,7 @@ It defines a class QUABO that represents a Quabo board.  Example usage:
 
     import quabo_driver
     q = quabo_driver.QUABO("128.3.2.1")
-    q.shutter(True)
+    q.shutter(True)   # close the shutter
     ...
     q.close()
 
