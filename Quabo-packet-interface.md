@@ -246,11 +246,11 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 
 **V12MON**[15:0] is the voltage of the 1.2v supply to the FPGA MGT, 19.07 uv/LSB  
 
-**V18MON**[15:0] is the voltage of the 1.8v supply to the MAROCs, 19.07 uv/LSB  
+**V18MON**[15:0] is the voltage of the 1.8v supply to the MAROCs, 38.14 uv/LSB  
 
-**V33MON**[15:0] is the voltage of the 3.3v 1.2 to the MAROCs, 38.1 uv/LSB  
+**V33MON**[15:0] is the voltage of the 3.3v supply to the MAROCs, 76.2 uv/LSB  
 
-**V37MON**[15:0] is the voltage of the 3.7v switching supply, 38.1 uv/LSB  
+**V37MON**[15:0] is the voltage of the 3.7v switching supply, 76.2 uv/LSB  
 
 **I10MON**[15:0] is the current of the 1.0v supply to the FPGA core, 182uA/LSB  
 
