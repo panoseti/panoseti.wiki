@@ -11,9 +11,9 @@ Each Quadrant board will interface via a 1Gb/s Ethernet connection.  Quadrant bo
 
 ## IP Setting
 Four quabos will be installed on one mobo. The last two bits of the IP address for the four quabos are 2’b00, 2’b01, 2’b10, 2’b11, which depends on the quabo position. J8 on Mobo is used for setting bit2 to bit9 in the IP address. APNUM0-7 are pulled up by default, which means the default IP addresses of four quabos on the mobo are 192.168.3. 252 - 192.168.3.255.  
-![Sch about IP setting](Figures/IP_Setting0.png)  
+![Sch about IP setting](https://github.com/panoseti/panoseti/blob/master/doc/IP_Setting_Sch.png)  
 For example, if a APNUM0 is connected to GND by a jumper, the IP addresses of the four quabos on the mobo are 192.168.3.248 - 192.168.3.251.  
-![IP setting example](Figures/IP_Setting1.png)
+![IP setting example](https://github.com/panoseti/panoseti/blob/master/doc/IP_Setting_Quabo.png)
 
 ## Quabo Reboot
 Quabo reboot is based on panoseti_tftp, which is a python package.
