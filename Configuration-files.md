@@ -4,14 +4,11 @@ The PanoSETI control system uses several configuration files:
 * [DAQ config](#daq-config-daq_configjson)
 * [Data products](#data-products-data_configjson)
 * [Quabo UIDs](#quabo-uids-quabo_uidsjson)
-
-The following config files are planned but not yet implemented:
-
 * [Quabo Info](#quabo-info-quabo_infojson)
 * [Detector info](#detector-info-detector_infojson)
 * [Quabo calibration](#quabo-calibration-quabo_calibrationjson)
 
-When you do observing, you'll need to make your own instances of
+When you do observing, you'll need to make your own instances of some of
 these files.
 We recommend that you use Github to keep track of them.
 
