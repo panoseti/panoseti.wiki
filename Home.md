@@ -25,6 +25,7 @@ how to use them, and how they're implemented.
 ## Data files
 * [File format](wiki/Data-file-format)
 * [File names](wiki/Data-file-names)
+* [Pixel indexing](wiki/Pixel-indexing)
 
 ## Pulse finding
 * [Introduction](wiki/Pulse-finding:-intro)
