@@ -11,7 +11,7 @@ Each detector is connected to a MAROC chip, which digitizes its output.
 A MAROC chip has 64 "channels", 0..63.
 When setting the parameters of a MAROC chip, GAINxx is the gain of channel xx.
 
-The "Detector coordinates" of a pixel is (d, c)
+The "Detector coordinates" of a pixel is (c, d)
 where d is the number of the detector (0..3)
 and c is the MAROC channel for that pixel (0..63).
 
