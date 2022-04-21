@@ -7,6 +7,7 @@ Setup:
 1. Turn on Quabo power: ``power.py on``
 1. See which quabos are there: ``get_uids.py``
 1. Boot the Quabos: ``config.py --reboot``.
+1. Direct housekeeping packets: ``config.py --hk_dest``
 
 For each run (repeat as needed; edit config files as needed):
 
@@ -37,6 +38,8 @@ These numbers are used to identify them in the options below.
 ``--ping``: ping quabos
 
 ``--init_daq_nodes``: copy current software to DAQ nodes.
+
+``--hk_dest``: direct housekeeping packets to this node
 
 ``--redis_daemons``: start the daemons that write GPS, WR, and HK data to Redis
 
