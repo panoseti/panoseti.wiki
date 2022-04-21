@@ -99,13 +99,17 @@ The Echo response to this command (only) will consist of the data read back from
 |26[3:0]		   |flash_width, 0 to 15     |
 |28-63			   |unused                   |
 
-**acq_mode**[7:0] =	0x0 for data-taking disabled  
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x01 for Image Mode(Packets generated in MB core),   
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x02 for PulseHeight Mode(PHM)  
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x11 for PH Mode, no BL subtract  
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x03 for 16-bit High Speed Image Mode(HS-IM)  
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x06 for 8-bit High Speed Image Mode  
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x07 for Simultaneous Mode(8-bit HS-IM and PHM )  
+**acq_mode**[7:0] =	0x00 for data-taking disabled  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x01 for Pulse Height Mode, BL subtract  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x11 for PH Mode, no BL subtract     
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x02 for 16-bit Image Mode   
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x03 for Simultaneous Mode(16-bit Image Mode and Pulse Hight Mode)  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x06 for 8-bit Image Mode  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;0x07 for Simultaneous Mode(8-bit Image Mode and Pulse Hight Mode)  
+***Note:***                          bit0 is for Pulse Height Mode  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; bit1 is for Image Mode  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; bit2 is for 8-bit or 16-bit mode (only valid for Image Mode)  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; bit4 is for BL subtraction  
 
 **acq_interval**[15:0] for image mode, interval, in steps of 1us, over which pixel triggers are accumulated.  
 
