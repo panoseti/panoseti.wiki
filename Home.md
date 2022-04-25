@@ -62,3 +62,9 @@ Other documents (let's try to move these here):
     * [Compute thread](wiki/Data-recorder:-compute-thread)
     * [Output thread](wiki/Data-recorder:-output-thread)
     * [Building and debugging the hashpipe program](wiki/Building-and-debugging-the-hashpipe-program)
+
+## White Rabbit
+* [Introduction](wiki/White-Rabbit-introduction)
+* [Filesystem initialization](wiki/White-Rabbit-filesystem-initialization)
+* [SFP transceivers for WR](wiki/SFP-transceivers-for-WR)
+* [Status check](wiki/White-Rabbit-status-check)
