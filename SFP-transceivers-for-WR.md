@@ -19,7 +19,7 @@ The connection between the raspberry pi and sfp connector is as follow.
    Then select "Interface Options-->I5 I2C-->Yes!"
 3. install wiringpi
     ```shell
-        pip install wiringpi
+        sudo pip install wiringpi
     ```
 4. clone and run the python code for re-programming  
     You can clone the repository to your raspberry pi
@@ -48,7 +48,7 @@ The part number of SFP transeivers for WR in PANOSETI is like this:
 ```
     PS-FB-TX1310
 ```  
-Which means **P**ano**S**eti-**F**iber**S**tore-**TX** wavelength is **1310**nm.
+Which means **P**ano**S**eti-**F**i**B**erStore-**TX** wavelength is **1310**nm.
 
 ## Checksum
 During the test, I found that WR-LEN doesn’t care about the checksum, but WRPC
