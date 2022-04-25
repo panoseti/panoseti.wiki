@@ -22,7 +22,7 @@ Some python code are designed for reprogramming sfp transceivers. You can get th
         sudo python FiberStore_SFP_Reprogram.py
     ```
     If everything goes well, you should see  
-![program_sfp_transceivers](figures/program_sfp_transceivers.png)  
+![program_sfp_transceivers](https://github.com/panoseti/panoseti/blob/master/doc/program_sfp_transceivers.png)  
     The printed out information is as follow:  
     (1) The original part number of the sfp transceiver;  
     (2) The part number you want to write to your sfp transceiver: there are two default part numbers: PS-FB-TX1310 and PS-FB-RX1310.   
