@@ -2,7 +2,7 @@ WR PTP Core uses a flash memory chip on the carrier as a default place for stori
 We have two options to initialize the filesystem in PANOSETI project. I prefer the first option. If you don't have a ethernet cable, the second option should also work.  
 * **Option 1**: initialize the filesystem by using [panoseti_tftp](https://github.com/panoseti/panoseti/blob/master/control/panoseti_tftp.py) package.  
     1) prepare for the filesystem file  
-    You can get the file [here](./wrpc_filesys), and then you need to put the file in the same directory as panoseti_tftp.py in.
+    You can get the file [here](https://github.com/panoseti/panoseti/blob/master/control/wrpc_filesys), and then you need to put the file in the same directory as panoseti_tftp.py in.
     1) run the following code to upload the wrpc_filesys to the quabo  
     In the example, the IP address of the quabo is 192.168.3.248.
     ```python
