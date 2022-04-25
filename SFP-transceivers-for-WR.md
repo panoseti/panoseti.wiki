@@ -1,5 +1,10 @@
+## SFP transceiver requirements
+The SFP transceiver requirements for White Rabbit are as follow:  
+* In PANOSETI project, the SFP transceivers for WR should be ordered from FiberStore([SFP-GE-BX10U-1310](https://www.fs.com/products/35733.html?attribute=1816&id=309090) and [SFP-GE-BX10D-1490](https://www.fs.com/products/35734.html?attribute=1816&id=309091)), and they should be re-programmed, and labeled as PS-FS-TX1310 or PS-FS-RX1310.  
+* The 1Gbit bidirectional transceivers for WR using [single mode fiber](https://www.fs.com/search_result?keyword=single%20mode%20fiber%20lc%20to%20lc).  
+* Two different kinds of SFP transceivers should be used on the quabo side and WRS side. For example, if you use PS-FS-TX1310 on the quabo side, you have to use PS-FS-RX1310 on the WRS side.    
 ## Re-Program SFP transceivers
-We use fiber store SFP transceivers ([SFP-GE-BX10U-1310](https://www.fs.com/products/35733.html?attribute=1816&id=309090) and [SFP-GE-BX10D-1490](https://www.fs.com/products/35734.html?attribute=1816&id=309091)) in PANOSETI project, and we finish the calibration work for the transceivers. The two transceivers have the same part number in the EEPROM, so we need to re-program them, so that WR can recognize both of them. You need some hardware and software to finish the re-program work.  
+We use fiber store SFP transceivers in PANOSETI project, and we finish the calibration work for the transceivers. The two transceivers have the same part number in the EEPROM, so we need to re-program them, so that WR can recognize both of them. You need some hardware and software to finish the re-program work.  
 1. prepare a Raspberry Pi  
 We use a Raspberry Pi for sfp transceivers reprogramming, so that’s the key
 hardware you need. At the same time, We also need a sfp connector, which is
@@ -17,7 +22,11 @@ The connection between the raspberry pi and sfp connector is as follow.
         pip install wiringpi
     ```
 4. clone and run the python code for re-programming  
-Some python code are designed for reprogramming sfp transceivers. You can get the code [here](./code). You need to copy the two python files to your raspberry pi, and then run FiberStore_SFP_Reprogram.py as root.   
+    You can clone the repository to your raspberry pi
+    ```
+        git clone https://github.com/panoseti/sfp_reprogram.git
+    ```   
+    and then run FiberStore_SFP_Reprogram.py as root.   
     ```shell
         sudo python FiberStore_SFP_Reprogram.py
     ```
