@@ -2,6 +2,7 @@
 The SFP transceiver requirements for White Rabbit are as follow:  
 * In PANOSETI project, the SFP transceivers for WR should be ordered from FiberStore([SFP-GE-BX10U-1310](https://www.fs.com/products/35733.html?attribute=1816&id=309090) and [SFP-GE-BX10D-1490](https://www.fs.com/products/35734.html?attribute=1816&id=309091)), and they should be re-programmed, and labeled as PS-FS-TX1310 or PS-FS-RX1310.  
 * The 1Gbit bidirectional transceivers for WR using [single mode fiber](https://www.fs.com/search_result?keyword=single%20mode%20fiber%20lc%20to%20lc).  
+* The type of the single fiber should be a [G652](https://ohwr.org/project/white-rabbit/wikis/SFP#fibre-g652-type), which is optimised for 1310nm.
 * Two different kinds of SFP transceivers should be used on the quabo side and WRS side. To get the best performance, we need to use PS-FB-RX1310 on the WRS side, and use PS-FB-TX1310 on the quabo side.  
 More information about the SFP transceiver requriements for WR can be found here([1](https://ohwr.org/project/white-rabbit/wikis/SFP),[2](https://ohwr.org/project/white-rabbit/wikis/non-compliantSFP)).  
 ![sfp_transceiver_requirements](https://github.com/panoseti/panoseti/blob/master/doc/sfp_transceiver_requirements.jpg)   
