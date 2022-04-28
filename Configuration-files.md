@@ -162,15 +162,23 @@ Example:
              x,x,x     // per octave
         ]
     },
-   "max_file_size_mb": 1000
+   "max_file_size_mb": 1000,
+   "flash_params": {
+        rate: 3,
+        level: 12,
+        width: 5
+    }
 }
 
 ```
 All elements are optional.
-Can have only one image element.
-Integration time must by multiple of 10??  Must divide 1000000.
-Image files are always 16 bit.
-run_type is **science**, **engineering**, or **calibration**.
+
+* **image**: enable image mode
+    * integration_time_usec: must be a multiple of 10??  Must divide 1000000.
+    * **nsum**: sum this many images per output frame
+* **run_type**: **science**, **engineering**, or **calibration**.
+* **max_file_size_mb**: start a new output file when this size is exceeded.
+* **flash_params**: LED flasher parameters. See [Quabo packet interface](#Quabo-packet-interface)
 
 ## Quabo UIDs (quabo_uids.json)
 
