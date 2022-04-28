@@ -134,8 +134,8 @@ The Echo response to this command (only) will consist of the data read back from
 &ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;6&emsp;3052 Hz  
 &ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;7&emsp;6104 Hz  
 
-**flash_level** controls the level of the DC supply to the pulser, 0 to 10v in 312mv steps  
-**flash_width** controls the width of the pulse driving the LED, 1.5 to 24 ns in 1.5ns steps  
+**flash_level**(0-31) controls the level of the DC supply to the pulser, 0 to 10v in 312mv steps  
+**flash_width**(0-15) controls the width of the pulse driving the LED, 1.5 to 24 ns in 1.5ns steps  
 
 **en_WR_UART** is a bit that, when set, directs the White Rabbit shell command and reporting to the UART connection on J3, rather than using the UDP interface.  
 
