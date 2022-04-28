@@ -178,7 +178,7 @@ All elements are optional.
     * **nsum**: sum this many images per output frame
 * **run_type**: **science**, **engineering**, or **calibration**.
 * **max_file_size_mb**: start a new output file when this size is exceeded.
-* **flash_params**: LED flasher parameters. See [Quabo packet interface](wiki/Quabo-packet-interface)
+* **flash_params**: LED flasher parameters. See [Quabo packet interface](Quabo-packet-interface)
 
 ## Quabo UIDs (quabo_uids.json)
 
