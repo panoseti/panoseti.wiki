@@ -27,15 +27,14 @@ how to use them, and how they're implemented.
 * [File names](wiki/Data-file-names)
 * [Pixel indexing](wiki/Pixel-indexing)
 
-## Pulse finding
-* [Introduction](wiki/Pulse-finding:-intro)
-* [Algorithm](wiki/Pulse-finding:-algorithm)
-* [Statistics](wiki/Pulse-finding:-statistics)
-* [Performance](wiki/Pulse-finding:-performance)
-
-## Data analysis web interface
-
-* [Summary](wiki/Web-summary)
+## Data analysis
+* Pulse finding
+    * [Introduction](wiki/Pulse-finding:-intro)
+    * [Algorithm](wiki/Pulse-finding:-algorithm)
+    * [Statistics](wiki/Pulse-finding:-statistics)
+    * [Performance](wiki/Pulse-finding:-performance)
+* [Generating test data](wiki/Generating-test-data)
+* [Web interface](wiki/Web-summary)
 
 ## Hardware and firmware documentation
 
