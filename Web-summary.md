@@ -2,7 +2,7 @@ Summary of a web interface to PanoSETI data and data products.
 
 Currently this is a prototype.
 It's located
-[here](https://setiathome.berkeley.edu),
+[here](https://setiathome.berkeley.edu/panoseti/),
 on the server that used to host SETI@home.
 Three data files (in the old HDF5 format) are
 stored there.
