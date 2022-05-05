@@ -8,7 +8,7 @@ is stored in a data/ directory.
 The computers at observatories are considered unreliable -
 they may go up and down, or their Internet connection may fail.
 They have limited storage - enough for a few days of observing,
-but not for years of data.
+but not years.
 
 There are one or more "main servers", which
 * are located in data centers, and are considered reliable;
@@ -16,9 +16,10 @@ There are one or more "main servers", which
 * are accessible via HTTPS on the Internet, and have Apache.
 
 The main servers are where scientists analyze and visualize PanoSETI data.
-Each one provides a web interface where data can be browed.
+Each one provides a web interface where all data can be browsed.
+Scientists can develop and run their own analysis programs on the servers.
 
-## Copying data
+## Copying data to main servers
 
 Currently Lick is the only observatory.
 A machine at UCB - centurion.ssl.berkeley.edu -
