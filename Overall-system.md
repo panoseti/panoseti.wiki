@@ -3,21 +3,21 @@ A proposal for the overall computing/storage structure of PanoSETI:
 There are one or more observatories (Lick, Palomar).
 Each has a head node where data
 (the results of recent observation runs)
-is stored in a data/ directory.
+is stored.
 
 The computers at observatories are considered unreliable -
 they may go up and down, or their Internet connection may fail.
-They have limited storage - enough for a few days of observing,
+They have limited storage - perhaps enough for a week of observing,
 but not years.
 
 There are one or more "main servers", which
 * are located in data centers, and are considered reliable;
-* have enough storage to hold the archive of data from all observatories.
+* have enough storage to archive all data from all observatories.
 * are accessible via HTTPS on the Internet, and have Apache.
 
 The main servers are where scientists analyze and visualize PanoSETI data.
-Each one provides a web interface where all data can be browsed.
-Scientists can develop and run their own analysis programs on the servers.
+Each one provides a web interface where archived data can be browsed.
+Scientists can develop and run analysis programs on the main servers.
 
 ## Copying data to main servers
 
