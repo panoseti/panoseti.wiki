@@ -164,9 +164,9 @@ Example:
     },
    "max_file_size_mb": 1000,
    "flash_params": {
-        rate: 3,
-        level: 12,
-        width: 5
+        "rate": 3,
+        "level": 12,
+        "width": 5
     }
 }
 
