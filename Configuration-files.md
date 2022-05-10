@@ -90,6 +90,8 @@ Optional: default is '192.168.1.254'.
 **gps_port**: serial port path of the GPS receiver.
 Optional: default '/dev/ttyUSB0'.
 
+**azimuth** and **elevation** are present only if the telescope has a fixed mount.
+
 The repo has config files for current sites
 (obs_config_lick.json, obs_config_ucb.json).
 At a given site, make a symbolic link 'obs_config.json' to the appropriate file.
