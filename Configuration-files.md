@@ -182,6 +182,21 @@ All elements are optional.
 * **max_file_size_mb**: start a new output file when this size is exceeded.
 * **flash_params**: LED flasher parameters. See [Quabo packet interface](Quabo-packet-interface)
 
+rate is a 3-bit value controlling the rate of flashes from the Mobo LED:
+```
+    0 1PPS (sync’ed to the internal 1PPS)
+    1 95 Hz
+    2 191 Hz
+    3 381 Hz
+    4 763 Hz
+    5 1526 Hz
+    6 3052 Hz
+    7 6104 Hz
+```
+level(0-31) controls the level of the DC supply to the pulser, 0 to 10v in 312mv steps
+
+width(0-15) controls the width of the pulse driving the LED, 1.5 to 24 ns in 1.5ns steps
+
 ## Quabo UIDs (quabo_uids.json)
 
 The UIDs of the Quabos in an observatory.
