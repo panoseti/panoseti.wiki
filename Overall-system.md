@@ -43,7 +43,7 @@ various derived files (histograms, pulse results, etc.).
 To do this, run
 
     analysis/pulse.py
-    analysis/write-images.py
+    analysis/write_images.py
 
 on the main server.
 
