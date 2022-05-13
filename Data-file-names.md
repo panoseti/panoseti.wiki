@@ -31,7 +31,7 @@ but for readability let's use the order below.
 
 ## Directory names
 
-Name format: `obs_Lick.start_2022-02-01T05:29:34Z.runtype_=eng`
+Name format: `obs_Lick.start_2022-02-01T05:29:34Z.runtype_eng`
 
 'obs' is the observing location: 'Lick', 'Palomar', etc.
 
@@ -46,11 +46,11 @@ runtype is
 
 ## File names
 
-Name format: `start_2022-02-01T07:30:08Z.dp_3.bpp_2.dome_0.module_14.seqno_5.pff`
+Name format: `start_2022-02-01T07:30:08Z.dp_img16.bpp_2.dome_0.module_14.seqno_5.pff`
 
 'start' is the start date/time for this file, formatted as above.
 
-'dp' is the data product:
+'dp' is the data product: 'img8, 'img16', or 'ph16'
 
 'bpp' is the bytes per pixel: 1 or 2.
 
