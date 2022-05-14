@@ -7,6 +7,7 @@ The PanoSETI control system uses several configuration files:
 * [Quabo Info](#quabo-info-quabo_infojson)
 * [Detector info](#detector-info-detector_infojson)
 * [Quabo calibration](#quabo-calibration-quabo_calibrationjson)
+* [Pointing](#pointing-pointingjson)
 
 When you do observing, you'll need to make your own instances of some of
 these files.
@@ -37,6 +38,7 @@ Example:
         "quabo_socket": 4
     },
     "wr_ip_addr": "192.168.1.254",
+    "dome_controller_ip_addr", "192.1.2.3",
     "gps_port": "/dev/ttyUSB0",
     "domes": [
         {
@@ -73,7 +75,6 @@ Example:
                 ...
             ]
         }
-
     ]
 }
 ```
@@ -86,6 +87,8 @@ If the module has a mixture you the two, use an array, e.g.:
 
 **wr_ip_addr**: IP address of the White Rabbit receiver.
 Optional: default is '192.168.1.254'.
+
+**dome_controller_ip_addr**: the IP address of the dome control computer.
 
 **gps_port**: serial port path of the GPS receiver.
 Optional: default '/dev/ttyUSB0'.
@@ -311,3 +314,33 @@ Example:
 (used for quabo config)
 
 **n, m**: ADC = m * gain * PE_threshold + n
+
+## Pointing (pointing.json)
+
+(Proposal)
+
+If the observatory's telescopes are on movable mounts,
+a recording run's pointing trajector is specified in the following config file:
+
+```
+    "domes": [
+        {
+            "modules": [
+                {
+                     "start_ra": 100,
+                     "start_dec": 35,
+                     or
+                     "start_alt": 50,
+                     "start_az": 50
+
+                     "track": 1
+                },
+                ... other modules
+            ]
+        }
+        ... other domes
+    ]
+```
+The order of domes and modules is that of obs_config.json.
+The starting position is given as either RA/dec or alt/azimuth.
+**track** is 1 if the telescope should track; the default is 0.
