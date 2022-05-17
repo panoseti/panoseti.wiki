@@ -1,17 +1,12 @@
-Summary of a web interface to PanoSETI data and data products.
+A web interface for browsing PanoSETI data and data products
+is [here](https://setiathome.berkeley.edu/panoseti/).
 
-Currently this is a prototype.
-It's located
-[here](https://setiathome.berkeley.edu/panoseti/),
-on the server that used to host SETI@home.
-Three data files (in the old HDF5 format) are
-stored there.
+
 They have been processed with the pulse finding and image extraction programs.
-Eventually we should
 
-* Move this to its own server.
+
 * Automate the process of moving files there after observing runs, and processing them.
-* Expand the range of data products and visualizations.
+
 
 ## Main page
 
@@ -64,7 +59,9 @@ Links to pulse-related data for a particular pixel, including
 ## Implementation
 
 The web pages are implemented by PHP scripts.
-They use the Bootstrap CSS system, with a dark-background style.
+
+The site is hosted on the server that used to host SETI@home.
+Eventually we should move it to its own server.
 
 Graphs use the [D3.js](https://d3js.org/) javascript library.
 You can use the mouse to zoom or pan graphs.
