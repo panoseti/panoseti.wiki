@@ -1,44 +1,32 @@
 A web interface for browsing PanoSETI data and data products
 is [here](https://setiathome.berkeley.edu/panoseti/).
-
-
-They have been processed with the pulse finding and image extraction programs.
-
-
-* Automate the process of moving files there after observing runs, and processing them.
-
+The pages are as follows.
 
 ## Main page
 
-Currently a list of the data files.
-Eventually: an interface for browsing data files.
+A list of observing runs.
 
-[View](https://setiathome.berkeley.edu/panoseti/)
+## Observing run page
 
-[Source](https://github.com/panoseti/panoseti/blob/master/web/index.php)
+A list of the files comprising the run:
+
+* Data files
+* Ancillary files (config files, etc.)
 
 ## Data file page
 
-Links to the data products for a particular data file.
-Currently:
+Links to data derived from the given file.
 
-* Image data.
+* Pixel value histogram
+* Frame browser
+* Movies: .mp4 files showing the data at 25 FPS
+* An interface for creating new movies with specified min/max pixel values and durations.
 * Pulse data for a sampling of pixels.
 
-If the file has data from 2 domes, there are separate links for each dome.
+## Frame browser
 
-[example](https://setiathome.berkeley.edu/panoseti/data_file.php?name=PANOSETI_LICK_2021_07_15_05-04-15.h5)
-
-[Source](https://github.com/panoseti/panoseti/blob/master/web/data_file.php)
-
-## Image data
-
-An interface for viewing the 32x32 images in grayscale,
-with buttons for moving forward and backward by various amounts.
-
-[Example](https://setiathome.berkeley.edu/panoseti/image.php?file=PANOSETI_LICK_2021_07_15_05-04-15.h5&module=0&frame=108000)
-
-[Source](https://github.com/panoseti/panoseti/blob/master/web/image.php)
+Lets you browse the file one frame at a time,
+and move forward or back by 1 frame or 1 second.
 
 ## Pulse data
 
@@ -51,10 +39,6 @@ Links to pulse-related data for a particular pixel, including
     * The standard deviation of pulse intensities
     * Pulses above 3 sigma
     * A form for showing pulses above a given thresshold.
-
-[Example](https://setiathome.berkeley.edu/panoseti/pulse.php?file=PANOSETI_LICK_2021_07_15_05-04-15.h5&module=0&pixel=128)
-
-[Source](https://github.com/panoseti/panoseti/blob/master/web/image.php)
 
 ## Implementation
 
