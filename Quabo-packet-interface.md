@@ -262,7 +262,7 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 
 **I33MON**[15:0] is the current of the 3.3v supply to the FPGA, 37.8uA/LSB  
 
-**TEMP1**[15:0] is the temperature read from the TMP125,  temp = .0625*N, in degrees C (signed quantity)  
+**TEMP1**[15:0] is the temperature read from the TMP125,  temp = 0.25*N, in degrees C (signed quantity)  
 
 **TEMP2**[15:0] is the temperature read from the FPGA,  temp = N/130.04 -273.15 in deg C  
 
