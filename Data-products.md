@@ -1,3 +1,7 @@
+NEEDS TO BE CLEANUP UP AND COMPLETED
+
+WHAT EXACTLY IS THIS DOCUMENTING?
+
 ## image data:
 
     pkt_nsec: integer, nsec since last WR second (from quabo)
