@@ -1,13 +1,17 @@
-
-## Commands
+# Observing cookbook
 
 To do an observing run:
+first, log into a [head node](wiki/Nodes-and-modules) and cd to panoseti/control.
+Edit [config files](wiki/Configuration-files) as needed.
 
 Setup:
 1. Turn on Quabo power: ``power.py on``
-1. See which quabos are there: ``get_uids.py``
+1. See which quabos are present: ``get_uids.py``
 1. Boot the Quabos: ``config.py --reboot``.
 1. Direct housekeeping packets: ``config.py --hk_dest``
+1. Set detector voltage: ``config.py --hv_on``
+1. Calibrate Maroc chips: ``config.py --maroc_config``
+1. Start daemons to send data to Redis: ``config.py --redis_daemons``
 
 For each run (repeat as needed; edit config files as needed):
 
@@ -18,6 +22,28 @@ For each run (repeat as needed; edit config files as needed):
 Shut down:
 
 1. Turn off Quabo power: ``power.py off``
+1. Stop daemons (optional): ``config.py --stop_redis_daemons``
+
+## Data files
+
+An observing run produces a "run directory" containing set of data files.
+The run directory is created in ``~/data``.
+The directory and file names are described [here](wiki/Data-file-names).
+
+For your convenience, the start/stop scripts create the following symlinks:
+
+* ``run`` is a link to the run directory
+* ``img`` is a link to the first image file
+* ``ph`` is a link to the first pulse-height file
+* ``hk`` is a link to the file containing housekeeping data.
+
+The script ``show_pff.py`` displays an image file (one frame at a time)
+using ASCII characters.
+This is useful for verifying that everything is working.
+You can specify an image file name;
+with no argument it displays ``img``.
+
+# Script details
 
 ## get_uids.py
 
