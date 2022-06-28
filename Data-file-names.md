@@ -31,7 +31,7 @@ but for readability let's use the order below.
 
 ## Directory names
 
-Name format: `obs_Lick.start_2022-02-01T05:29:34Z.runtype_eng`
+Name format: `obs_Lick.start_2022-02-01T05:29:34Z.runtype_eng.pffd`
 
 'obs' is the observing location: 'Lick', 'Palomar', etc.
 
