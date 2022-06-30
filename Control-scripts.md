@@ -5,7 +5,7 @@ first, log into a [head node](wiki/Nodes-and-modules) and cd to panoseti/control
 Edit [config files](wiki/Configuration-files) as needed.
 
 Setup:
-1. Open dome ????
+1. Open dome; Astrograph/Nextdome????  point telescope?
 1. Turn on Quabo power: ``power.py on``
 1. See which quabos are present: ``get_uids.py``
 1. Boot the Quabos: ``config.py --reboot``.
