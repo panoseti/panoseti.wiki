@@ -11,7 +11,6 @@ how to use them, and how they're implemented.
 
 ## Configuration and control
 
-* [Quick start](wiki/quickstart)
 * [Overview](wiki/daq-system-overview)
 * [Nodes and modules](wiki/Nodes-and-modules)
 * [Configuration files](wiki/Configuration-files)
