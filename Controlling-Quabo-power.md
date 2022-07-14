@@ -1,9 +1,12 @@
 The Quabos are powered via a Digital Loggers Inc. LPC9 power supply.
 The power can be turned on or off with
 
-    power.py [on|off]
+    power.py [ups1] [on|off]
 
 If run with no argument, it shows the current status.
+
+A ups name (from obs_config.json) can be specified.
+The default is "ups".
 
 ## Docs
 
