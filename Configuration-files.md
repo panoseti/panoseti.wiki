@@ -37,6 +37,10 @@ Example:
         "url": "http://admin:1234@192.168.0.100",
         "quabo_socket": 4
     },
+    "ups1": {
+        "url": "http://admin:1234@192.168.0.101",
+        "quabo_socket": 4
+    },
     "wr_ip_addr": "192.168.1.254",
     "dome_controller_ip_addr", "192.1.2.3",
     "gps_port": "/dev/ttyUSB0",
