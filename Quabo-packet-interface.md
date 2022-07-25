@@ -290,10 +290,10 @@ We have two kinds of packets sent from each quadrant board to the host’s UDP p
 |3			       |packet_no[15:8]          |
 |4			       |BOARDLOC[7:0]            |
 |5			       |BOARDLOC[15:8]           |
-|6			       |UTC[7:0]                 |
-|7			       |UTC[15:8]                |
-|8			       |UTC[23:16]               |
-|9			       |UTC[31:24]               |
+|6			       |TAI[7:0]                 |
+|7			       |TAI[15:8]                |
+|8			       |TAI[23:16]               |
+|9			       |TAI[31:24]               |
 |10			       |NANOSEC[7:0]             |
 |11			       |NANOSEC[15:8]            |
 |12			       |NANOSEC[23:16]           |
@@ -314,10 +314,10 @@ We have two kinds of packets sent from each quadrant board to the host’s UDP p
 |3			       |packet_no[15:8]          |
 |4			       |BOARDLOC[7:0]            |
 |5			       |BOARDLOC[15:8]           |
-|6			       |UTC[7:0]                 |
-|7			       |UTC[15:8]                |
-|8			       |UTC[23:16]               |
-|9			       |UTC[31:24]               |
+|6			       |TAI[7:0]                 |
+|7			       |TAI[15:8]                |
+|8			       |TAI[23:16]               |
+|9			       |TAI[31:24]               |
 |10			       |NANOSEC[7:0]             |
 |11			       |NANOSEC[15:8]            |
 |12			       |NANOSEC[23:16]           |
@@ -342,7 +342,7 @@ Now, High-Speed Image mode is implemented. The image packets are generated in FP
 
 **BOARDLOC**[15:0] is the aperture number (8b) concatenated with the quadrant number (2b) padded with 0s.
 
-**UTC**[31:0] is Universal Time, in seconds, from the White Rabbit infrastructure. For now, we just use 10bits here.  
+**TAI**[31:0] Temps Atomique International, is the international atomic time scale based on a continuous counting of the SI second. TAI is currently ahead of UTC by 37 seconds(More information [here](http://leapsecond.com/java/gpsclock.htm)). The TAI time is from the White Rabbit infrastructure. For now, we just use 10bits here.  
 
 **NANOSEC**[31:0] is number of nanoseconds since the last tick of UTC
 
