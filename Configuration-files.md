@@ -55,6 +55,7 @@ Example:
                     "mobo_serialno": "M11",
                     "quabo_version": "qfp",
                     "ip_addr": "128.1.2.0",
+                    "ups": "ups1",
                     "azimuth": 77,
                     "elevation": 77,
                     "position_angle": 77
@@ -72,6 +73,7 @@ Example:
                     "mobo_serialno": "M12",
                     "quabo_version": "qfp",
                     "ip_addr": "128.1.3.0",
+                    "ups": "ups",
                     "azimuth": 77,
                     "elevation": 77,
                     "position_angle": 77
@@ -98,6 +100,8 @@ Optional: default is '192.168.1.254'.
 Optional: default '/dev/ttyUSB0'.
 
 **azimuth** and **elevation** are present only if the telescope has a fixed mount.
+
+**ups**: the name of the power supply to which the module's quabos are connected.  Default 'ups'.
 
 The repo has config files for current sites
 (obs_config_lick.json, obs_config_ucb.json).
