@@ -33,11 +33,11 @@ Example:
 {
     "name": "Lick",
     "comment": "Example config file",
-    "ups": {
+    "power_strip": {
         "url": "http://admin:1234@192.168.0.100",
         "quabo_socket": 4
     },
-    "ups1": {
+    "power_strip1": {
         "url": "http://admin:1234@192.168.0.101",
         "quabo_socket": 4
     },
