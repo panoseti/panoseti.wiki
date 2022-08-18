@@ -33,11 +33,11 @@ Example:
 {
     "name": "Lick",
     "comment": "Example config file",
-    "power_strip": {
+    "wps": {
         "url": "http://admin:1234@192.168.0.100",
         "quabo_socket": 4
     },
-    "power_strip1": {
+    "wps1": {
         "url": "http://admin:1234@192.168.0.101",
         "quabo_socket": 4
     },
@@ -101,7 +101,7 @@ Optional: default '/dev/ttyUSB0'.
 
 **azimuth** and **elevation** are present only if the telescope has a fixed mount.
 
-**ups**: the name of the power supply to which the module's quabos are connected.  Default 'ups'.
+**wps**: the name of the Web power switch to which the module's quabos are connected.  Default 'wps'.
 
 The repo has config files for current sites
 (obs_config_lick.json, obs_config_ucb.json).
