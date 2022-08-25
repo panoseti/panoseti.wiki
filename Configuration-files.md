@@ -111,8 +111,8 @@ At a given site, make a symbolic link 'obs_config.json' to the appropriate file.
 
 This describes the set of DAQ nodes at an observatory,
 and the range of modules that each one should handle.
-If there are multiple domes,
-a node should handle corresponding modules from all domes.
+Currently the hashpipe program doesn't do coincidence checking.
+If in the future it does, each DAQ node should handle corresponding modules from all domes.
 
 Example:
 ```
@@ -125,6 +125,7 @@ Example:
             "data_dir": "/home/panoseti/data",
             "ip_addr": "128.1.1.1.1",
             "module_ids": "0-127",
+            "bindhost": "eth0"
         },
         {
             "username": "panoseti",
@@ -144,6 +145,9 @@ Example:
 * **username**: the account on the node to use.
 
 * **data_dir**: the directory in which to store files.
+
+* **bindhost**: the argument for the BINDHOST=x command passed to hashpipe.
+Optional; default is "0.0.0.0" but some nodes require "eno1".
 
 The repository contains files for various sites (e.g. daq_config_ucb.json).
 At a given site, make a symbolic link from 'daq_config.json' to the appropriate file.
