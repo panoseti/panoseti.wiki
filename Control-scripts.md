@@ -85,7 +85,7 @@ Start producing data on selected quabos, and recording it.
 
 Options:
 
---no_record    set up for recording, but don't record (for Hashpipe debugging)
+--no_hv    Don't turn on quabo high voltage.  For debugging (e.g. to test performance during the day).
 
 ## status.py
 
