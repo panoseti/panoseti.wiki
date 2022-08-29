@@ -148,6 +148,101 @@ The Echo response to this command (only) will consist of the data read back from
 
 Resets state machines and packet counter.
 
+* Set Stepper command (Packet Length 64 bytes) 
+  
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------|  
+|0			           |0x85 or 0x05             |
+|4, 5			         |#steps, signed 16b number|
+|6 [2]			       |focus limits on          |
+|8			           |fan speed, 0 to 15       |
+
+* Set Channel Mask command(Packet Length 64 bytes)
+
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------|
+|0			           |0x86 or 0x06             |
+|1-3			         |unused                   |
+|4			           |chip0mask[7:0]           |
+|5			           |chip0mask[15:8]          |
+|6			           |chip0mask[23:16]         |
+|7			           |chip0mask[31:24]         |
+|8			           |chip0mask[39:32]         |
+|9			           |chip0mask[47:40]         |
+|10			           |chip0mask[55:48]         |
+|11			           |chip0mask[63:56]         |
+|12-19			       |chip1mask[63:0]          |
+|20-27			       |chip2mask[63:0]          |
+|28-35			       |chip3mask[63:0]          |
+|36			           |OR-masks[7:0] (see below)|
+|37			           |OR-masks[8] (see below)  |
+|38-63			       |unused                   |
+
+These are the channel mask bits, one per pixel, which can be set in the firmware to disable any number of channel triggers.  Channel triggers can also be disabled by writing to the MAROC setup registers, but setting the mask using this command is faster and doesn’t disrupt the MAROC settings.  The channel mask bits are in channel order as numbered in the Maroc chip, these are related to the pixel locations through a lookup table (which is different for the BGA and QFP versions)  
+The OR-masks bits are as follows:  
+[0]&ensp;&ensp;chip0_OR1  
+[1]&ensp;&ensp;chip0_OR2  
+[2]&ensp;&ensp;chip1_OR1  
+[3]&ensp;&ensp;chip1_OR2  
+[4]&ensp;&ensp;chip2_OR1  
+[5]&ensp;&ensp;chip2_OR2  
+[6]&ensp;&ensp;chip3_OR1  
+[7]&ensp;&ensp;chip3_OR2  
+[8]&ensp;&ensp;multi-chip OR  
+[15:9]&ensp;&ensp;unused  
+Each MAROC has two ORed outputs and there is a single mask bit for each of these.  There is also a wire-ORed connection among all four Quabos which we’ve never used, which can be masked by setting the multi-chip OR bit.  
+
+* Calibrate PH Baseline command(Packet Lenght 64 bytes)  
+  
+|Payload offset    | Bytes Contents          |  
+|:-----------------|:------------------------|  
+|0			           |0x07                     |
+|1-63			         |unused                   |  
+
+The quabo sends back a list of 256 numbers, starting at byte 4 of the packet, with the measured offset for each channel, a 16-bit little-Endian value. We don't actually use this info, and it might be useful for debugging.  
+
+* Shutter command (Packet Length 64 bytes)
+
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------| 
+|0			           |0x88 or 0x08             |
+|1 [0]			       |shutter open/close (high is open)|  
+
+* Led Flasher Selection command (Packet Length 64 bytes)
+
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------| 
+|0			           |0x89 or 0x09             |
+|1 [0]			       |select new/old led flasher (high is for the new led flasher selection)|
+
+* IM-PH IP Setting command (Packet Length 64 bytes)
+  
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------| 
+|0			           |0x8a or 0x0a             |
+|1 			           |PH_IP_3 (e.g. 192)       |
+|2			           |PH_IP_2 (e.g. 168)       |
+|3			           |PH_IP_1 (e.g. 1)         |
+|4			           |PH_IP_0 (e.g. 100)       |
+|5			           |IM_IP_3 (e.g. 192)       |
+|6			           |IM_IP_2 (e.g. 168)       |
+|7			           |IM_IP_1 (e.g. 1)         |
+|8			           |IM_IP_0 (e.g. 99)        |
+
+This command is used for setting IP addresses for PH packets and IM packets. The default IP address is 192.168.1.100. After you send this command, you will get a reply from quabo, which contains the Mac addresses for the 	PH and IM packets. The length of the reply is 12 bytes. The first 6 bytes are the Mac address for PH packets, and the last 6 bytes are the Mac address for IM packets.  
+
+* HK IP Setting command (Packet Length 64 bytes)
+  
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------| 
+|0			           |0x8b or 0x0b             |
+|1 			           |HK_IP_3 (e.g. 192)       |
+|2			           |HK_IP_2 (e.g. 168)       |
+|3			           |HK_IP_1 (e.g. 1)         |
+|4			           |HK_IP_0 (e.g. 100)       |
+
+This command is used for setting IP addresses for HK packets. The default IP address is 192.168.1.100. 
+
 * Set Housekeeping Interval command (Packet Length 64 bytes)  
   
 |Payload offset    | Bytes Contents          |
