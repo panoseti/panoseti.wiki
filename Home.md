@@ -27,7 +27,8 @@ how to use them, and how they're implemented.
 * [Pixel indexing](wiki/Pixel-indexing)
 
 ## Data analysis
-* Pulse finding
+* [Analysis framework](Analysis-framework)
+* Image pulse finding
     * [Introduction](wiki/Pulse-finding:-intro)
     * [Algorithm](wiki/Pulse-finding:-algorithm)
     * [Statistics](wiki/Pulse-finding:-statistics)
