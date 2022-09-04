@@ -4,7 +4,7 @@ There are various types of analysis of PanoSETI data:
 * PH coincidence
 * search for repeated events in a pixel disc over all runs.
 
-There may be more types as time goes on.
+There will be more types as time goes on.
 
 Each analysis may involve either
 
