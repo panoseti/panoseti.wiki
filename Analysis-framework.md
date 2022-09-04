@@ -6,19 +6,21 @@ There are various types of analysis of PanoSETI data:
 
 There will be more types as time goes on.
 
-Each analysis may involve either
+Each analysis type may involve either
 
 1. a single PFF file
-1. a pair of PFF files in the same run
+1. a pair of PFF files in the same observing run
  (corresponding modules from different domes)
-1. a single run
-1. a set of runs (possibly all runs)
+1. a single observing run
+1. a set of observing runs (possibly all of them)
 
-Also, each analysis has
+An "analysis run" is the execution of an analysis program on some data.
+Each analysis run has
 
 * A version of the analysis code.
 Algorithms may evolve over time.
-We want to be able to compare the output of different versions.
+We want to keep a history of results,
+and be able to compare the output of different versions.
 
 * A set of parameters (e.g. thresholds).
 We want to be able to compare the results of different parameter sets.
@@ -29,12 +31,12 @@ We currently have a web interface for browsing and viewing data (observing runs 
 I propose that we extend this interface to include analysis.
 Through the web interface, users (scientists and developers) can
 
-* do an analysis, with given parameters,
+* do an analysis run, with given parameters,
 on given data (a file, a run, or a set of runs)
-* browse analyses; e.g. see all the analyses of a given file
-* view the results of an analysis (as graphs, tables etc.),
+* browse analysis runs; e.g. see all the analyses of a given file
+* view the results of an analysis run (as graphs, tables etc.),
 together with the parameters, software version, etc.
-* add comments or tags to the results of an analysis
+* add comments or tags to an analysis run.
 
 Scientists should also be able to do analyses using a command-line interface.
 The results of these analyses should be visible on the web,
@@ -56,7 +58,7 @@ the analysis parameters, the user name, and so on.
 * The output files of the analysis
 
 The directory may contain subdirectories;
-for example, image pulse analysis might create a directory per pixel.
+for example, image pulse analysis might create a subdirectory per pixel.
 
 Each analysis type has a name: "image_pulse", "ph_coincidence", etc.
 
@@ -64,7 +66,7 @@ Analysis results are stored in a directory hierarchy:
 
 ```
 derived/
-    image_pulse/     # analyses that involve multiple runs
+    image_pulse/     # analyses that involve multiple observing runs
         datetime/    # an analysis run directory
             info.json
             comments.json
@@ -72,7 +74,7 @@ derived/
         ...
     ...
     run0/
-        image_pulse/     # analyses that involve a single run
+        image_pulse/     # analyses that involve a single observing run
             datetime/
                  info.json
                  comments.json
@@ -87,6 +89,6 @@ Each analysis type must provide
 
 * A PHP script that displays the result of an analysis run.
 
-* A PHP script that displays a form for doing a run
+* A PHP script that displays a form for doing an analysis run
 (i.e. the parameters) and a handler for this form
 that performs the run (typically by running a Python script).
