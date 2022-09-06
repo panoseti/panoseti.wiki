@@ -1,17 +1,16 @@
 There are various types of analysis of PanoSETI data:
 
 * image pulse finding
-* PH coincidence
+* PH coincidence between domes
+* Generate basic statistics (pixel histograms and so on)
+* Generate movies and other visualizations
 * search for repeated events in a pixel disc over all runs.
 
 There will be more types as time goes on.
 
 Each analysis type may involve either
 
-1. a single PFF file
-1. a pair of PFF files in the same observing run
- (corresponding modules from different domes)
-1. a single observing run
+1. a single observing run (typically, all the files of a particular type)
 1. a set of observing runs (possibly all of them)
 
 An "analysis run" is the execution of an analysis program on some data.
@@ -66,7 +65,7 @@ Analysis results are stored in a directory hierarchy:
 
 ```
 derived/
-    image_pulse/     # analyses that involve multiple observing runs
+    persistent_pulse/     # analyses that involve multiple observing runs
         datetime/    # an analysis run directory
             info.json
             comments.json
