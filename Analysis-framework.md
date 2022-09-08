@@ -51,7 +51,7 @@ The results of a given analysis are stored in an "analysis directory".
 The name of the directory is the ISO datetime when the analysis was done.
 The directory contains:
 
-* A JSON file "info.json" containing the software version,
+* A JSON file "summary.json" containing the software version,
 the analysis parameters, the user name, and so on.
 * A JSON file 'comments.json" containing comments and tags.
 * The output files of the analysis.
@@ -67,18 +67,39 @@ Analysis results are stored in a directory hierarchy:
 analysis/
     persistent_pulse/     # analyses that involve multiple observing runs
         datetime/    # an analysis run directory
-            info.json
+            summary.json
             comments.json
-            output files
+            output files and directories
         ...
     ...
     run0/
-        image_pulse/     # analyses that involve a single observing run
-            datetime/
-                 info.json
+        img_pulse/     # analyses that involve a single observing run
+            datetime0/
+                 summary.json
                  comments.json
-                 output files
+                 output files and directories
+            datetime1/
+            ...
+        type1/
+            ...
     run1/
+    ...
+```
+
+The output is a type-specific set of files and directories.
+For example, for image pulse the structure is:
+```
+module_1/
+    all_pixels/
+        thresh_0
+        ...
+        thresh_15
+    pixel_0/
+        thresh_0
+        ...
+        thresh_15
+    ....
+module_254/
     ...
 ```
 
