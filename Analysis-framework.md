@@ -33,6 +33,7 @@ In particular, for each analysis:
 * who performed the analysis, and when
 * the parameters that were used
 * the output files
+* A set of comments, e.g. to observe where the analysis worked well or poorly.
 
 This makes it possible, for example
 
@@ -117,12 +118,28 @@ module_254/
 
 ## Interface code for an analysis type
 
-Each analysis type must provide
+To integrate in the framework, an analysis type must provide some pieces of PHP code.
+Here's an example for image pulse analysis.
 
+* img_pulse.inc provides a function img_pulse_form() that prints
+a web form for entering the analysis parameters (window sizes, thresholds, etc.).
 
+* img_pulse_run.php is a handler for this form.
+It assembles the parameters (passed via GET) then runs a Python program
+(img_pulse.py) that does the analysis.
 
-* A PHP script that displays a form for doing an analysis
-(i.e. the parameters) and a handler for this form
-that performs the run (typically by running a Python script).
+* img_pulse_show.php generates a web page showing the results of an analysis.
+Its GET arguments are the name of the observing run and the name of the analysis directory.
 
-* A PHP script that displays the result of an analysis.
+The Python script that does the analysis (img_pulse.py) imports a module analysis_util
+that provides the following functions:
+```python
+make_analysis_dir(analysis_type, run=None)
+```
+This creates the analysis directory (whose name is the current date/time) and returns its path.
+It changes its group owner to panosetigraph and makes it group writeable.
+```
+make_dir(path)
+```
+This creates a directory (within the analysis directory)
+and changes its group ownership and permissions as above.
