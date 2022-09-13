@@ -16,6 +16,10 @@ In the panoseti/ directory, run
 
 Then run make in panoseti/.
 
+## Install gnuplot
+```
+sudo apt install gnuplot
+```
 ## Install Redis
 Redis can be installed by running the following commands
 
