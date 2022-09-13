@@ -1,4 +1,4 @@
-There are various types of analysis of PanoSETI data:
+There are various types of analysis and post-processing of PanoSETI data:
 
 * Image pulse finding
 * PH coincidence between domes
