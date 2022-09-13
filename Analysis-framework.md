@@ -1,12 +1,12 @@
 There are various types of analysis of PanoSETI data:
 
-* image pulse finding
+* Image pulse finding
 * PH coincidence between domes
 * Generate basic statistics (pixel value histograms etc.)
 * Generate movies and other visualizations
-* search for repeated events in a pixel disc over all runs.
+* Find repeated events in a pixel disc over all runs.
 
-There will be more types as time goes on.
+There may be more analysis types as time goes on.
 
 Each analysis type may involve either
 
@@ -18,17 +18,31 @@ Each analysis has attributes:
 
 * The version of the analysis code.
 Algorithms may evolve over time.
-We want to keep a history of results,
-and be able to compare the output of different versions.
 
 * A set of parameters (e.g. thresholds).
-We want to be able to compare the results of different parameter sets.
+
+This document describes a framework for PanoSETI data analysis.
 
 ## Goals
 
-We currently have a web interface for browsing and viewing data (observing runs and files).
-I propose that we extend this interface to include analysis.
-Through the web interface, users (scientists and developers) can
+The first goal of the framework is support iterative algorithm development.
+To this end, we store a complete history of analyses and their results.
+In particular, for each analysis:
+
+* the software version
+* who performed the analysis, and when
+* the parameters that were used
+* the output files
+
+This makes it possible, for example
+
+* to compare the output of different software versions
+on the same data, and evaluate algorithm changes.
+* to compare the results of different parameter sets on given data.
+
+The second goal of the framework is to make it easy for us to do analyses and view their results.
+To this end, the primary interface is Web-based.
+Through this interface, users (scientists and developers) can
 
 * do an analysis, with given parameters,
 on given data (a file, a run, or a set of runs)
@@ -37,13 +51,11 @@ on given data (a file, a run, or a set of runs)
 together with the parameters, software version, etc.
 * add comments or tags to an analysis.
 
-Scientists should also be able to do analyses using a command-line interface.
+Scientists can also do analyses using a command-line interface.
 The results of these analyses should be visible on the web,
 in the same framework.
 
-We need a framework that provides these functions,
-and that allows new analysis programs to be plugged in with little additional work.
-A design for this framework is sketched below.
+The third goal of the framework is to allow new analysis programs to be plugged in with minimal additional work.
 
 ## Directory structure
 
@@ -103,12 +115,14 @@ module_254/
     ...
 ```
 
-## Web code
+## Interface code for an analysis type
 
 Each analysis type must provide
 
-* A PHP script that displays the result of an analysis.
+
 
 * A PHP script that displays a form for doing an analysis
 (i.e. the parameters) and a handler for this form
 that performs the run (typically by running a Python script).
+
+* A PHP script that displays the result of an analysis.
