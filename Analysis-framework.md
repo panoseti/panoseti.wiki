@@ -121,17 +121,17 @@ module_254/
 To integrate in the framework, an analysis type must provide some pieces of PHP code.
 Here's an example for image pulse analysis.
 
-* img_pulse.inc provides a function img_pulse_form() that prints
+* ```img_pulse.inc``` provides a function ```img_pulse_form()``` that prints
 a web form for entering the analysis parameters (window sizes, thresholds, etc.).
 
-* img_pulse_run.php is a handler for this form.
+* ```img_pulse_run.php``` is a handler for this form.
 It assembles the parameters (passed via GET) then runs a Python program
-(img_pulse.py) that does the analysis.
+(```img_pulse.py```) that does the analysis.
 
-* img_pulse_show.php generates a web page showing the results of an analysis.
+* ```img_pulse_show.php``` generates a web page showing the results of an analysis.
 Its GET arguments are the name of the observing run and the name of the analysis directory.
 
-The Python script that does the analysis (img_pulse.py) imports a module analysis_util
+The Python script that does the analysis (```img_pulse.py```) imports a module ```analysis_util```
 that provides the following functions:
 ```python
 make_analysis_dir(analysis_type, run=None)
