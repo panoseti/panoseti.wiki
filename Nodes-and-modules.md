@@ -59,6 +59,5 @@ This is bits 2..9 of its base IP address; IDs range from 0 to 255.
 Each quabo has a 'BOARDLOC,' as explained in [Quabo-packet-interface](https://github.com/panoseti/panoseti/wiki/Quabo-packet-interface).
 This is (module ID) * 4 + (quadrant number), where quadrant numbers range from 0 to 3.
 
-Your daq_config.json file specifies the set of modules handled by each DAQ node.
-If there are multiple domes, data from corresponding modules is
-typically sent to the same DAQ node to allow for coincidence testing. 
+The daq_config.json file specifies the set of modules handled by each DAQ node.
+
