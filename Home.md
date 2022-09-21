@@ -56,14 +56,14 @@ Other documents (let's try to move these here):
 * [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
 
 ## Hashpipe
-* [Hashpipe Overview](wiki/Hashpipe-Overview)
-* [Hashpipe cmdline](wiki/Hashpipe)
-* Hashpipe implementation notes
+* [Overview](wiki/Hashpipe-Overview)
+* [Command line arguments](wiki/Hashpipe)
+* Implementation notes
     * [Data buffers](wiki/Data-recorder:-data-buffers)
     * [Input thread](wiki/Data-recorder:-input-thread)
     * [Compute thread](wiki/Data-recorder:-compute-thread)
     * [Output thread](wiki/Data-recorder:-output-thread)
-    * [Building and debugging the hashpipe program](wiki/Building-and-debugging-the-hashpipe-program)
+* [Building and debugging the hashpipe program](wiki/Building-and-debugging-the-hashpipe-program)
 
 ## White Rabbit
 * [Introduction](wiki/White-Rabbit-introduction)
