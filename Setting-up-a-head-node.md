@@ -58,7 +58,7 @@ source:  https://docs.influxdata.com/influxdb/v1.7/introduction/installation/
 To install you will want to get the package and install it.  You can also start the service so that influx will initialize on startup
 
     wget https://dl.influxdata.com/influxdb/releases/influxdb_1.8.10_amd64.deb
-    sudo dpkg -i influxdb1.8.3amd64.deb
+    sudo dpkg -i influxdb1.8.10amd64.deb
     sudo service influxdb start
     sudo systemctl unmask influxdb.service
     sudo systemctl start influxdb
