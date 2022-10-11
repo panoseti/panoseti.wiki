@@ -46,10 +46,10 @@ Example:
     "gps_port": "/dev/ttyUSB0",
     "domes": [
         {
-            "obslat": 10.3,     // latitude in degrees, -90..90
-            "obslon": 44.2,     // longitude in degrees, -180..180
-            "obsalt": 234,      // altitude in meters relative to WGS84 ellipsoid
-            "name": "north dome",
+            "obslat": 37.3425,        // latitude in degrees, -90..90
+            "obslon": -121.63777,     // longitude in degrees, -180..180
+            "obsalt": 1283,           // altitude in meters relative to WGS84 ellipsoid
+            "name": "astrograph",
             "modules": [
                 {
                     "mobo_serialno": "M11",
@@ -58,16 +58,16 @@ Example:
                     "ups": "ups1",
                     "azimuth": 77,      // degrees, 0.360 (N is 0, E is 90, etc)
                     "elevation": 77,    // degrees, -90..90
-                    "position_angle": 77     // ??
+                    "position_angle": 77     // the orientation of the astronomical instr/image on the plane of the sky, measured in degrees from North to East.
                 },
                 ...
             ]
         },
         {
-            "obslat": 10.3,
-            "obslon": 44.2,
-            "obsalt": 234,
-            "name": "south dome",
+            "obslat": 37.339166,
+            "obslon": -121.64416,
+            "obsalt": 1239,
+            "name": "barnard",
             "modules": [
                 {
                     "mobo_serialno": "M12",
