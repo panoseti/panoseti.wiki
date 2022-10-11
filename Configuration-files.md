@@ -46,9 +46,9 @@ Example:
     "gps_port": "/dev/ttyUSB0",
     "domes": [
         {
-            "obslat": 10.3,     // lat/long/alt in WGS84 coordinate system
-            "obslon": 44.2,
-            "obsalt": 234,
+            "obslat": 10.3,     // latitude in degrees, -90..90
+            "obslon": 44.2,     // longitude in degrees, -180..180
+            "obsalt": 234,      // altitude in meters relative to WGS84 ellipsoid
             "name": "north dome",
             "modules": [
                 {
@@ -56,9 +56,9 @@ Example:
                     "quabo_version": "qfp",
                     "ip_addr": "128.1.2.0",
                     "ups": "ups1",
-                    "azimuth": 77,
-                    "elevation": 77,
-                    "position_angle": 77
+                    "azimuth": 77,      // degrees, 0.360 (N is 0, E is 90, etc)
+                    "elevation": 77,    // degrees, -90..90
+                    "position_angle": 77     // ??
                 },
                 ...
             ]
