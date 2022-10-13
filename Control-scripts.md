@@ -8,8 +8,7 @@ Setup:
 1. Open dome; Astrograph/Nextdome????  point telescope?
 1. Turn on Quabo power: ``power.py on``
 1. See which quabos are present: ``get_uids.py``
-1. Boot the Quabos: ``config.py --reboot``.
-1. Direct housekeeping packets: ``config.py --hk_dest``
+1. Boot the Quabos: ``config.py --reboot``
 1. Set detector voltage: ``config.py --hv_on``
 1. Calibrate Maroc chips: ``config.py --maroc_config``
 1. Start daemons to send data to Redis: ``config.py --redis_daemons``
