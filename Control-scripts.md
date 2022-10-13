@@ -55,8 +55,7 @@ This sees which quabos are present and working.
 
 This script configures Quabos.  Options:
 
-``--show``: show list of domes/modules/quabos.  Domes and modules are numbered 0,1,... .
-These numbers are used to identify them in the options below.
+``--show``: show list of domes/modules/quabos.
 
 ``--reboot``: reboot quabos.
 
@@ -79,13 +78,21 @@ These numbers are used to identify them in the options below.
 ``--maroc_config`` set the MAROC parameters (DAC1, per-pixel gain) to the values in
 the quabo calibration files.
 
+``--calibrate_ph``: run PH baseline calibration on quabos and write to file
+
 ## start.py
 
 Start producing data on selected quabos, and recording it.
 
 Options:
 
---no_hv    Don't turn on quabo high voltage.  For debugging (e.g. to test performance during the day).
+```--no_hv```: Don't turn on quabo high voltage.  For debugging (e.g. to test performance during the day).
+
+```--no_redis```: OK if redis daemons not running")
+
+```--no_data```: set up to record, but don't start data flow or record")
+
+```--verbose```: print commands")
 
 ## status.py
 
@@ -94,3 +101,13 @@ Show status of current recording (e.g. disk space left)
 ## stop.py
 
 Stop current recording and collect data files on head node.
+
+Options:
+
+```--verbose```: print details
+
+```--no_collect```: don't copy data files to head node
+
+```--no_cleanup```: don't delete files from DAQ nodes
+
+```--run X```: clean up run X (default: read from 'current_run' file)
