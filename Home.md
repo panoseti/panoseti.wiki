@@ -25,6 +25,8 @@ how to use them, and how they're implemented.
 * [File format](wiki/Data-file-format)
 * [File names](wiki/Data-file-names)
 * [Pixel indexing](wiki/Pixel-indexing)
+* [Web interface](wiki/Web-summary)
+* [Proposal for data architecture](wiki/Overall-system)
 
 ## Data analysis
 * [Analysis framework](Analysis-framework)
@@ -34,10 +36,6 @@ how to use them, and how they're implemented.
     * [Statistics](wiki/Pulse-finding:-statistics)
     * [Performance](wiki/Pulse-finding:-performance)
 * [Generating test data](wiki/Generating-test-data)
-
-## Overall system
-* [Introduction](wiki/Overall-system)
-* [Web interface](wiki/Web-summary)
 
 ## Hardware and firmware documentation
 
