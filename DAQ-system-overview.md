@@ -8,10 +8,10 @@ and one or more "DAQ nodes" (data recorders).
 Goals of the system:
 
 * Easy to use, even for complex configurations (e.g. lots of modules and data recorders).
- The user views the system as a single entity, and doesn't have to know about its distributed nature.
+ You view the system as a single entity, and don't have to know about its distributed nature.
 * Allow concurrent use of an observatory by multiple users.
 * All configuration info is in [JSON config files](wiki:Configuration-files), not source code.
-* Written in Python (open source, more widely used than Matlab).
+* Written in Python (open source, widely used).
 * Runs on Linux, on the command line.  No need for virtual desktops.
 * Everything is scriptable, even the top-level commands.
  At first, observing sessions will be managed by a human (see below).
@@ -25,10 +25,8 @@ A session has three phases:
 
 ## Start session
 
-* Check weather conditions, open dome.
-* Power up the quabos.
-* Boot the quabos.
-* Calibrate the quabos.
+* Check weather conditions, open dome(s).
+* Power up, boot, and calibrate the quabos.
 * Distribute software to the DAQ nodes.
 
 This uses the scripts **power.py** and **config.py**.
@@ -87,4 +85,3 @@ It would be possible to make:
  and graphically displaying some of its data.
  This would involve copying all or part of data files
 from each DAQ node, and then showing pictures of data.
-For this purpose, it would be desirable for the head node to be accessible from the outside Internet.
