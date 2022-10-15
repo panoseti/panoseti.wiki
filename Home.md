@@ -26,7 +26,7 @@ how to use them, and how they're implemented.
 * [File names](wiki/Data-file-names)
 * [Pixel indexing](wiki/Pixel-indexing)
 * [Web interface](wiki/Web-summary)
-* [Proposal for data architecture](wiki/Overall-system)
+* [Proposal for storage/computing architecture](wiki/Storage-and-computing-architecture)
 
 ## Data analysis
 * [Analysis framework](Analysis-framework)
