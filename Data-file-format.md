@@ -52,6 +52,8 @@ each of which contains either a JSON doc or a binary image.
 
 * A JSON block begins with a '{' character (the first character of the doc)
 and ends with '\n\n'.
+* In image and PH files, JSON blocks all have the same size;
+this makes it possible to see to the ith frame of a file.
 * A binary image is preceded by a '*' character.
 
 If a file consists entirely of JSON blocks (e.g. meta-data)
