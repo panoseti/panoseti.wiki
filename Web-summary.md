@@ -1,5 +1,5 @@
 A web interface for browsing PanoSETI data and data products
-is [here](https://setiathome.berkeley.edu/panoseti/).
+is [here](https://visigoth.ucolick.org/).
 The pages are as follows.
 
 ## Main page
