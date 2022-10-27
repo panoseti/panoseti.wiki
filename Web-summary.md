@@ -1,5 +1,6 @@
 A web interface for browsing PanoSETI data and data products
 is [here](https://visigoth.ucolick.org/).
+You'll need to create an account (see below) and log in.
 The pages are as follows.
 
 ## Main page
@@ -39,6 +40,10 @@ Links to pulse-related data for a particular pixel, including
     * The standard deviation of pulse intensities
     * Pulses above 3 sigma
     * A form for showing pulses above a given thresshold.
+
+## Creating an account
+
+Log in to visigoth and run web/add_account.php.
 
 ## Implementation
 
