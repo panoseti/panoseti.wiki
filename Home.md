@@ -13,7 +13,9 @@ how to use them, and how they're implemented.
 
 * [Overview](wiki/daq-system-overview)
 * [Nodes and modules](wiki/Nodes-and-modules)
-* [Storage](wiki/Storage)
+* Storage
+    * [On the head node](wiki/Storage-on-the-head-node)
+    * [On DAQ nodes](wiki/Storage-on-daq-nodes)
 * [Configuration files](wiki/Configuration-files)
 * [Commands](wiki/control-scripts)
 * [Data products](wiki/Data-products)
