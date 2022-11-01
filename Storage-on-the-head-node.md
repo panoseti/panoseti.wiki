@@ -1,4 +1,4 @@
-The [head node](wiki/Nodes-and-modules#head-node) stores the results of weeks or months of observation.
+The [head node](Nodes-and-modules#head-node) stores the results of weeks or months of observation.
 So it needs lots of disks.
 
 How to configure these disks?
@@ -38,7 +38,7 @@ in case data10/ is used to store other things.
 
 ## Picking what volume to write to
 
-When you do an observing run, your [daq_config.json file](wiki/Configuration-files#daq-config-daq_configjson)
+When you do an observing run, your [daq_config.json file](Configuration-files#daq-config-daq_configjson)
 says where to put the data on the head node
 
 ```
