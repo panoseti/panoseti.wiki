@@ -11,6 +11,7 @@ Setup:
 1. Boot the Quabos: ``config.py --reboot``
 1. Set detector voltage: ``config.py --hv_on``
 1. Calibrate Maroc chips: ``config.py --maroc_config``
+1. Get PH baseline: ``config.py --calibrate_ph``
 1. Start daemons to send data to Redis: ``config.py --redis_daemons``
 
 For each run (repeat as needed; edit config files as needed):
