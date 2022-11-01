@@ -72,6 +72,6 @@ and add them to index.php
 ## Moving disks
 
 Eventually we may
-[move data to central servers](wiki/Storage-and-computing-architecture).
+[move data to central servers](Storage-and-computing-architecture).
 We can do this be moving full disks from the head node,
 and adding new empty disks.
