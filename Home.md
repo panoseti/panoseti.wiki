@@ -13,6 +13,7 @@ how to use them, and how they're implemented.
 
 * [Overview](wiki/daq-system-overview)
 * [Nodes and modules](wiki/Nodes-and-modules)
+* [Storage](wiki/Storage)
 * [Configuration files](wiki/Configuration-files)
 * [Commands](wiki/control-scripts)
 * [Data products](wiki/Data-products)
