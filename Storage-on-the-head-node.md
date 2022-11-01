@@ -36,6 +36,25 @@ NOTE: everything in a PanoSETI volume is visible via the web.
 So it would be better to put this in a directory,
 in case data10/ is used to store other things.
 
+
+## Picking what volume to write to
+
+When you do an observing run, your daq_config.json file
+says where to put the data on the head node
+
+```
+"head_node_data_dir": "/home/panosetigraph/panoseti_data/data"
+```
+or
+```
+"head_node_data_dir": "/mnt/data10"
+```
+
+When you do observing, you'll need to keep track of the free space on each of the disks,
+and switch to a new disk when one fills up.
+
+## Configuring the web site
+
 All PanoSETI volumes must be symbolically linked from the web directory:
 ```
 /home/panosetigraph/web/
@@ -51,16 +70,9 @@ As we use more disks, we'll have to create more links,
 and add them to index.php
 (or maybe use a separate config file listing the volumes).
 
-When you do an observing run, your daq_config.json file
-says where to put the data on the head node
+## Moving disks
 
-```
-"head_node_data_dir": "/home/panosetigraph/panoseti_data/data"
-```
-or
-```
-"head_node_data_dir": "/mnt/data10"
-```
-
-When you do observing, you'll need to keep track of the free space on each of the disks,
-and switch to a new disk when one fills up.
+Eventually we may
+[move data to central servers](wiki/Storage-and-computing-architecture).
+We can do this be moving full disks from the head node,
+and adding new empty disks.
