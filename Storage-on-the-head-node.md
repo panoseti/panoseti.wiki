@@ -1,5 +1,3 @@
-# Head node
-
 The head node needs to have a lot of storage capacity because
 it stores the results of weeks or months of observation.
 So it needs lots of disks.
