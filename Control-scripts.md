@@ -80,6 +80,9 @@ the quabo calibration files.
 
 ``--calibrate_ph``: run PH baseline calibration on quabos and write to file
 
+``--disk_space``: show how many hours of recording time are available,
+given your data configuration, on DAQ and head nodes.
+
 ## start.py
 
 Start producing data on selected quabos, and recording it.
@@ -110,4 +113,4 @@ Options:
 
 ```--no_cleanup```: don't delete files from DAQ nodes
 
-```--run X```: clean up run X (default: read from 'current_run' file)
+```--run X```: complete run X; collect and/or cleanup (default: read run name from 'current_run' file)
