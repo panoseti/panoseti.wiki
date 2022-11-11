@@ -42,46 +42,4 @@ between runs.
 * Power off the quabos with **power.py**.
 * Possibly copy data files to off-site storage.
 
-# A recording run
 
-A "recording run" records data from a set of quabos
-and stores it in a set of files in a "run directory" on the head node.
-Each run has a name, which is the directory name.
-
-Doing a run involves:
-
-* Start the recording run using **start.py**.
-* Monitor the run using **status.py**.
- This shows info on the run, such as the recording time left on each DAQ node.
-* Stop the run using **stop.py**.
-  This "collects" the data files from the DAQ nodes,
-  i.e. moves them to the run directory on the head node.
-
-# Under the hood
-
-**start.py** does the following steps:
-
-* Set DAQ target in the quabos: tell them the IP addr of the appropriate DAQ node.
-* Set DAQ mode in the quabos: tell them what data to generate.
-* Distribute configuration files to the DAQ nodes.
-* Create a name for the run (the directory name where its files are written); create the run directory.
-* Run a program (on the head node) to collect housekeeping, GPS, White Rabbit, and other meta-data and write it to a file
-  in the run directory.
-* Use SSH to create a run directory on each DAQ node.
-* Use SSH to start the hashpipe program on each DAQ node.
-
-**stop.py** uses SSH to run a script on each DAQ node that stops the DAQ program.
-It stops the housekeeping recorder process.
-It then copies all data files from the run directory
-on each DAQ node to the run directory on the head node.
-It optionally deletes the files on the DAQ nodes.
-
-# Possible graphical interfaces
-
-It would be possible to make:
-
-* A web-based interface for doing configuration, and starting/stopping runs.
-* A web-based interface for showing the status of a run in progress,
- and graphically displaying some of its data.
- This would involve copying all or part of data files
-from each DAQ node, and then showing pictures of data.
