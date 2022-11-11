@@ -3,8 +3,8 @@
 A run is in progress if there's a file "current_run"
 in the data dir on the head node.
 
-start.py complains and exists if this already exists;
-otherwise it tries to everything, then creates it.
+start.py complains and exits if this already exists;
+otherwise it tries to start everything, then creates it.
 
 stop.py: if there's a run in progess, terminate it normally:
 collect its data, create a file "completed" in the run dir.
@@ -24,14 +24,12 @@ So there at most one instance of the activity -
 e.g. at most one hashpipe process on a host.
 
 But it's possible a recording activity could be active
-even after stop.py has been called,
-perhaps because stop.py failed for some reason partway through
+even after stop.py has been called -
+perhaps because stop.py failed for some reason partway through.
 
 It would be bad if more than one instance of a recording activity
 was active at the same time -
 for example, you wouldn't want two hashpipe processes running at once.
-So we want to prevent this from happening.
-
 Here's how we prevent this:
 
 start.py:
