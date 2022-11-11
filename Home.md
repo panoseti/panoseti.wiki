@@ -17,12 +17,13 @@ how to use them, and how they're implemented.
     * [On the head node](wiki/Storage-on-the-head-node)
     * [On DAQ nodes](wiki/Storage-on-daq-nodes)
 * [Configuration files](wiki/Configuration-files)
-* [Commands](wiki/control-scripts)
-* [Data products](wiki/Data-products)
+* [Sessions and configuration](wiki/control-scripts)
+* [Recording runs](wiki/recording-runs)
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
+* [Metadata: Redis, Influx Grafana](wiki/metadata)
 * [Implementation notes](wiki/control-system-implementation)
-* [Metadata, Redis and Influx](wiki/metadata)
+* [Data products](wiki/Data-products)
 
 ## Data files
 * [File format](wiki/Data-file-format)
