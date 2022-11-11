@@ -52,6 +52,6 @@ start.py --nsecs 7200 --end_session
 ```
 
 In this case the recording will automatically be ended after 2 hours,
-and the session will be ended.
+and then the session will be ended.
 You can go to sleep after starting the run.
 
