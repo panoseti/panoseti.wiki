@@ -1,4 +1,4 @@
-The PanoSETI control system uses several configuration files:
+The PanoSETI data acquisition system uses several configuration files:
 
 * [Observatory config](#observatory-config-obs_configjson)
 * [DAQ config](#daq-config-daq_configjson)
@@ -17,8 +17,9 @@ We recommend that you use Github to keep track of them.
  Add these files to the repo and commit them regularly.
 * As you work, make symbolic links to the config files you're using.
  For example, link "daq_config.json" to "daq_config_lick_david_2.json":
-
-    ln -s daq_config_lick_2nodes.json daq_config.json
+```
+ln -s daq_config_lick_2nodes.json daq_config.json
+```
 
 ## Observatory config (obs_config.json)
 
