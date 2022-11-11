@@ -32,10 +32,14 @@ This does:
 In some cases you may need to do the above steps manually.
 Script details:
 
+## power.py
+
+[Details](wiki/Controlling-quabo-power).
+
 ## get_uids.py
 
 Get quabo UIDs and write to quabo_uids.json.
-This sees which quabos are present and working.
+Sees which quabos are working (pingable).
 
 ## config.py
 
