@@ -45,7 +45,7 @@ end.py
 session_end.py
 ```
 
-You can also arrange to record a fixed amount of time, the automatically end the session:
+You can also arrange to record a fixed amount of time, the automatically end the run and session:
 ```
 session_start.py
 start.py --nsecs 7200 --end_session
