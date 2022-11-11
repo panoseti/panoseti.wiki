@@ -1,0 +1,61 @@
+
+To do an observing run:
+first, log into a [head node](wiki/Nodes-and-modules) and cd to panoseti/control.
+Edit [config files](wiki/Configuration-files) as needed.
+
+Setup:
+1. Open dome; Astrograph/Nextdome????  point telescope?
+1. Turn on Quabo power: ``power.py on``
+1. See which quabos are present: ``get_uids.py``
+1. Boot the Quabos: ``config.py --reboot``
+1. Set detector voltage: ``config.py --hv_on``
+1. Calibrate Maroc chips: ``config.py --maroc_config``
+1. Get PH baseline: ``config.py --calibrate_ph``
+1. Start daemons to send metadata to Redis: ``config.py --redis_daemons``
+
+Shut down:
+
+1. Turn off Quabo power: ``power.py off``
+1. Stop daemons (optional): ``config.py --stop_redis_daemons``
+
+
+# Script details
+
+## get_uids.py
+
+Get quabo UIDs and write to quabo_uids.json.
+This sees which quabos are present and working.
+
+## config.py
+
+This script configures Quabos.  Options:
+
+``--show``: show list of domes/modules/quabos.
+
+``--reboot``: reboot quabos.
+
+``--loads``: load silver firmware in quabos
+
+``--ping``: ping quabos
+
+``--init_daq_nodes``: copy current software to DAQ nodes.
+
+``--hk_dest``: direct housekeeping packets to this node
+
+``--redis_daemons``: start the daemons that write GPS, WR, and HK data to Redis
+
+``--stop_redis_daemons``: stop the above daemons
+
+``--hv_on``: enable detectors; set their high voltage to the per-chip value specified by Hamamatsu.
+
+``--hv_off``: set detector high voltage to zero.  Should do this when not observing.
+
+``--maroc_config`` set the MAROC parameters (DAC1, per-pixel gain) to the values in
+the quabo calibration files.
+
+``--calibrate_ph``: run PH baseline calibration on quabos and write to file
+
+``--disk_space``: show how many hours of recording time are available,
+given your data configuration, on DAQ and head nodes.
+
+
