@@ -17,7 +17,7 @@ how to use them, and how they're implemented.
     * [On the head node](wiki/Storage-on-the-head-node)
     * [On DAQ nodes](wiki/Storage-on-daq-nodes)
 * [Configuration files](wiki/Configuration-files)
-* [Sessions and configuration](wiki/control-scripts)
+* [Sessions and configuration](wiki/sessions-and-configuration)
 * [Recording runs](wiki/recording-runs)
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
