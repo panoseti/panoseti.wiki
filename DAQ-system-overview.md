@@ -1,45 +1,57 @@
 This document describes the PanoSETI data acquisition (DAQ) system.
 This system provides
-a high-level interface for controlling a PanoSETI observatory consisting of:
+a high-level interface for controlling a PanoSETI observatory.
+An observatory consists of:
 * One or more domes, each with one or more modules.
 * A [set of computers](https://github.com/panoseti/panoseti/wiki/Nodes-and-modules) consisting of a "head node"
 and one or more "DAQ nodes" (data recorders).
 
 Goals of the system:
 
-* Easy to use, even for complex configurations (e.g. lots of modules and data recorders).
- You view the system as a single entity, and don't have to know about its distributed nature.
-* Allow concurrent use of an observatory by multiple users.
+* Easy to use, even for complex configurations (e.g. lots of modules and DAQ nodes).
+ You (mostly) view the system as a single entity, and don't have to know about its distributed nature.
 * All configuration info is in [JSON config files](wiki:Configuration-files), not source code.
 * Written in Python (open source, widely used).
 * Runs on Linux, on the command line.  No need for virtual desktops.
 * Everything is scriptable, even the top-level commands.
- At first, observing sessions will be managed by a human (see below).
- But at some point, we might want to completely automate the process.
+ Everything can be automated.
 
-# An observing session
+# Observing sessions and runs
 
-An "observing session" is one night of observing.
-A user manages a session by logging in to a head node and typing commands.
-A session has three phases:
+An "observing session" is typically one night of observing.
+The user logs onto the head node via ssh and types commands.
+A session begins by running ```session_start.py```, which opens the dome shutters, and powers on and configures the modules.
+It ends by running ```session_end.py```, which powers off the modules and closes the dome shutters.
 
-## Start session
-
-* Check weather conditions, open dome(s).
-* Power up, boot, and calibrate the quabos.
-* Distribute software to the DAQ nodes.
-
-This uses the scripts **power.py** and **config.py**.
-
-## Do recording runs
-
-A session may include many recording runs.
+An "observing run" is a period of data recording.
+```start.py``` and ```stop.py``` start and stop a recording run.
+A session may include many observing runs.
 The user may change configuration files (e.g. what type of data is recorded)
-between runs.
+between runs (but not during a run).
 
-## End session
+A typical session is like this:
 
-* Power off the quabos with **power.py**.
-* Possibly copy data files to off-site storage.
+* check weather conditions
+* log in to the head node
+* check storage, and edit config files as needed
 
+Then (on the the head node):
+```
+session_start.py
+start.py
+(wait for a while)
+end.py
+(possibly edit config files and do more runs)
+session_end.py
+```
+
+You can also arrange to record a fixed amount of time, the automatically end the session:
+```
+session_start.py
+start.py --nsecs 7200 --end_session
+```
+
+In this case the recording will automatically be ended after 2 hours,
+and the session will be ended.
+You can go to sleep after starting the run.
 
