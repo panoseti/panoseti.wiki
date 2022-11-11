@@ -19,6 +19,37 @@ Doing a run involves:
   This "collects" the data files from the DAQ nodes,
   i.e. moves them to the run directory on the head node.
 
+## start.py
+
+Start producing data on selected quabos, and recording it.
+
+Options:
+
+```--no_hv```: Don't turn on quabo high voltage.  For debugging (e.g. to test performance during the day).
+
+```--no_redis```: OK if redis daemons not running")
+
+```--no_data```: set up to record, but don't start data flow or record")
+
+```--verbose```: print commands")
+
+## status.py
+
+Show status of current recording (e.g. disk space left)
+
+## stop.py
+
+Stop current recording and collect data files on head node.
+
+Options:
+
+```--verbose```: print details
+
+```--no_collect```: don't copy data files to head node
+
+```--no_cleanup```: don't delete files from DAQ nodes
+
+```--run X```: complete run X; collect and/or cleanup (default: read run name from 'current_run' file)
 # Under the hood
 
 **start.py** does the following steps:
