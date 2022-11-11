@@ -39,9 +39,9 @@ Then (on the the head node):
 ```
 session_start.py
 start.py
-(wait for a while)
+   ... wait for a while
 end.py
-(possibly edit config files and do more runs)
+   ... possibly edit config files and do more runs
 session_end.py
 ```
 
