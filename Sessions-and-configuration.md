@@ -3,6 +3,14 @@ To do an observing run:
 first, log into a [head node](wiki/Nodes-and-modules) and cd to panoseti/control.
 Edit [config files](wiki/Configuration-files) as needed.
 
+## Start session
+
+* Check weather conditions, open dome(s).
+* Power up, boot, and calibrate the quabos.
+* Distribute software to the DAQ nodes.
+
+
+
 Setup:
 1. Open dome; Astrograph/Nextdome????  point telescope?
 1. Turn on Quabo power: ``power.py on``
