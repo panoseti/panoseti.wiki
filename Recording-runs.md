@@ -4,7 +4,7 @@ Each run has a name, which is the directory name.
 
 Doing a run involves:
 
-* Start the recording run using ```start.py```.
+* Start the run using ```start.py```.
 * Monitor the run using ```status.py```.
  This shows info on the run, such as the recording time left on each DAQ node.
 * Stop the run using ```stop.py```.
@@ -15,7 +15,8 @@ An observing run produces a "run directory" containing set of data files.
 The run directory is created in ``~/data``.
 The directory and file names are described [here](wiki/Data-file-names).
 
-For your convenience, the start/stop scripts create the following symlinks:
+For your convenience, the start/stop scripts create the following symlinks
+in your control/ directory:
 
 * ``run`` is a link to the run directory
 * ``img`` is a link to the first image file
@@ -28,7 +29,7 @@ This is useful for verifying that everything is working.
 You can specify an image file name;
 with no argument it displays ``img``.
 
-## start.py
+## start.py details
 
 * Set DAQ target in the quabos: tell them the IP addr of the appropriate DAQ node.
 * Set DAQ mode in the quabos: tell them what data to generate.
@@ -53,7 +54,7 @@ Options:
 
 Show status of current recording (e.g. disk space left)
 
-## stop.py
+## stop.py details
 
 * Run a script on each DAQ node that stops the DAQ program.
 * Stop the housekeeping recorder process.
