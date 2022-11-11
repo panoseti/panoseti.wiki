@@ -1,18 +1,14 @@
+To start an observing session, make sure your
+[config files](wiki/Configuration-files) are correct.
+Make sure skies are clear at the observatory.
+Then
+```
+session_start.py
+```
 
-To do an observing run:
-first, log into a [head node](wiki/Nodes-and-modules) and cd to panoseti/control.
-Edit [config files](wiki/Configuration-files) as needed.
+This does the following:
 
-## Start session
-
-* Check weather conditions, open dome(s).
-* Power up, boot, and calibrate the quabos.
-* Distribute software to the DAQ nodes.
-
-
-
-Setup:
-1. Open dome; Astrograph/Nextdome????  point telescope?
+1. Open dome shutters (not currently implemented).
 1. Turn on Quabo power: ``power.py on``
 1. See which quabos are present: ``get_uids.py``
 1. Boot the Quabos: ``config.py --reboot``
@@ -21,13 +17,20 @@ Setup:
 1. Get PH baseline: ``config.py --calibrate_ph``
 1. Start daemons to send metadata to Redis: ``config.py --redis_daemons``
 
-Shut down:
+To end a session:
+```
+session_end.py
+```
+This does:
 
 1. Turn off Quabo power: ``power.py off``
-1. Stop daemons (optional): ``config.py --stop_redis_daemons``
-
+1. Stop daemons: ``config.py --stop_redis_daemons``
+1. Close dome shutters (not currently implemented)
 
 # Script details
+
+In some cases you may need to do the above steps manually.
+Script details:
 
 ## get_uids.py
 
@@ -36,7 +39,7 @@ This sees which quabos are present and working.
 
 ## config.py
 
-This script configures Quabos.  Options:
+Multi-purpose script.  Options:
 
 ``--show``: show list of domes/modules/quabos.
 
@@ -65,5 +68,3 @@ the quabo calibration files.
 
 ``--disk_space``: show how many hours of recording time are available,
 given your data configuration, on DAQ and head nodes.
-
-
