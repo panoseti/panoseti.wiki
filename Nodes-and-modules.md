@@ -20,7 +20,7 @@ In any case, you run commands in the ```control/``` directory of a
 copy of the PanoSETI repo.
 You can clone your own copy of this repo if you like.
 
-The head node stores the results of recording runs.
+The head node stores the results of observing runs.
 You must [configure its storage](wiki/Storage-on-the-head-node) accordingly.
 
 # DAQ nodes

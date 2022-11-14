@@ -21,10 +21,10 @@ Goals of the system:
 An "observing session" is typically one night of observing.
 The user logs onto the head node via ssh and types commands.
 A session begins by running ```session_start.py```, which opens the dome shutters, and powers on and configures the modules.
-It ends by running ```session_end.py```, which powers off the modules and closes the dome shutters.
+It ends by running ```session_stop.py```, which powers off the modules and closes the dome shutters.
 
 An "observing run" is a period of data recording.
-```start.py``` and ```stop.py``` start and stop a recording run.
+```start.py``` and ```stop.py``` start and stop an observing run.
 A session may include many observing runs.
 The user may change configuration files (e.g. what type of data is recorded)
 between runs (but not during a run).
@@ -42,7 +42,7 @@ start.py
    ... wait for a while
 end.py
    ... possibly edit config files and do more runs
-session_end.py
+session_stop.py
 ```
 
 You can also arrange to record a fixed amount of time, the automatically end the run and session:

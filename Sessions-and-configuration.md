@@ -19,7 +19,7 @@ This does the following:
 
 To end a session:
 ```
-session_end.py
+session_stop.py
 ```
 This does:
 

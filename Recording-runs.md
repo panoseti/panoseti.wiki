@@ -1,4 +1,4 @@
-A "recording run" records data from a set of modules
+An "observing run" records data from a set of modules
 and stores it in a set of files in a "run directory" on the head node.
 Each run has a name, which is the directory name.
 

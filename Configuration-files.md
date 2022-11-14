@@ -333,7 +333,7 @@ Example:
 (Proposal)
 
 If the observatory's telescopes are on movable mounts,
-a recording run's pointing trajector is specified in the following config file:
+an observing run's pointing trajector is specified in the following config file:
 
 ```
     "domes": [
