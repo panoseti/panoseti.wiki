@@ -16,6 +16,7 @@ This does the following:
 1. Calibrate Maroc chips: ``config.py --maroc_config``
 1. Get PH baseline: ``config.py --calibrate_ph``
 1. Start daemons to send metadata to Redis: ``config.py --redis_daemons``
+1. Copy software to DAQ nodes: ``config.py --init_daq_nodes``
 
 To end a session:
 ```
