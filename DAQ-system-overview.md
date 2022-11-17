@@ -55,3 +55,6 @@ In this case the recording will automatically be ended after 2 hours,
 and then the session will be ended.
 You can go to sleep after starting the run.
 
+# Software overview
+
+![Software structure](https://github.com/panoseti/panoseti/blob/master/doc/software.png?raw=true)
