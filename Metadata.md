@@ -9,4 +9,4 @@ The second part of the metadata capture is to take the data from redis and store
 HSET stands for hashset and is a way for redis to allow for multiple key value assignments to a specific key. For example, for a given quabo housekeeping data it would be stored in the HSET “QUABO_<quabo ID>”, with the key value pairs for all of the housekeeping data such as packet number, voltages, current, and acquisition mode.
 
 ## Meta-data flow
-![Meta data flow](https://github.com/panoseti/panoseti/blob/master/doc/meta_data.png?raw=true)
+![Meta data flow](https://github.com/panoseti/panoseti/blob/master/doc/metadata.png?raw=true)
