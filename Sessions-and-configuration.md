@@ -1,6 +1,6 @@
 To start an observing session, make sure your
 [config files](wiki/Configuration-files) are correct.
-Make sure skies are clear at the observatory.
+Make sure the sky is clear at the observatory.
 Then
 ```
 session_start.py
@@ -27,6 +27,13 @@ This does:
 1. Turn off Quabo power: ``power.py off``
 1. Stop daemons: ``config.py --stop_redis_daemons``
 1. Close dome shutters (not currently implemented)
+
+If you're doing debugging during the day, use
+
+```
+session_start.py --no_hv
+```
+This doesn't turn high voltage on.
 
 # Script details
 
