@@ -10,7 +10,7 @@ how to use them, and how they're implemented.
 
 ## Configuration and control
 
-* [Overview](wiki/daq-system-overview)
+* [DAQ system overview](wiki/daq-system-overview)
 * [Nodes and modules](wiki/Nodes-and-modules)
 * Storage
     * [On the head node](wiki/Storage-on-the-head-node)
