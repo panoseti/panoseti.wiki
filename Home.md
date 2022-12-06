@@ -20,7 +20,7 @@ how to use them, and how they're implemented.
 * [Observing runs](wiki/observing-runs)
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
-* [Metadata: Redis, Influx Grafana](wiki/metadata)
+* [Metadata: Redis, InfluxDB, Grafana](wiki/metadata)
 * [Implementation notes](wiki/control-system-implementation)
 * [Data products](wiki/Data-products)
 
