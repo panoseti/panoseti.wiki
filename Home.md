@@ -1,11 +1,10 @@
 # PanoSETI software documentation
 
-This wiki is for documentation of PanoSETI software above the board level,
-i.e.
-* The head node and data acquisition nodes at observatories.
+This wiki describes the PanoSETI production software above the board level:
+* The data acquisition system at observatories.
 * Back-end data storage and analysis.
 
-The target audience is PanoSETI users and software developers.
+The target audience is PanoSETI scientists and software developers.
 The goal is to say what the various pieces of software do,
 how to use them, and how they're implemented.
 
