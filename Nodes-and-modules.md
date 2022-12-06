@@ -8,7 +8,7 @@ and nodes can run programs on other nodes using ssh.
 
 One node is designated as the "head node".
 The head node must be connected to the GPS receiver (via RS232) and must
-have various software installed
+have various software installed.
 You control a PanoSETI observatory by logging into the head node via SSH
 and typing commands.
 
