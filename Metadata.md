@@ -28,6 +28,18 @@ allowing multiple key value assignments to a specific key.
 For example, quabo housekeeping data is stored in the HSET QUABO_quabo ID,
 with the key value pairs for packet number, voltages, current, and acquisition mode.
 
+## Other possible metadata
+```
+low cadence meta data  (once per night ?) 
+    where each module is pointing (center az, el, parallactic angle, module number, dome number)
+    names and versions of software and gateware used for data taking
+    flasher test results
+    dome to dome timing test result
+ 
+all sky fish eye lens CCD camera  -   (to see clouds, airplanes, satellites). 
+    archive sky image about once per second, with time/date stamp...
+    the observatory usually has a camera like this - we could install one of our own, or use theirs...
+```
 
 ## Quabo Housekeeping data
 
