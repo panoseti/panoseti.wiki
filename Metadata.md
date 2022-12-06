@@ -1,12 +1,27 @@
+## Metadata
 
-## Metadata Capture Description
-The metadata for panoseti is stored through use of multiple scripts. The metadata storage is entirely independent of main data acquisition code that uses the hashpipe framework. The scripts are written in python and the process is created through 2 steps. The first step is the capturing of metadata from different sources, timestamping the data with the compute utc time, and writing that data into redis as a HSET. The scripts that do this capture for quabo housekeeping, gps, and white rabbit switch metadata are called capture_hk.py, capture_gps.py, and capture_wr.py respectively. 
+Metadata includes:
 
+* "Housekeeping data" send by quabos.  This includes various voltage levels and temperatures.
+* Messages from the GPS receiver, including lat/long/altitude (I'm not sure why we store these; they don't change).
+* Web power supply status
+* White Rabbit switch status
 
-The second part of the metadata capture is to take the data from redis and store them in their proper locations. There are two locations where redis can be stored. One is on disk and one is in the time series influxDB, these include store_redis_data.py and storeInfluxDB.py respectively. These scripts are responsible for determining whether the data on redis should be written. This determination is based on the computer utc time that corresponds to each of HSET. 
+During a session, each of these is captured by a daemon
+and stored in a Redis database
+(this database stores the current value of each source, not a history).
 
+A script periodically reads data from Redis and transfers it to
+a time-series database, InfluxDB, from which it can be viewed using Grafana.
 
-HSET stands for hashset and is a way for redis to allow for multiple key value assignments to a specific key. For example, for a given quabo housekeeping data it would be stored in the HSET “QUABO_<quabo ID>”, with the key value pairs for all of the housekeeping data such as packet number, voltages, current, and acquisition mode.
+When a recording run is in progress, a script reads data from Redis
+and writes it to a PFF file which is part of the run's output.
 
-## Meta-data flow
 ![Meta data flow](https://github.com/panoseti/panoseti/blob/master/doc/metadata.png?raw=true)
+
+## Redis structure
+
+Housekeeping data is started as a hashset (HSET),
+allowing multiple key value assignments to a specific key.
+For example, quabo housekeeping data is stored in the HSET QUABO_quabo ID,
+with the key value pairs for packet number, voltages, current, and acquisition mode.
