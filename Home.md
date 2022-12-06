@@ -22,7 +22,6 @@ how to use them, and how they're implemented.
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
 * [Metadata: Redis, InfluxDB, Grafana](wiki/metadata)
 * [Implementation notes](wiki/control-system-implementation)
-* [Data products](wiki/Data-products)
 
 ## Data files
 * [File format](wiki/Data-file-format)
