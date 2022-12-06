@@ -2,6 +2,7 @@
 
 A run is in progress if there's a file "current_run"
 in the data dir on the head node.
+The file contains the name of the run.
 
 start.py complains and exits if this already exists;
 otherwise it tries to start everything, then creates it.
@@ -78,18 +79,6 @@ If someone is doing a run,
 other start.py commands will fail because of the above.
 Tell the user: it's possible that someone else is
 using the observatory.
-If this is possible, please check for this before doing stop.py
+If this is possible, please check for this before doing stop.py.
 
-Note: it a user runs stop.py, it stop recording any other user's run
-
-## Keeping track of quabo state
-
-During observation, the data recorders may mask and unmask pixels,
-from the (C++) hashpipe program.
-Currently the Quabo RPC interface requires knowing the state of the Quabo.
-In that case, there are 2 approaches:
-
-* maintain the state in a file
-* use a daemon that maintains state in memory
-
-Or we could change the RPCs to eliminate the need to remember state.
+Note: if a user runs stop.py, it stops recording any other user's run.
