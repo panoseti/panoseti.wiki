@@ -243,6 +243,28 @@ This command is used for setting IP addresses for PH packets and IM packets. The
 
 This command is used for setting IP addresses for HK packets. The default IP address is 192.168.1.100. 
 
+* Read SW PH packets (Packet Lenght 64 bytes)  
+  
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------| 
+|0			           |0x8c or 0x0c             |
+
+This command is used for reading Software triggered PH packets. Every time you send this command to quabo, you will get a ph packet triggered by software. PH packets are used for calibration.  
+
+* Write baseline values (Packet Lenght 64 bytes) 
+
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------| 
+|0			           |0x8d or 0x0d             |
+|1                 |0                        |
+|2                 |calibrated pixel0[7:0]   |
+|3                 |calibrated pixel0[15:8]  |
+|...               |...                      |
+|512               |calibrated pixel255[7:0] |
+|513               |calibrated pixel255[15:8]| 
+
+This command is used for writing baseline values to the FPGA BRAM. The values will be used for ph mode with calibration.
+
 * Set Housekeeping Interval command (Packet Length 64 bytes)  
   
 |Payload offset    | Bytes Contents          |
