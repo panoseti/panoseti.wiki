@@ -75,6 +75,7 @@ There are 2 python libraries needed to communicate with redis and influxdb
     pip install psutil
     pip install netifaces
     pip install tftpy
+    pip install numpy
 
  The python version should be 3.6.9.   
 
