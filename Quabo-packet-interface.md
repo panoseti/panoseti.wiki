@@ -265,6 +265,20 @@ This command is used for reading Software triggered PH packets. Every time you s
 
 This command is used for writing baseline values to the FPGA BRAM. The values will be used for ph mode with calibration.
 
+* Set GOE masks (Packet Lenght 64 bytes)
+  
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------| 
+|0			           |0x8e or 0x0e             |
+|1                 |0                        |
+|2                 |0                        |
+|3                 |0                        |
+|4[0]              |GOE2_MASK                |
+|4[1]              |GOE3_MASK                |
+|5-63              |unused                   |
+
+GOE2_MASK/GOE3_MASK is used for setting mask for GOE2/GOE3, which enables two/three pixels trigger. By default, the two bits are set to 2'b11. Any one of the bits should be set to 0 to disable the mask. 
+
 * Set Housekeeping Interval command (Packet Length 64 bytes)  
   
 |Payload offset    | Bytes Contents          |
