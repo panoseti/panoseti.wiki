@@ -277,7 +277,13 @@ This command is used for writing baseline values to the FPGA BRAM. The values wi
 |4[1]              |GOE3_MASK                |
 |5-63              |unused                   |
 
-GOE2_MASK/GOE3_MASK is used for setting mask for GOE2/GOE3, which enables two/three pixels trigger. By default, the two bits are set to 2'b11. Any one of the bits should be set to 0 to disable the mask. 
+GOE2_MASK/GOE3_MASK is used for setting mask for GOE2/GOE3, which enables two/three pixels trigger. By default, the two bits are set to 2'b11. Any one of the bits should be set to 0 to disable the mask.  
+for pulse height mode:  
+&ensp;&ensp; set to 0x3 for astrophysics/seti experiments searching for point sources  
+&ensp;&ensp; set to 0x1 or 0x2 for cherenkov experiments searching for extended sources   
+3 = trigger on any single pixel above the pulse height threshold (1 or more pixels need to exceed threshold)    
+1 = trigger when 2 or more pixels are above the pulse height threshold  
+2 = trigger when 3 or more pixels are above the pulse height threshold  
 
 * Set Housekeeping Interval command (Packet Length 64 bytes)  
   
