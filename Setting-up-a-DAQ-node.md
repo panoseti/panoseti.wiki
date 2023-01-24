@@ -16,7 +16,7 @@ You'll need to decide which modules should be handled by this node.
 On the head node, do
 
     cd .ssh
-    ssh-copy-id -i id-ecdsa user@IP_ADDR
+    ssh-copy-id -i id_ecdsa user@IP_ADDR
 
 where "user" is your username on the DAQ node, and IP_ADDR is its IP address.
 
