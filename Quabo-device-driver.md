@@ -19,6 +19,14 @@ The available operations:
 
 Parse the Maroc parameters from the config file and send them to the quabo.
 
+    send_trigger_mask()
+
+Parse the trigger mask parameters from the config file and send them to the quabo.
+
+    send_goe_mask()
+
+Parse the goe mask parameters from the config file and send them to the quabo.
+
     calibrate_ph_baseline(path)
 
 "path" is the name of an output file.
