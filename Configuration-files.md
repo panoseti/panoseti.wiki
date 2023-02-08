@@ -172,7 +172,12 @@ Example:
         "quabo_num": 0    // omit for all 4
     },
     "pulse_height": {
-        "pe_threshold": 3
+        "pe_threshold": 3，
+        "any_trigger": {
+            "group_ph_frames": 0
+        },
+        "two_pixel_trigger": 0,
+        "three_pixel_trigger": 0
     },
     "long_pulse": {
         "octaves": 16,
