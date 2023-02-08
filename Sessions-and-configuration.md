@@ -14,6 +14,7 @@ This does the following:
 1. Boot the Quabos: ``config.py --reboot``
 1. Set detector voltage: ``config.py --hv_on``
 1. Calibrate Maroc chips: ``config.py --maroc_config``
+1. Set trigger mask and goe mask: ``config.py --mask_config``
 1. Get PH baseline: ``config.py --calibrate_ph``
 1. Start daemons to send metadata to Redis: ``config.py --redis_daemons``
 1. Copy software to DAQ nodes: ``config.py --init_daq_nodes``
@@ -75,6 +76,8 @@ Multi-purpose script.  Options:
 
 ``--maroc_config`` set the MAROC parameters (DAC1, per-pixel gain) to the values in
 the quabo calibration files.
+
+``--mask_config`` set the trigger mask and goe mask parameters.
 
 ``--calibrate_ph``: run PH baseline calibration on quabos and write to file
 
