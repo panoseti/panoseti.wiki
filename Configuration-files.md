@@ -199,6 +199,11 @@ All elements are optional.
 * **image**: enable image mode
     * integration_time_usec: must be a multiple of 10??  Must divide 1000000.
     * **nsum**: sum this many images per output frame
+* **pulse_height**: enable pulse height mode
+    * any_trigger: enable anytrig mode
+        * group_ph_frames: if it's set to 1, hashpipe will group 4 packets from 4 quabos.
+    * two_pixel_trigger: if it's set to 1, 2 pixel trigger mode will be enabled.
+    * three_pixel_trigger: if it's set to 1, 3 pixel trigger mode will be enabled. 
 * **run_type**: **science**, **engineering**, or **calibration**.
 * **max_file_size_mb**: start a new output file when this size is exceeded.
 * **flash_params**: LED flasher parameters. See [Quabo packet interface](Quabo-packet-interface)
