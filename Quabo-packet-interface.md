@@ -414,8 +414,20 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 **PCBrev_n** represents the quabo version. If it 0, the quabo is BGA version; if it 1, the qubao is QFP version.  
 
 ***NOTE:***  
-UTC is not yet implemented (will come from the White Rabbit system).  UTC is not implemented.   
-NANOSEC is the value from the 10MHz/1PPS system and is actually in 3.125ns ticks (320MHz clock). 
+1. We put 10bit TAI from WRS to UTC pattern.   
+2. NANOSEC is the value from the 10MHz/1PPS system and is actually in 3.125ns ticks (320MHz clock). 
+3. There is about a 110uA offset that must be subtracted when converting  ADC units to detector current units.  
+   The exact offset is dependent on the actual high voltage.  
+   Details below:   
+   The quabos employ a fixed 499 Kohm load resistor on each of the four HV power supplies.  
+   (the four resistors and four op-amp are used to reduce the four HVs to suitable voltages for the ADC).     
+
+   The equation to convert the four HV_iMON's  to detector current is:   
+   current_before_offset_subtraction_uA =  { 65535 - HV_iMON) x 0.0381 uA  
+   where HViMON is in ADC units  (from the quabo housekeeping packets)  
+
+   Detector_current_for_those_64_pixels_uA  = currentbefore_offset_subtraction - (HVmon_volts / 0.499 )  
+   where HVmon_volts is in volts  (you need converted HVmon in adc units to volts)  
 
 ## Science packets
 We have two kinds of packets sent from each quadrant board to the host’s UDP port 60001, 528 bytes payload, as follows:  
