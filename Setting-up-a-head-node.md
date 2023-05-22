@@ -77,6 +77,8 @@ There are 2 python libraries needed to communicate with redis and influxdb
     pip install tftpy
     pip install numpy
     pip install gitpython
+    pip install python3-netsnmp
+    pip install matplotlib
 
  The python version should be 3.6.9.   
 
