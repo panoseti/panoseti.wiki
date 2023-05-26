@@ -54,6 +54,17 @@ Options:
 
 Show status of current recording (e.g. disk space left)
 
+## video.py
+* show image or ph data from a specific module every 1 second.
+
+Options:  
+```--module```: show data from the specific module.  
+```--ph```: 1024, show data from a grouped ph data file; 256, show data from a un-grouped data file.  
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;If you don't use ```--ph``` option, you will see data from image file.  
+  
+**Note:** If you have a VNC desktop, you can run this script directly.  
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;If you want to run the script through ssh, please use ```ssh -XY ...```to log into the headnode.  
+
 ## stop.py details
 
 * Run a script on each DAQ node that stops the DAQ program.
