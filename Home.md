@@ -52,8 +52,9 @@ Other documents (let's try to move these here):
 * [PanoSETI sensors for dummies](https://cylon.cass.ucsd.edu/panoseti/index.php?title=File:PANOSETI-sensors-for-dummies-v1.1.pdf): theory of operations of the PanoSETI sensors.
 * [The current (Matlab-based) control system](https://docs.google.com/document/d/13E6L5P2fn1H9hSslNtBGOnGZRC9bT2kSQeJGqdXXRIY/edit).
 * [Pano Meta-Data](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Pano_metadata): formats of various config files.
-* [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w)
+* [the panoSETI Google drive](https://drive.google.com/drive/u/0/folders/1jIkIeIugEA_Ws8WvIq_WvLqRyci9w39w).
 * [the software page on the PanoSETI wiki](https://cylon.cass.ucsd.edu/panoseti/index.php?title=Softwares).
+* [Memos-EE](https://drive.google.com/drive/u/0/folders/1L4PvueAiiRxlq8rAa6Yba257C_HVB6tM).
 
 ## Hashpipe
 * [Overview](wiki/Hashpipe-Overview)
