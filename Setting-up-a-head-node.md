@@ -84,22 +84,15 @@ Login with admin/admin, then promptly change the password.
 
 ## Install Python and Python libraries
 
-There are 2 python libraries needed to communicate with redis and influxdb
+There are several python libraries needed to communicate with redis ,influxdb and so on
 
-    sudo install pip
-    pip install redis
-    pip install influxdb
-    pip install pyserial
-    pip install shutil
-    pip install psutil
-    pip install netifaces
-    pip install tftpy
-    pip install numpy
-    pip install gitpython
-    pip install python3-netsnmp
-    pip install matplotlib
+    sudo apt install update
+    sudo apt install build-essential
+    cd panoseti/control
+    pip install -r requirements.txt
 
- The python version should be 3.6.9.   
+ The python version should be 3.9.   
+ [Miniconda](https://docs.conda.io/en/latest/miniconda.html) is suggested for setting up the python3.9 environment.  
 
 ## Install C libraries
 
