@@ -63,6 +63,18 @@ To install you will want to get the package and install it.  You can also start 
     sudo systemctl unmask influxdb.service
     sudo systemctl start influxdb
 
+## Grafana
+
+Go to https://grafana.com/docs/grafana/latest/setup-grafana/installation/ and follow the instructions to install Grafana.
+
+Once Grafana is installed, run 
+
+    git clone https://github.com/panoseti/panoseti_docker.git
+
+In the panoseti_docker/grafana/grafana_provisioning folder, run
+
+    sudo ./panoseti_grafana_update_provisioning.sh
+
 ## Install Python and Python libraries
 
 There are 2 python libraries needed to communicate with redis and influxdb
