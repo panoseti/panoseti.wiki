@@ -82,6 +82,17 @@ If you encounter login issues, run:
 
 Login with admin/admin, then promptly change the password.
 
+## Install apache2  
+
+Run the following commands to install apache2
+
+    sudo apt update
+    sudo apt install apache2
+
+For the security, we need to get certificate from letsencrypt.  
+Please follow the instructions here:  
+https://certbot.eff.org/instructions?ws=apache&os=ubuntufocal  
+
 ## Install Python and Python libraries
 
 There are several python libraries needed to communicate with redis ,influxdb and so on
