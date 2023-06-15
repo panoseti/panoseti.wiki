@@ -63,17 +63,24 @@ To install you will want to get the package and install it.  You can also start 
     sudo systemctl unmask influxdb.service
     sudo systemctl start influxdb
 
-## Grafana
+## Install Grafana
 
 Go to https://grafana.com/docs/grafana/latest/setup-grafana/installation/ and follow the instructions to install Grafana.
 
-Once Grafana is installed, run 
+To get the PANOSETI dashboards, run 
 
     git clone https://github.com/panoseti/panoseti_docker.git
 
-In the panoseti_docker/grafana/grafana_provisioning folder, run
+Then, in the panoseti_docker/grafana/grafana_provisioning folder, run
 
     sudo ./panoseti_grafana_update_provisioning.sh
+
+By default, the username and password are both "admin".
+If you encounter login issues, run:
+
+    sudo grafana-cli --homepath "/usr/share/grafana" admin reset-admin-password admin
+
+Login with admin/admin, then promptly change the password.
 
 ## Install Python and Python libraries
 
