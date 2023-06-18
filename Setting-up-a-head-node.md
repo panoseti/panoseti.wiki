@@ -88,6 +88,7 @@ Run the following commands to install apache2
 
     sudo apt update
     sudo apt install apache2
+    sudo apt install php
 
 For the security, we need to get certificate from letsencrypt.  
 Please follow the instructions here:  
