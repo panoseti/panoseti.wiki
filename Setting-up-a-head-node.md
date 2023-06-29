@@ -90,6 +90,11 @@ Run the following commands to install apache2
     sudo apt install apache2
     sudo apt install php
 
+To be able to add comments to the data sets, we need to run:  
+```
+sudo usermod -a -G panosetigraph www-data  
+```
+
 For the security, we need to get certificate from letsencrypt.  
 Please follow the instructions here:  
 https://certbot.eff.org/instructions?ws=apache&os=ubuntufocal  
