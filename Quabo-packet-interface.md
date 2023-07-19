@@ -379,11 +379,11 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 
 **BOARDLOC**[15:0] is the aperture numer (8b) concatenated with the quadrant number (2b) padded with zeroes  
 
-**HVMONx**[15:0] is the bias voltage to detector array x, in steps of 1.22mv/LSB (0 to -80v)  
+**HVMONx**[15:0] is the bias voltage to detector array x, in steps of 1.209361mv/LSB (0 to -80v)  
 
-**RAWHVMON**[15:0] is the nominal -70V supply voltage in steps of 1.22mv/LSB (0 to -80v)  
+**RAWHVMON**[15:0] is the nominal -70V supply voltage in steps of 1.209361mv/LSB (0 to -80v)  
 
-**HVIMONx**[15:0] is the current drawn by detector array x: Iarray = (65535 – HVIMON) * 38.1nA (2.5mA max)  
+**HVIMONx**[15:0] is the current drawn by detector array x: Iarray = (65535 – HVIMON) * 38.147nA (2.5mA max)  
 
 **V12MON**[15:0] is the voltage of the 1.2v supply to the FPGA MGT, 19.07 uv/LSB  
 
