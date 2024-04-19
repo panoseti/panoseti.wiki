@@ -20,6 +20,31 @@ On the head node, do
 
 where "user" is your username on the DAQ node, and IP_ADDR is its IP address.
 
+## Set up NTP server
+   add ntp server to /etc/systemd/timesyncd.conf
+   (time1.google.com is used as the ntp server)
+   ```
+    NTP=time1.google.com
+    FallbackNTP=ntp.ubuntu.com
+    #RootDistanceMaxSec=5
+    #PollIntervalMinSec=32
+    #PollIntervalMaxSec=2048
+   ```
+   Then, we need to restart time sync service
+   ```
+   sudo systemctl restart systemd-timesyncd.service
+   ```
+   Last, we need to make sure `System clock synchronized` is `yes`, and `NTP service` is `active`
+   ```
+   panoseti@daq1:~$ timedatectl status
+                   Local time: Thu 2024-04-18 22:43:21 PDT
+               Universal time: Fri 2024-04-19 05:43:21 UTC
+                     RTC time: Fri 2024-04-19 05:43:21
+                    Time zone: America/Los_Angeles (PDT, -0700)
+    System clock synchronized: yes
+                  NTP service: active
+              RTC in local TZ: no
+   ```
 ## Install HASHPIPE
 
 See:  https://casper.astro.berkeley.edu/wiki/HASHPIPE
