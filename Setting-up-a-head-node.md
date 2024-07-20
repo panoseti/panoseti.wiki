@@ -59,6 +59,7 @@ To install you will want to get the package and install it.  You can also start 
 
     wget https://dl.influxdata.com/influxdb/releases/influxdb_1.8.10_amd64.deb
     sudo dpkg -i influxdb1.8.10amd64.deb
+    (or just run `sudo apt install influxdb`)
     sudo service influxdb start
     sudo systemctl unmask influxdb.service
     sudo systemctl start influxdb
