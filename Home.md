@@ -71,3 +71,6 @@ Other documents (let's try to move these here):
 * [Filesystem initialization](wiki/White-Rabbit-filesystem-initialization)
 * [SFP transceivers for WR](wiki/SFP-transceivers-for-WR)
 * [Status check](wiki/White-Rabbit-status-check)
+
+## Notes
+* [GNSS-Antennas-Setup@Lick-20240821](https://weiliu-berkeley.notion.site/test-at-lick-47a7787f93674458b39271b2d29a2bbd)
