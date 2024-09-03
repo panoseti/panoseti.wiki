@@ -23,7 +23,8 @@ We have three main fifos in the design, which are implemented in the maroc_dc co
    There should have FIFO in the AXI 1G/2.5G Ethernet subsystem IP, which is used in our project.  
    Wei took a look at the datasheet of the IP, but didn't find the information about it.  
 
-# Summary: 
+# Summary
+## From Dan:  
 
 when a pulse height event occurs (in the cherenkov  case, an "event" is triggered if there are 2 pixels above threshold), 
 the quabo takes 2.5 us to read the pulse height data into a FIFO. and then the quabo will be ready for the next pulse height event. 
@@ -42,4 +43,10 @@ if we need to go faster than 60K/sec average rate, we could record fewer pixels,
 
 for detecting very high rate short bursts of gamma rays (e.g. a 10 gamma ray burst, all 10 gamma rays in < 100 ns ), 
 we could also consider increasing the programmable shaping time, which is currently ~10 ns.   
-but increasing the shaping time adds pulse-pile-up noise from the sky background.     
+but increasing the shaping time adds pulse-pile-up noise from the sky background.    
+
+## From Jamie:  
+
+For any standard gamma-ray source this deadtime will not be an issue. The flux of gamma-rays is very low, especially at PANOSETI energies. 
+
+We also definitely want to keep the pulse shape as short as possible - it's not worth the sacrifice of increased night sky background in every shower image, just to have the chance of catching something which very likely doesn't exist (or has an intensity far below the PANOSETI detection threshold).  
