@@ -17,7 +17,7 @@ You should import panoseti_tftp to your python script first, and then make a
 connection to tftp server. The ip address here is the ip of tftp server.
 
     from pantoseti_tftp import tftpw
-    client = tftp2('192.168.1.11')
+    client = tftpw('192.168.1.11')
 
 Then the following methods can be used.
 
@@ -75,7 +75,7 @@ In our design, the memory map is as follow:
     0x00700000----0x00DFFFFF 7        Empty
     0x00E00000----0x00F0FFFF 1.1      WRPC File System
     0x00F10000----0x0100FFFF 1        MicroBlaze File
-    After 0x01010000 - Silver Firmware
+    0x01010000----end        x        Silver Firmware
 
 So each method has it’s default address, which means the related files starts from
 this “addr”.
