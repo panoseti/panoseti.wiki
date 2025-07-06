@@ -9,7 +9,9 @@ This is described [here](wiki/Setting-up-a-daq-node)
 Run
 
     git clone https://github.com/panoseti/panoseti.git
-
+    cd panoseti
+    git submodule init
+    git submodule update
 In the panoseti/ directory, run
 
     git clone https://github.com/Tencent/rapidjson.git
