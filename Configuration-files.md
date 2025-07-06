@@ -3,6 +3,7 @@ The PanoSETI data acquisition system uses several configuration files:
 * [Observatory config](#observatory-config-obs_configjson)
 * [DAQ config](#daq-config-daq_configjson)
 * [Data products](#data-products-data_configjson)
+* [Network config](#network-config-network_configjson)
 * [Quabo UIDs](#quabo-uids-quabo_uidsjson)
 * [Quabo Info](#quabo-info-quabo_infojson)
 * [Detector info](#detector-info-detector_infojson)
@@ -222,6 +223,63 @@ rate is a 3-bit value controlling the rate of flashes from the Mobo LED:
 level(0-31) controls the level of the DC supply to the pulser, 0 to 10v in 312mv steps
 
 width(0-15) controls the width of the pulse driving the LED, 1.5 to 24 ns in 1.5ns steps
+
+## Network config (network_config.json)
+
+This config file describes the network configuration of the DAQ system.  
+If tells if we use `port forwarding` for the telescopes and daq nodes.  
+
+Example:
+```
+{
+    "modules": [
+        {
+            "ip_addr": "192.168.3.248",
+            "port_forwarding": {
+                "status": true,
+                "gw_ip": "192.168.88.152",
+                "reboot_port": [
+                    69,
+                    60004,
+                    60005,
+                    60006
+                ],
+                "cmd_port": [
+                    60000,
+                    60001,
+                    60002,
+                    60003
+                ]
+            }
+        }
+    ],
+    "daq_nodes": [
+        {
+            "ip_addr": "192.168.3.83",
+            "port_forwarding": {
+                "status": true,
+                "gw_ip": "192.168.88.152",
+                "port": 22
+            }
+        }
+    ]
+}
+```
+
+* **modules**: which modules will use port forwarding.
+    * ip_addr: The IP address of Quabo0 in the telescope; (We don't need to specify the IP address of other 3 Quabos)
+    * port_forwarding: the port forwarding configuration for this telescope.
+        * status: if it's `true`, we will use port forwarding for this telescope; if it's `false`, we won't use port forwarding here;
+        * gw_ip: gateway IP for port forwarding;
+        * reboot_port: 4 ports for rebooting Quabos;
+        * cmd_port: 4 ports for commands.
+* **daq_nodes**: which daq nodes will use port forwarding.
+    * ip_addr: The internal IP address of the daq node;
+    * port_forwarding: the port forwarding configuration for this telescope.
+        * status: if it's `true`, we will use port forwarding for this telescope; if it's `false`, we won't use port forwarding here;
+        * gw_ip: gateway IP for port forwarding;
+        * port: the port number for port forwarding for the daq node.
+
 
 ## Quabo UIDs (quabo_uids.json)
 
