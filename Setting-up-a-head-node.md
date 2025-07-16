@@ -108,6 +108,7 @@ There are several python libraries needed to communicate with redis ,influxdb an
 
     sudo apt install update
     sudo apt install build-essential
+    sudo apt install libsnmp-dev
     cd panoseti/control
     pip install -r requirements.txt
 
