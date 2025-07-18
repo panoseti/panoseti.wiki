@@ -191,6 +191,10 @@ Example:
         "rate": 3,
         "level": 12,
         "width": 5
+    },
+   "stim_params":{
+        "rate": 2,
+        "level": 255
     }
 }
 
@@ -208,7 +212,7 @@ All elements are optional.
 * **run_type**: **science**, **engineering**, or **calibration**.
 * **max_file_size_mb**: start a new output file when this size is exceeded.
 * **flash_params**: LED flasher parameters. See [Quabo packet interface](Quabo-packet-interface)
-
+* **stim_params**: enable STIM pulses. See [Quabo packet interface](Quabo-packet-interface)
 rate is a 3-bit value controlling the rate of flashes from the Mobo LED:
 ```
     0 1PPS (sync’ed to the internal 1PPS)
