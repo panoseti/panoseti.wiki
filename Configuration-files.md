@@ -211,22 +211,27 @@ All elements are optional.
     * three_pixel_trigger: if it's set to 1, 3 pixel trigger mode will be enabled. 
 * **run_type**: **science**, **engineering**, or **calibration**.
 * **max_file_size_mb**: start a new output file when this size is exceeded.
-* **flash_params**: LED flasher parameters. See [Quabo packet interface](Quabo-packet-interface)
-* **stim_params**: enable STIM pulses. See [Quabo packet interface](Quabo-packet-interface)
-rate is a 3-bit value controlling the rate of flashes from the Mobo LED:
-```
-    0 1PPS (sync’ed to the internal 1PPS)
-    1 95 Hz
-    2 191 Hz
-    3 381 Hz
-    4 763 Hz
-    5 1526 Hz
-    6 3052 Hz
-    7 6104 Hz
-```
-level(0-31) controls the level of the DC supply to the pulser, 0 to 10v in 312mv steps
+* **flash_params**: LED flasher parameters. See [Quabo packet interface](Quabo-packet-interface).  
+  * rate: a 3-bit value controlling the rate of flashes from the Mobo LED:
+    ```
+      0 1PPS (sync’ed to the internal 1PPS)
+      1 95 Hz
+      2 191 Hz
+      3 381 Hz
+      4 763 Hz
+      5 1526 Hz
+      6 3052 Hz
+      7 6104 Hz
+    ```
+  * level(0-31): it controls the level of the DC supply to the pulser, 0 to 10v in 312mv steps
 
-width(0-15) controls the width of the pulse driving the LED, 1.5 to 24 ns in 1.5ns steps
+  * width(0-15): it controls the width of the pulse driving the LED, 1.5 to 24 ns in 1.5ns steps
+
+* **stim_params**: enable STIM pulses. See [Quabo packet interface](Quabo-packet-interface).  
+
+  * rate: it can be set from 0 to 7, to vary the rate from 190 to 24,400 Hz;
+
+  * level: it is an 8-bit value that sets the amplitude of the stim pulse. 255 corresponds to a 3.3v step, and each channel has a Ctest input capacitor of 2pF, so full-scale is nominally 6.6pC of charge, or 40M e-. Given the nominal 1.7 Me- gain of the SiPMs, this is about 23 pe.
 
 ## Network config (network_config.json)
 
