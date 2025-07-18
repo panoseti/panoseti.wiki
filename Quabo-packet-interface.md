@@ -120,7 +120,8 @@ The Echo response to this command (only) will consist of the data read back from
 **PH_stop_channel** stops the analog readout of the MAROCs at a given channel, to permit looking at the fast shaper signal from that channel on the SMA testpoint output, or the slow shaper signal on the PCB testpoint.  Because there is a 6-sample latency through the LTC2170 this value must be set to 70 to do a complete readout of the 64 pixels per chip.  
 
 **stim_on** is set to 1 to turn the on-board stimulation generator on,   
-**stim_rate** can be set from 0 to 7, to vary the rate from 190 to 24,400 Hz  
+**stim_rate** can be set from 0 to 7, to vary the rate from 190 to 24,400 Hz.   
+&ensp;&ensp;&ensp; * **Calculation:** rate = 100MHz/2**(19-N)   
 
 **stim_level** is an 8-bit value that sets the amplitude of the stim pulse.  255 corresponds to a 3.3v step, and each channel has a Ctest input capacitor of 2pF, so full-scale is nominally 6.6pC of charge, or 40M e-.  Given the nominal 1.7 Me- gain of the SiPMs, this is about 23 pe.
 
