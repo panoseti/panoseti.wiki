@@ -56,7 +56,7 @@ Example:
                 {
                     "mobo_serialno": "M11",
                     "quabo_version": "qfp",
-                    "ip_addr": "128.1.2.0",
+                    "ip_addr": "192.168.3.248",
                     "ups": "ups1",
                     "azimuth": 77,          // degrees, 0.360 (N is 0, E is 90, etc)
                     "elevation": 77,        // degrees, -90..90
@@ -74,7 +74,7 @@ Example:
                 {
                     "mobo_serialno": "M12",
                     "quabo_version": "qfp",
-                    "ip_addr": "128.1.3.0",
+                    "ip_addr": "192.168.0.4",
                     "ups": "ups",
                     "azimuth": 77,
                     "elevation": 77,
