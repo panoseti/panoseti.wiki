@@ -125,14 +125,14 @@ Example:
         {
             "username": "panoseti",
             "data_dir": "/home/panoseti/data",
-            "ip_addr": "128.1.1.1.1",
+            "ip_addr": "192.168.3.100",
             "module_ids": "0-127",
             "bindhost": "eth0"
         },
         {
             "username": "panoseti",
             "data_dir": "/home/panoseti/data",
-            "ip_addr": "128.1.1.1.2"
+            "ip_addr": "192.168.3.101"
             "module_ids": "128-255"
         },
         ...
