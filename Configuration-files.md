@@ -48,9 +48,9 @@ Example:
     "gps_port": "/dev/ttyUSB0",
     "domes": [
         {
-            "obslat": 37.3425,        // latitude in degrees, -90..90
-            "obslon": -121.63777,     // longitude in degrees, -180..180
-            "obsalt": 1283,           // altitude in meters relative to WGS84 ellipsoid
+            "obslat": 37.3425,              // latitude in degrees, -90..90
+            "obslon": -121.63777,           // longitude in degrees, -180..180
+            "obsalt": 1283,                 // altitude in meters relative to WGS84 ellipsoid
             "name": "astrograph",
             "modules": [
                 {
@@ -58,9 +58,9 @@ Example:
                     "quabo_version": "qfp",
                     "ip_addr": "128.1.2.0",
                     "ups": "ups1",
-                    "azimuth": 77,      // degrees, 0.360 (N is 0, E is 90, etc)
-                    "elevation": 77,    // degrees, -90..90
-                    "position_angle": 77     // the orientation of the astronomical instr/image on the plane of the sky, measured in degrees from North to East.
+                    "azimuth": 77,          // degrees, 0.360 (N is 0, E is 90, etc)
+                    "elevation": 77,        // degrees, -90..90
+                    "position_angle": 77    // the orientation of the astronomical instr/image on the plane of the sky, measured in degrees from North to East.
                 },
                 ...
             ]
