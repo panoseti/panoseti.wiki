@@ -8,7 +8,7 @@ This is described [here](wiki/Setting-up-a-daq-node)
 
 Run
 
-    git clone https://github.com/panoseti/panoseti.git
+    git clone --depth=1 https://github.com/panoseti/panoseti.git
     cd panoseti
     git submodule init
     git submodule update
