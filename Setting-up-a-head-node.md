@@ -4,6 +4,18 @@ This describes how to configure a head node.
 
 This is described [here](wiki/Setting-up-a-daq-node)
 
+## Install Python and necessary libraries
+
+There are several python libraries needed to communicate with redis ,influxdb and so on
+
+    sudo apt install update
+    sudo apt install build-essential
+    sudo apt install libsnmp-dev
+   
+ The python version should be 3.9.   
+ [Miniconda](https://docs.conda.io/en/latest/miniconda.html) is suggested for setting up the python3.9 environment.  
+
+
 ## Install the PanoSETI software
 
 Run
@@ -12,6 +24,9 @@ Run
     cd panoseti
     git submodule init
     git submodule update
+    cd panoseti/control
+    pip install -r requirements.txt
+
 In the panoseti/ directory, run
 
     git clone https://github.com/Tencent/rapidjson.git
@@ -101,19 +116,6 @@ sudo usermod -a -G panosetigraph www-data
 For the security, we need to get certificate from letsencrypt.  
 Please follow the instructions here:  
 https://certbot.eff.org/instructions?ws=apache&os=ubuntufocal  
-
-## Install Python and Python libraries
-
-There are several python libraries needed to communicate with redis ,influxdb and so on
-
-    sudo apt install update
-    sudo apt install build-essential
-    sudo apt install libsnmp-dev
-    cd panoseti/control
-    pip install -r requirements.txt
-
- The python version should be 3.9.   
- [Miniconda](https://docs.conda.io/en/latest/miniconda.html) is suggested for setting up the python3.9 environment.  
 
 ## Install C libraries
 
