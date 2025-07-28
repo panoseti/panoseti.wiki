@@ -412,7 +412,7 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 
 **NANOSEC**[31:0] is number of nanoseconds since the last tick of UTC  
 
-**PCBrev_n** represents the quabo version. If it 0, the quabo is BGA version; if it 1, the qubao is QFP version.  
+**PCBrev_n** represents the quabo version. If it 1, the quabo is BGA version; if it 0, the qubao is QFP version.  
 
 ***NOTE:***  
 1. We put 10bit TAI from WRS to UTC pattern.   
