@@ -5,6 +5,7 @@ The PanoSETI data acquisition system uses several configuration files:
 * [Data products](#data-products-data_configjson)
 * [Network config](#network-config-network_configjson)
 * [Daemon config](#daemon-config-daemon_configjson)
+* [Firmware config](#firmware-config-firmware_configjson)
 * [Quabo UIDs](#quabo-uids-quabo_uidsjson)
 * [Quabo Info](#quabo-info-quabo_infojson)
 * [Detector info](#detector-info-detector_infojson)
@@ -307,6 +308,19 @@ This config file defines which daemon scripts in `daemons` directory will be run
 ```
 If `hk` is set to `true`, it means `capture_hk.py` will be running;  
 if `gps` is set to `false`, it means `capture_gps.py` won't be running.
+
+## Firmware config (firmware_config.json)
+
+This config file defines which silver firmware in the `firmware` directory will be used, when running `config.py --loads`.
+```
+{
+    "qfp": "quabo_0206_2846D1AE.bin",
+    "bga": "quabo_0207_28514055.bin"
+}
+```
+
+`qfp` key defines the firmware used on the QFP version of Quabo;  
+`bga` key defines the firmware used on the BGA version of Quabo.
 
 ## Quabo UIDs (quabo_uids.json)
 
