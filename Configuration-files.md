@@ -166,6 +166,7 @@ Example:
 ```
 {
     "run_type": "engineering",
+    "detector_overvoltage": 3,
     "gain": 60,
     "image": {
         "integration_time_usec": 20,
@@ -202,7 +203,7 @@ Example:
 
 ```
 All elements are optional.
-
+* **detector_overvoltage**: over voltage used for the observation. For now, we only have calibration data for 2V and 3V.
 * **image**: enable image mode
     * integration_time_usec: must be a multiple of 10??  Must divide 1000000.
     * **nsum**: sum this many images per output frame
