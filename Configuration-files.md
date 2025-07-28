@@ -4,6 +4,7 @@ The PanoSETI data acquisition system uses several configuration files:
 * [DAQ config](#daq-config-daq_configjson)
 * [Data products](#data-products-data_configjson)
 * [Network config](#network-config-network_configjson)
+* [Daemon config](#daemon-config-daemon_configjson)
 * [Quabo UIDs](#quabo-uids-quabo_uidsjson)
 * [Quabo Info](#quabo-info-quabo_infojson)
 * [Detector info](#detector-info-detector_infojson)
@@ -289,6 +290,23 @@ Example:
         * gw_ip: gateway IP for port forwarding;
         * port: the port number for port forwarding for the daq node.
 
+
+## Daemon config (daemon_config.json)
+
+This config file defines which daemon scripts in `daemons` directory will be running in the background.  
+**All of the daemons scripts in the `daemons` directory should be named as `casper_xx.py`, except `storeInfluxDB.py`.**
+```
+{
+    "daemons": {
+        "hk": true,
+        "gps": false,
+        "power": true,
+        "wr": true
+    }
+}
+```
+If `hk` is set to `true`, it means `capture_hk.py` will be running;  
+if `gps` is set to `false`, it means `capture_gps.py` won't be running.
 
 ## Quabo UIDs (quabo_uids.json)
 
