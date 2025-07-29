@@ -292,7 +292,16 @@ Example:
         * gw_ip: gateway IP for port forwarding;
         * port: the port number for port forwarding for the daq node.
 
+If port_forwarding is not used, a network configuration file like this is necessary:
 
+```
+{
+    "modules": [
+    ],
+    "daq_nodes": [
+    ]
+}
+```
 ## Daemon config (daemon_config.json)
 
 This config file defines which daemon scripts in `daemons` directory will be running in the background.  
