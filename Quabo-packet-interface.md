@@ -484,7 +484,11 @@ Now, High-Speed Image mode is implemented. The image packets are generated in FP
 (1) In 16-bit Image Mode the system will count trigger pulses occurring on each (unmasked) pixel’s trigger_out signal and report back the total, pixel__[15:0] every acq_interval *1 microseconds. Counters will be reset after each interval.  
 (2) In 8-bit Image Mode the system the system will count trigger pulses occurring on each (unmasked) pixel’s trigger_out signal and report back the total, pixel__[7:0] every acq_interval *1 microseconds. Counters will be reset after each interval. The pixel__[7:0] is the low 8bits in pixel__[15:0] in the 16-bit Image Mode, and it will be frozen to 255, when the counter gets to 255.
 
-**acq_mode** is the acquisition mode, set by the acq_mode command  
+**acq_mode** is the acquisition mode, set by the acq_mode command.  
+If it's 16bit-IM mode only, **ace_mode** is 0x02;  
+if it's PH mode only, **ace_mode** is 0x01;
+if we do 16-bit IM and PH mode simultaneously, **acq_mode** in IM packets will be 0x03, which tells us we're doing 16-bit and IM simultaneously.  
+It's the same for 8bit-IM mode: if it's 8-bit IM mode only, **acq_mode** is 0x06; if it's 8bit-IM and PH mode simultaneously, **acq_mode** in 8bit-IM packets are 0x07.   
 
 **packet_ver** is the packet version. For now, the packet_ver in the IM packets is 0. The packet_ver in the old PH packets is 0, which means the ph data in the packets is 12-bit, unsigned data; the packet_ver in the new PH packetsd is 1, which means the ph data in the packets is 16-bit, signed data.
 
