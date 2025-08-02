@@ -74,6 +74,10 @@ Other documents (let's try to move these here):
 
 ## GNSS Timing
 * [UBX messages](wiki/Necessary-UBX-Messages)
+
+# Palomar System
+* [SSH tunnel setup](wiki/ssh-tunnel-setup)
+
 ## Notes
 * [GNSS-Antennas-Setup@Lick-20240821](https://weiliu-berkeley.notion.site/test-at-lick-47a7787f93674458b39271b2d29a2bbd)
 * [PANOSETI-Dead-Times-for-Bursts-of-Gamma-Rays](wiki/PANOSETI‐Dead‐Times‐for‐Bursts‐of‐Gamma‐Rays)
