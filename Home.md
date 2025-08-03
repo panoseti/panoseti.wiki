@@ -75,7 +75,7 @@ Other documents (let's try to move these here):
 ## GNSS Timing
 * [UBX messages](wiki/Necessary-UBX-Messages)
 
-# Palomar System
+## PanoSETI at Palomar
 * [SSH tunnel setup](wiki/ssh-tunnel-setup)
 
 ## Notes
