@@ -59,6 +59,19 @@ this makes it possible to see to the ith frame of a file.
 If a file consists entirely of JSON blocks (e.g. meta-data)
 if will be a text file consisting of the JSON docs separated by blank lines.
 
+For different types of data packet, the file formats are a little bit different.
+* ph256 packet:
+  * json header: 124 bytes
+    * quabo_num: it shows the packet is from which quabo;
+    * pkt_num: it shows the packet num, which can be used for the packet loss check;
+    * pkt_tai: White Rabbit time, integer part, only 10bits are valid;
+    * pkt_nsec: White Rabbit time, nanosecond part;
+    * tv_sec: local machine time about when receives this packet, integer part;
+    * tv_usec: local machine time about when receives this packet, microsecond part;
+  * raw data: 512 bytes
+    * 2 bytes per pixel;
+    * int16 type (baseline is subtracted, so the value can be negative.).
+
 ## API (C++)
 
     void pff_start_json(FILE* f);
