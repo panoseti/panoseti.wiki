@@ -286,6 +286,16 @@ for pulse height mode:
 1 = trigger when 2 or more pixels are above the pulse height threshold  
 2 = trigger when 3 or more pixels are above the pulse height threshold  
 
+* Software "PPS" command (Packet Lenght 64 bytes)
+  
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------| 
+|0			           |0x8f or 0x0f             
+|1-63			           |unused
+
+This commands will issue a pulse signal from Q0 to all of the four quabos.
+Then the nanosec counter will be reset by the rising edge of this pulse signal.
+
 * Set Housekeeping Interval command (Packet Length 64 bytes)  
   
 |Payload offset    | Bytes Contents          |
