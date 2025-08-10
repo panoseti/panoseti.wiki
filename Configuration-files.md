@@ -123,6 +123,7 @@ Example:
 {
     "head_node_data_dir": "/home/user/data",
     "head_node_ip_addr":  "128.114.176.40",
+    "head_node_container": false,
     "daq_nodes": [
         {
             "username": "panoseti",
@@ -141,16 +142,15 @@ Example:
     ],
 }
 ```
-
-* **ip_addr**: the IP address of the node.
-
-* **modules**: the range of modules that this node should handle.
-
-* **username**: the account on the node to use.
-
-* **data_dir**: the directory in which to store files.
-
-* **bindhost**: the argument for the BINDHOST=x command passed to hashpipe.
+* **head_node_data_dir**: data directory for data storage on head node.
+* **head_node_ip_addr**: ip address of the head node.
+* **head_node_container**: if it's true, it means we implement the head node in a container, so we will skip the IP check for it.
+* **daq_nodes**:
+  * **ip_addr**: the IP address of the node.
+  * **modules**: the range of modules that this node should handle.
+  * **username**: the account on the node to use.
+  * **data_dir**: the directory in which to store files.
+  * **bindhost**: the argument for the BINDHOST=x command passed to hashpipe.
 Optional; default is "0.0.0.0" but some nodes require "eno1".
 
 The repository contains files for various sites (e.g. daq_config_ucb.json).
