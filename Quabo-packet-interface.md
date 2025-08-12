@@ -293,8 +293,9 @@ for pulse height mode:
 |0			           |0x8f or 0x0f             
 |1-63			           |unused
 
-This commands will issue a pulse signal from Q0 to all of the four quabos.
-Then the nanosec counter will be reset by the rising edge of this pulse signal.
+This commands will issue a pulse signal from Q0 to all of the four quabos.  
+Then the nanosec counter will be reset by the rising edge of this pulse signal.  
+**Note:** This command has to be sent to Q0 after the acquisition mode are set on all of the 4 Quabos.
 
 * Set Housekeeping Interval command (Packet Length 64 bytes)  
   
