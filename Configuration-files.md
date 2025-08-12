@@ -441,11 +441,11 @@ Example:
 
 **pixel_gain_delta**: per-pixel gain adjustment in Maroc config
 
-**a, b**: determine DAC 1 value = int(a(gain * PE_threshold) +b)  (from data_config.json)
+**a, b**: determine DAC 1 value = int(a(gain * PE_level) +b)  (from data_config.json)
 
 (used for quabo config)
 
-**n, m**: ADC = m * gain * PE_threshold + n
+**n, m**: ADC = m * gain * PE_level + n
 
 ## Pointing (pointing.json)
 
