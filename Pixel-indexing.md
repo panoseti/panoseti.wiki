@@ -47,8 +47,8 @@ The inverse mapping is given by
 
 The quabos in a module form a 2x2 array
 
-    Q0 Q3
-    Q1 Q2
+    Q0 Q1
+    Q3 Q2
 
 Because of the way quabos are mounted in a module,
 quabos Q1, Q2 and Q3 are rotated clockwise by
