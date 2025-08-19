@@ -197,7 +197,8 @@ Example:
     },
    "stim_params":{
         "rate": 2,
-        "level": 255
+        "level": 255,
+        "mask": [1,1,1,1]
     }
 }
 
@@ -235,6 +236,8 @@ All elements are optional.
   * rate: it can be set from 0 to 7, to vary the rate from 190 to 24,400 Hz;
 
   * level: it is an 8-bit value that sets the amplitude of the stim pulse. 255 corresponds to a 3.3v step, and each channel has a Ctest input capacitor of 2pF, so full-scale is nominally 6.6pC of charge, or 40M e-. Given the nominal 1.7 Me- gain of the SiPMs, this is about 23 pe.
+
+  * mask: if it's set to 1, it means we will enable STIM pulse for the specific quabo by setting the related CTESTX_x to 1.
 
 ## Network config (network_config.json)
 
