@@ -88,7 +88,23 @@ For different types of data packet, the file formats are a little bit different.
   * raw data: 2048 bytes
     * 2 bytes per pixel;
     * int16 type (baseline is subtracted, so the value can be negative.).  
-
+* mov-8/mov-16 packet:
+  * json header: 492 bytes
+    * quabo_0:
+      * pkt_num: it shows the packet num, which can be used for the packet loss check;
+      * pkt_tai: White Rabbit time, integer part, only 10bits are valid;
+      * pkt_nsec: White Rabbit time, nanosecond part;
+      * tv_sec: local machine time about when receives this packet, integer part;
+      * tv_usec: local machine time about when receives this packet, microsecond part;
+    * quabo_1:  
+      The same as quabo_0;
+    * quabo_2:
+      The same as quabo_0;
+    * quabo_3:  
+      The same as quabo_0;
+  * raw data: 1024 bytes for mov-8, 2048 bytes for mov-16 packet:
+    * 1byte per pixel for mov-8; 2 bytes per pixel for mov-16;
+    * uint16 type.  
 
 
 ## API (C++)
