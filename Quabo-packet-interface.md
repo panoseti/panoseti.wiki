@@ -154,7 +154,7 @@ Resets state machines and packet counter.
 |Payload offset    | Bytes Contents          |
 |:-----------------|:------------------------|  
 |0			           |0x85 or 0x05             |
-|4, 5			         |#steps, signed 16b number|
+|4, 5			         |#steps, unsigned 16b number|
 |6 [2]			       |focus limits on          |
 |8			           |fan speed, 0 to 15       |
 
