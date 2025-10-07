@@ -508,6 +508,7 @@ It's the same for 8bit-IM mode: if it's 8-bit IM mode only, **acq_mode** is 0x06
 **BOARDLOC**[15:0] is the aperture number (8b) concatenated with the quadrant number (2b) padded with 0s.
 
 **TAI**[31:0] Temps Atomique International, is the international atomic time scale based on a continuous counting of the SI second. TAI is currently ahead of UTC by 37 seconds(More information [here](http://leapsecond.com/java/gpsclock.htm)). The TAI time is from the White Rabbit infrastructure. For now, we just use 10bits here.  
+  **Note:** When using GNSS timing mode, the value in this field is not correct, which should be ignored.
 
 **NANOSEC**[31:0] is number of nanoseconds since the last tick of UTC
 
