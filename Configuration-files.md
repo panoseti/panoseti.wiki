@@ -60,6 +60,7 @@ Example:
                     "quabo_version": "qfp",
                     "ip_addr": "192.168.3.248",
                     "ups": "ups1",
+                    "timing_mode": "gnss",
                     "azimuth": 77,          // degrees, 0.360 (N is 0, E is 90, etc)
                     "elevation": 77,        // degrees, -90..90
                     "position_angle": 77    // the orientation of the astronomical instr/image on the plane of the sky, measured in degrees from North to East.
@@ -105,7 +106,10 @@ Optional: default '/dev/ttyUSB0'.
 
 **azimuth** and **elevation** are present only if the telescope has a fixed mount.
 
-**wps**: the name of the Web power switch to which the module's quabos are connected.  Default 'wps'.
+**wps**: the name of the Web power switch to which the module's quabos are connected.  Default 'wps'.  
+
+**timing_mode**: Set the timing mode for the system. The options are "wr" or "gnss".  
+If this is not set, "wr" will be used by default.  
 
 The repo has config files for current sites
 (obs_config_lick.json, obs_config_ucb.json).
