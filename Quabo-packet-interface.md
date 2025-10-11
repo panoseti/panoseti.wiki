@@ -372,6 +372,7 @@ This command enables or disables the housekeeping output.  If hk_interval is set
 |51		           |UID[63:56]               |
 |52[0]		       |SHUTTER_STATUS           |
 |52[1]             |LIGHT_SENSOR_STATUS      |
+|52[2]             |WR_PLL_LOCK_STATUS       |
 |53[0]		       |PCBrev_n                 |
 |54		           |Unused                   |
 |55		           |Unused                   |
@@ -440,6 +441,7 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 
    Detector_current_for_those_64_pixels_uA  = currentbefore_offset_subtraction - (HVmon_volts / 0.499 )  
    where HVmon_volts is in volts  (you need converted HVmon in adc units to volts)  
+4. The WR_PLL_LOCK_STATUS is only valid when we use GNSS_Timing mode.
 
 ## Science packets
 We have two kinds of packets sent from each quadrant board to the host’s UDP port 60001, 528 bytes payload, as follows:  
