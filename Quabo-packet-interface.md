@@ -372,7 +372,7 @@ This command enables or disables the housekeeping output.  If hk_interval is set
 |51		           |UID[63:56]               |
 |52[0]		       |SHUTTER_STATUS           |
 |52[1]             |LIGHT_SENSOR_STATUS      |
-|52[2]             |WR_PLL_LOCK_STATUS       |
+|52[3]             |WR_PLL_LOCK_STATUS       |
 |53[0]		       |PCBrev_n                 |
 |54		           |Unused                   |
 |55		           |Unused                   |
