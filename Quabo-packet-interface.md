@@ -427,7 +427,7 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 
 **PCBrev_n** represents the quabo version. If it's 1, the quabo is BGA version; if it's 0, the qubao is QFP version.  
 
-**EXT_10MHz_STATUS** and *EXT_1PPS_STATUS* show the external 10MHz and 1PPS status. 1 means 10MHz or 1PPS detected.  
+**EXT_10MHz_STATUS** and **EXT_1PPS_STATUS** show the external 10MHz and 1PPS status. 1 means 10MHz or 1PPS detected.  
 
 ***NOTE:***  
 1. We put 10bit TAI from WRS to UTC pattern.   
