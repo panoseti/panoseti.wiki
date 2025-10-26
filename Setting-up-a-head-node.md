@@ -24,7 +24,7 @@ Run
     cd panoseti
     git submodule init
     git submodule update
-    cd panoseti/control
+    cd panoseti/control/packages
     pip install -r requirements.txt
 
 In the panoseti/ directory, run
