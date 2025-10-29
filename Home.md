@@ -81,3 +81,4 @@ Other documents (let's try to move these here):
 
 # PanoSETI at Palomar
 * [SSH tunnel setup](wiki/ssh-tunnel-setup)
+* [VNC Connection](wiki/vnc-connection)
