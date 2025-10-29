@@ -12,5 +12,6 @@ By default, the VNC port number used for observation is `5901`.
 2. Use [RealVNC Viewer](https://www.realvnc.com/en/connect/download/viewer/) to connect to the VNC session.  
    The VNC server address should be **`localhost`**, and the port number should be the **`local_port`** you set, when you create the ssh tunnel.  
    If everything goes well, you should see a window pop up for the VNC password.  
+   (The `local_port` I used on my own machine is 5910.).  
    <img width="600" height="336" alt="image" src="https://github.com/user-attachments/assets/004fd1c6-200f-43a9-a626-092a0260d738" />
 
