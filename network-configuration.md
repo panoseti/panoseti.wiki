@@ -37,7 +37,7 @@ All of these network devices are behind a router setup at each site, so we are u
 
 # Daq Nodes
 ## Panoseti-Gattini
-The IP address of the Gattini site is `10.200.146.11` (hostname: `panoseti-winter`).  
+The IP address of the Gattini site is `10.200.146.11` (hostname: `panoseti-gattini`).  
 All of the devices behind the router have a subnet IP address:
 * Telescopes
   * Quabo0: 192.168.3.248
