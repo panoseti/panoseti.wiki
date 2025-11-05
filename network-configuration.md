@@ -49,7 +49,7 @@ The IP address of the Gattini site is `10.200.146.11`. All of the devices behind
 * RPI for Mount Control: 192.168.0.5
 
 ## Panoseti-Winter
-The IP address of the Gattini site is `10.200.146.12`. All of the devices behind the router have a subnet IP address:
+The IP address of the Gattini site is `10.200.146.12` (hostname: `panoseti-gattini`). All of the devices behind the router have a subnet IP address:
 * Telescopes
   * Quabo0: 192.168.3.244
   * Quabo1: 192.168.3.245
