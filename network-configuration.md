@@ -37,7 +37,7 @@ All of these network devices are behind a router setup at each site, so we are u
 
 # Daq Nodes
 ## Panoseti-Gattini
-The IP address of the Gattini site is `10.200.146.11`.  
+The IP address of the Gattini site is `10.200.146.11` (hostname: `panoseti-winter`).  
 All of the devices behind the router have a subnet IP address:
 * Telescopes
   * Quabo0: 192.168.3.248
@@ -50,7 +50,7 @@ All of the devices behind the router have a subnet IP address:
 * RPI for Mount Control: 192.168.0.5
 
 ## Panoseti-Winter
-The IP address of the Gattini site is `10.200.146.12` (hostname: `panoseti-gattini`).  
+The IP address of the Gattini site is `10.200.146.12` (hostname: `panoseti-winter`).  
 All of the devices behind the router have a subnet IP address:
 * Telescopes
   * Quabo0: 192.168.3.244
@@ -62,5 +62,7 @@ All of the devices behind the router have a subnet IP address:
 * Daq Node: 192.168.0.6
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
+
+**Note:** The Daq Node IP should be used in the [`daq_config.json`](https://github.com/panoseti/panoseti/blob/master/control/configs/daq_config.json).
 
 
