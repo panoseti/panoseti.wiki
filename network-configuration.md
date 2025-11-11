@@ -63,9 +63,22 @@ All of the devices behind the router have a subnet IP address:
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
 
-## Panoseti-PTI
-
 ## Panoseti-Fern
+
+## Panoseti-PTI
+The IP address of the Gattini site is `10.200.146.14` (hostname: `panoseti-pti`).  
+All of the devices behind the router have a subnet IP address:
+* Telescopes
+  * Quabo0: 192.168.3.x
+  * Quabo1: 192.168.3.x
+  * Quabo2: 192.168.3.x
+  * Quabo3: 192.168.3.x
+* Ethernet Controlled Power Strip: 192.168.0.2
+* WebCam: 192.168.0.3
+* Daq Node: 192.168.0.8
+* RPI for Mount Control: 192.168.0.5
+* Dome Control: 192.168.0.7
+
 
 **Note:** 
 1. The Daq Node IP should be used in the [`daq_config.json`](https://github.com/panoseti/panoseti/blob/master/control/configs/daq_config.json).
