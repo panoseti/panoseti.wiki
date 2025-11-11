@@ -64,6 +64,18 @@ All of the devices behind the router have a subnet IP address:
 * Dome Control: 192.168.0.7
 
 ## Panoseti-Fern
+The IP address of the Gattini site is `10.200.146.13` (hostname: `panoseti-fern`).  
+All of the devices behind the router have a subnet IP address:
+* Telescopes
+  * Quabo0: 192.168.3.x
+  * Quabo1: 192.168.3.x
+  * Quabo2: 192.168.3.x
+  * Quabo3: 192.168.3.x
+* Ethernet Controlled Power Strip: 192.168.0.2
+* WebCam: 192.168.0.3
+* Daq Node: 192.168.0.9
+* RPI for Mount Control: 192.168.0.5
+* Dome Control: 192.168.0.7
 
 ## Panoseti-PTI
 The IP address of the Gattini site is `10.200.146.14` (hostname: `panoseti-pti`).  
