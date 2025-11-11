@@ -46,7 +46,7 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.251
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* Daq Node: 192.168.0.4
+* Daq Node: **192.168.0.4**
 * RPI for Mount Control: 192.168.0.5
 
 ## Panoseti-Winter
@@ -59,7 +59,7 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.247
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* Daq Node: 192.168.0.6
+* Daq Node: **192.168.0.6**
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
 
@@ -73,7 +73,7 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.x
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* Daq Node: 192.168.0.9
+* Daq Node: **192.168.0.9**
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
 
@@ -87,7 +87,7 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.x
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* Daq Node: 192.168.0.8
+* Daq Node: **192.168.0.8**
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
 
