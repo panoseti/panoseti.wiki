@@ -32,7 +32,7 @@ All of these network devices are behind a router setup at each site, so we are u
   * SSH: 5922
   * VNC: 5900
   * WEB-VNC: 6080
-* Dome Controller: 8081. 
+* Dome Controller: 8081
 
 **Note:** The telescope related port numbers and the daq node ssh port numbers are used in the [`network_config.json`](https://github.com/panoseti/panoseti/blob/master/control/configs/network_config.json).
 
