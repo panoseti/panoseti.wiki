@@ -47,8 +47,8 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.251
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* Daq Node: **192.168.0.4**
 * RPI for Mount Control: 192.168.0.5
+* Daq Node: **192.168.0.4**
 
 ## Panoseti-Winter
 The IP address of the Gattini site is `10.200.146.12` (hostname: `panoseti-winter`).  
@@ -60,9 +60,9 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.247
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* Daq Node: **192.168.0.6**
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
+* Daq Node: **192.168.0.6**
 
 ## Panoseti-Fern
 The IP address of the Gattini site is `10.200.146.13` (hostname: `panoseti-fern`).  
@@ -74,9 +74,10 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.x
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* Daq Node: **192.168.0.9**
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
+* Daq Node: **192.168.0.9**
+
 
 ## Panoseti-PTI
 The IP address of the Gattini site is `10.200.146.14` (hostname: `panoseti-pti`).  
@@ -88,10 +89,9 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.x
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* Daq Node: **192.168.0.8**
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
-
+* Daq Node: **192.168.0.8**
 
 **Note:** 
 1. The Daq Node IP should be used in the [`daq_config.json`](https://github.com/panoseti/panoseti/blob/master/control/configs/daq_config.json).
