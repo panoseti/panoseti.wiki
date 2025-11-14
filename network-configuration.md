@@ -48,6 +48,7 @@ All of the devices behind the router have a subnet IP address:
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
 * RPI for Mount Control: 192.168.0.5
+* Dome Control: Palomar-Dome-Cotroller 
 * Daq Node: **192.168.0.4**
 
 ## Panoseti-Winter
