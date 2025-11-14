@@ -48,7 +48,7 @@ All of the devices behind the router have a subnet IP address:
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
 * Daq Node: **192.168.0.4**
-* RPI for Mount Control: 192.168.0.248
+* RPI for Mount Control: 192.168.0.5
 
 ## Panoseti-Winter
 The IP address of the Gattini site is `10.200.146.12` (hostname: `panoseti-winter`).  
