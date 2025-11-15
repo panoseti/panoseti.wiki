@@ -1,8 +1,41 @@
 # Precise timing for the triggered events
+## Overview
 In each packet, we have two timestamps: White Rabbit(WR)/GNSS time and UNIX time.  
-* WR/GNSS timestamp:  
-  * It is from Quabo(FPGA), and this is the time when the event is triggered.  
+* WR/GNSS timestamp (`pkt_nsec`, which is the same as `NANOSEC` in the raw data packets from Quabo):  
+  * It is from GPS (as Quabo is synced to WR <--> GPS), and this is the time when the event is triggered.  
   * The accuracy is ~ns.  
-* UNIX timestamp:  
+* UNIX timestamp(`tv_sec` and `tv_usec`):  
   * It is from the DAQ nodes, and it's the time when the packet is received on the DAQ node.  
   * The accuracy is ~us or ~ms, which depends on the network delay, and the accuracy of the NTP sync on the DAQ node.  
+
+## Get the precise timing
+To get the precise timing, we need to **make sure the DAQ is synced to NTP server first**:
+```
+# run `chronyc sources` to check the NTP sync status
+
+$ chronyc sources
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^? 10.200.146.1                  3  10     0   51h   -579us[ -715us] +/-   23ms
+```
+The reason is `pkt_nsec` is just the precise nano second value, but we don't have the precise second value from Quabos.  
+So, we need to combine the `tv_sec` with `pkt_nsec` for the precise timing.
+There are three situations:
+1. The difference between `tv_usec` * 10^3 and `pkt_nsec` is in a reasonable range.
+   Let's say the difference is in 25*10^6 (25ms).  
+   If so, the precise time should be 
+   ```
+   tv_sec  + pkt_nsec/10^9
+   ```
+2. `tv_usec` * 10^3 is much larger than `pkt_nsec`.  
+   This means the NTP time is slower than GPS time, and the `tv_sec` is 1 second slower.  
+   So, the precise time should be 
+   ```
+   tv_sec + 1 + pkt_nsec/10^9
+   ```
+3. `pkt_nsec` is much larger than `tv_usec` * 10^3.  
+   This means the GPS time is slower than the NTP time, and the `tv_sec` is 1 second faster.  
+   So, the precise time should be
+   ```
+   tv_sec - 1 + pkt_nsec/10^9
+   ```
