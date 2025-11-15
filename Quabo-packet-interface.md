@@ -519,4 +519,4 @@ It's the same for 8bit-IM mode: if it's 8-bit IM mode only, **acq_mode** is 0x06
 **NANOSEC**[31:0] is number of nanoseconds since the last tick of UTC
 
 **NANOSEC** is captured when the trigger happens in PH mode, and it’s also included in High-Speed Image mode(16-bit Image mode and 8-bit Image mode).  
-[Here](wiki/precise-timing) is how to get the precise time when the trigger happens based on the **NANOSEC** data field.
+[Here](wiki/Precise-Timing) is how to get the precise time when the trigger happens based on the **NANOSEC** data field.
