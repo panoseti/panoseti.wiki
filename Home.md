@@ -65,6 +65,7 @@ Other documents (let's try to move these here):
     * [Compute thread](wiki/Data-recorder:-compute-thread)
     * [Output thread](wiki/Data-recorder:-output-thread)
 * [Building and debugging the hashpipe program](wiki/Building-and-debugging-the-hashpipe-program)
+* [Hashpipe status data](wiki/hashpipe-status-data)
 
 ## White Rabbit
 * [Introduction](wiki/White-Rabbit-introduction)
