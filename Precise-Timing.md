@@ -21,7 +21,7 @@ MS Name/IP address         Stratum Poll Reach LastRx Last sample
 The reason is `pkt_nsec` is just the precise nano second value, but we don't have the precise second value from Quabos.  
 So, we need to combine the `tv_sec` with `pkt_nsec` for the precise timing.
 There are three situations:
-1. The difference between `tv_usec` * 10^3 and `pkt_nsec` is in a reasonable range.
+1. The difference between `tv_usec` * 10^3 and `pkt_nsec` is in a reasonable range.  
    Let's say the difference is in 25*10^6 (25ms).  
    If so, the precise time should be 
    ```
