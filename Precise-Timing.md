@@ -9,7 +9,8 @@ In each packet, we have two timestamps: White Rabbit(WR)/GNSS time and UNIX time
   * The accuracy is ~us or ~ms, which depends on the network delay, and the accuracy of the NTP sync on the DAQ node.  
 
 ## Get the precise timing
-To get the precise timing, we need to **make sure the DAQ is synced to NTP server first**:
+To get the precise timing, we need to **make sure the DAQ is synced to a NTP server first**:  
+(The NTP server is the head node at Palomar Observatory.)
 ```
 # run `chronyc sources` to check the NTP sync status
 
