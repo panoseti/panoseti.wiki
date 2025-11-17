@@ -20,7 +20,8 @@ MS Name/IP address         Stratum Poll Reach LastRx Last sample
 ^? 10.200.146.1                  3  10     0   51h   -579us[ -715us] +/-   23ms
 ```
 The reason is `pkt_nsec` is just the precise nano second value, but we don't have the precise second value from Quabos.  
-So, we need to combine the `tv_sec` with `pkt_nsec` for the precise timing.
+So, we need to combine the `tv_sec` with `pkt_nsec` for the precise timing.  
+  
 There are three situations:
 1. The difference between `tv_usec` * 10^3 and `pkt_nsec` is in a reasonable range.  
    Let's say the difference is in 25*10^6 (25ms).  
@@ -40,6 +41,6 @@ There are three situations:
    ```
    tv_sec - 1 + pkt_nsec/10^9
    ```
-   The reference code is [here](https://github.com/panoseti/panoseti/blob/master/control/utils/pff.py#L238).
+   The reference code is [here](https://github.com/panoseti/panoseti/blob/master/control/utils/pff.py#L238).  
    **Note:** The tiny difference is the 10-bit TAI time is used for the comparison, but it's not necessary.  
              We should be able to know the same information by comparing `tv_usec` and `pkt_nsec` in the data packet.
