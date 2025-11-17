@@ -2,7 +2,7 @@
 ## Overview
 In each packet, we have two timestamps: White Rabbit(WR)/GNSS time and UNIX time.  
 * WR/GNSS timestamp (`pkt_nsec`, which is the same as `NANOSEC` in the raw data packets from Quabo):  
-  * It is from GPS (as Quabo is synced to WR <--> GPS), and this is the time when the event is triggered.  
+  * This comes from either a GPS or White Rabbit time/frequency distribution system, and this is the time when the event is triggered.  
   * The accuracy is ~ns.  
 * UNIX timestamp(`tv_sec` and `tv_usec`):  
   * It is from the DAQ nodes, and it's the time when the packet is received on the DAQ node.  
