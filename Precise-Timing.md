@@ -39,3 +39,6 @@ There are three situations:
    ```
    tv_sec - 1 + pkt_nsec/10^9
    ```
+   The reference code is [here](https://github.com/panoseti/panoseti/blob/master/control/utils/pff.py#L238).
+   **Note:** The tiny difference is the 10-bit TAI time is used for the comparison, but it's not necessary.  
+             We should be able to know the same information by comparing `tv_usec` and `pkt_nsec` in the data packet.
