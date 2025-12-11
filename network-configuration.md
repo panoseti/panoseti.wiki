@@ -47,7 +47,7 @@ All of the devices behind the router have a subnet IP address:
   * Quabo3: 192.168.3.251
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
-* RPI for Mount Control: 192.168.0.5
+* RPI for Mount Control: 192.168.0.182
 * Dome Control: Palomar-Dome-Cotroller 
 * Daq Node: **192.168.0.4**
 
