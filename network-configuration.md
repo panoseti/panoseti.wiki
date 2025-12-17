@@ -84,10 +84,10 @@ All of the devices behind the router have a subnet IP address:
 The IP address of the Gattini site is `10.200.146.14` (hostname: `panoseti-pti`).  
 All of the devices behind the router have a subnet IP address:
 * Telescopes
-  * Quabo0: 192.168.3.x
-  * Quabo1: 192.168.3.x
-  * Quabo2: 192.168.3.x
-  * Quabo3: 192.168.3.x
+  * Quabo0: 192.168.3.232
+  * Quabo1: 192.168.3.233
+  * Quabo2: 192.168.3.234
+  * Quabo3: 192.168.3.235
 * Ethernet Controlled Power Strip: 192.168.0.2
 * WebCam: 192.168.0.3
 * RPI for Mount Control: 192.168.0.5
