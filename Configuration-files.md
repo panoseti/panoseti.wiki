@@ -154,8 +154,10 @@ Example:
   * **modules**: the range of modules that this node should handle.
   * **username**: the account on the node to use.
   * **data_dir**: the directory in which to store files.
-  * **bindhost**: the argument for the BINDHOST=x command passed to hashpipe.
+  * **bindhost**: the argument for the BINDHOST=x command passed to hashpipe.  
 Optional; default is "0.0.0.0" but some nodes require "eno1".
+  
+**Note:** If the head node and the daq node are the same machine, the `head_node_data_dir` and the `data_dir` has to be the same.  
 
 The repository contains files for various sites (e.g. daq_config_ucb.json).
 At a given site, make a symbolic link from 'daq_config.json' to the appropriate file.
