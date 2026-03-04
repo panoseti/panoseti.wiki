@@ -250,7 +250,8 @@ This command is used for setting IP addresses for HK packets. The default IP add
 |:-----------------|:------------------------| 
 |0			           |0x8c or 0x0c             |
 
-This command is used for reading Software triggered PH packets. Every time you send this command to quabo, you will get a ph packet triggered by software. PH packets are used for calibration.  
+This command is used for reading Software triggered PH packets.  
+Every time you send this command to quabo, you will get a ph packet triggered by software. PH packets are used for calibration.  
 
 * Write baseline values (Packet Lenght 64 bytes) 
 
