@@ -1,5 +1,3 @@
-# Interleaving Observing Mode and Configuration Validation
-
 To support rapid mode switching during a single observing run, `data_config.json` supports an optional "interleaved" mode. When activated, the observing software will cycle through a sequence of predetermined observing modes. These docs explain how to start the interleaving mode and configure it.
 
 ## How to Activate Interleaving Mode (and double-check your config files!)
