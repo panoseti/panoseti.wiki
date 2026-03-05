@@ -20,39 +20,75 @@ Such extra modes are ignored by default, unless explicitly scheduled in the `int
 
 * **Note:** The root keys `image` and `pulse_height` are strictly reserved for the **default** operating state.
 
+Example configuration ([original file](https://github.com/panoseti/panoseti/blob/fc112c60aa913f43b604829c7f57858398b8dd43/control/configs/interleave-test/data_config_interleave_uhe_example.json)):
 ```json
 {
-    "pulse_height": { ... }, 
-    "image": { ... },
-    "pulse_height_uhe": { ... }, 
-    "image_8bit": { ... },
+    "run_type": "eng-interleave",
+    "detector_overvoltage": 2,
+    "gain": 60,
+    "max_file_size_mb": 2000,
+    "stim_params":{
+        "rate": 0,
+        "level": 255,
+        "mask": [1, 0, 0, 0]
+    },
+    "image": {
+        "integration_time_usec": 10000,
+        "pe_threshold": 3,
+        "quabo_sample_size": 16
+    },
+    "image_8bit": {
+        "integration_time_usec": 5000,
+        "pe_threshold": 20.5,
+        "quabo_sample_size": 8
+    },
+    "pulse_height": {
+        "pe_threshold": 20.5,
+        "any_trigger": {
+            "group_ph_frames": 1
+        },
+        "two_pixel_trigger": 0,
+        "three_pixel_trigger": 0
+    },
+    "pulse_height_uhe": {
+        "pe_threshold": 20.5,
+        "any_trigger": {
+            "group_ph_frames": 1
+        },
+        "two_pixel_trigger": 1,
+        "three_pixel_trigger": 0
+    },
     "interleave": {
         "enable": true,
         "states": [
             {
-                "state_name": "uhe-science-2pix-ph1024",
-                "duration_seconds": 58.0,
-                "movie_mode_config": null,
-                "pulse_height_mode_config": "pulse_height_uhe"
-            },
-            {
-                "state_name": "astrometry-dual-mode",
-                "duration_seconds": 2.0,
+                "state_name": "dual-mode-img8-ph1024",
+                "duration_seconds": 3.0,
                 "movie_mode_config": "image_8bit",
                 "pulse_height_mode_config": "pulse_height"
             },
             {
-                "state_name": "astrometry-img8-only",
-                "duration_seconds": 2.0,
+                "state_name": "ph1024-2pix-A",
+                "duration_seconds": 3.0,
+                "movie_mode_config": null,
+                "pulse_height_mode_config": "pulse_height_uhe"
+            },
+            {
+                "state_name": "img8-only",
+                "duration_seconds": 3.0,
                 "movie_mode_config": "image_8bit",
                 "pulse_height_mode_config": null
+            },
+            {
+                "state_name": "ph1024-2pix-B",
+                "duration_seconds": 3.0,
+                "movie_mode_config": null,
+                "pulse_height_mode_config": "pulse_height_uhe"
             }
         ]
     }
 }
-
 ```
-
 
 * **interleave**: Contains the schedule for mode switching. (Overrides the initial config during the interleaving loop).
 * **enable**: `true` or `false`. If `false` or missing, interleaving is completely ignored, and the system uses only the default `image` and `pulse_height` configs (implicit id=0).
