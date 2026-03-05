@@ -18,6 +18,7 @@ how to use them, and how they're implemented.
 * [Configuration files](wiki/Configuration-files)
 * [Sessions and configuration](wiki/sessions-and-configuration)
 * [Observing runs](wiki/observing-runs)
+* [Interleaving Observation Mode and Automated Configuration Validation](https://github.com/panoseti/panoseti/wiki/Interleaving-Observing-Mode-and-Configuration-Validation)
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
 * [Metadata: Redis, InfluxDB, Grafana](wiki/metadata)
