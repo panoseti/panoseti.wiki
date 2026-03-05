@@ -98,9 +98,13 @@ Example configuration ([original file](https://github.com/panoseti/panoseti/blob
   * **movie_mode_config**: The string key of the image mode to use (e.g., `"image_8bit"` or `"image"`). Set to `null` to disable image mode for this state.
   * **pulse_height_mode_config**: The string key of the pulse height mode to use (e.g., `"pulse_height_2pix-ph1024"` or `"pulse_height"`). Set to `null` to disable pulse height mode for this state.
 
+*(See the documentation on [data_config.json configuration](https://github.com/panoseti/panoseti/wiki/Configuration-files#data-products-data_configjson) for information on the other keys in the example above.)*
+
 
 **Config Validation:**
 The following rules are automatically applied to `data_config.json` with Pydantic:
 1. A given interleaving state cannot have both `movie_mode_config` and `pulse_height_mode_config` set to `null`. 
-2. Due to hardware/firmware constraints, if a pulse height mode enables `two_pixel_trigger` or `three_pixel_trigger` (> 0), movie-mode imaging *cannot* be enabled in the same interval state.  
+2. Due to hardware/firmware constraints, if a pulse height mode enables `two_pixel_trigger` or `three_pixel_trigger` (> 0), movie-mode imaging *cannot* be enabled in the same interval state. 
+
+
 
