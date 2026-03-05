@@ -205,6 +205,36 @@ Example:
         "rate": 2,
         "level": 255,
         "mask": [1,1,1,1]
+    },
+    "image_8bit": {
+        "integration_time_usec": 5000,
+        "pe_threshold": 3.5,
+        "quabo_sample_size": 8
+    },
+    "pulse_height_uhe": {
+        "pe_threshold": 4.5,
+        "any_trigger": {
+            "group_ph_frames": 1
+        },
+        "two_pixel_trigger": 1,
+        "three_pixel_trigger": 0
+    },
+    "interleave": {
+        "enable": true,
+        "states": [
+            {
+                "state_name": "uhe-science-2pix-ph1024",
+                "duration_seconds": 58.0,
+                "movie_mode_config": null,
+                "pulse_height_mode_config": "pulse_height_uhe"
+            },
+            {
+                "state_name": "astrometry-dual-mode",
+                "duration_seconds": 2.0,
+                "movie_mode_config": "image_8bit",
+                "pulse_height_mode_config": "pulse_height"
+            }
+        ]
     }
 }
 
@@ -244,6 +274,15 @@ All elements are optional.
   * level: it is an 8-bit value that sets the amplitude of the stim pulse. 255 corresponds to a 3.3v step, and each channel has a Ctest input capacitor of 2pF, so full-scale is nominally 6.6pC of charge, or 40M e-. Given the nominal 1.7 Me- gain of the SiPMs, this is about 23 pe.
 
   * mask: if it's set to 1, it means we will enable STIM pulse for the specific quabo by setting the related CTESTX_x to 1.
+* **interleave**: Contains the schedule for mode switching. (Overrides the initial config during the interleaving loop). See these docs for more details about this feature: [Interleaving Observing Mode](https://github.com/panoseti/panoseti/wiki/Interleaving-Observing-Mode-and-Configuration-Validation).
+  * **enable**: `true` or `false`. If `false` or missing, interleaving is completely ignored, and the system uses only the default `image` and `pulse_height` configs (implicit id=0).
+  * **states**: A list of state definition objects indicating the switching order. The script will loop through this array infinitely.
+    * **state_name**: A descriptive string for logging (e.g., "dual-mode-img8-ph1024").
+    * **duration_seconds**: Minimum time in seconds to stay in this mode before executing the next switch.
+    * **movie_mode_config**: The string key of the image mode to use (e.g., `"image_8bit"` or `"image"`). Set to `null` to disable image mode for this state.
+    * **pulse_height_mode_config**: The string key of the pulse height mode to use (e.g., `"pulse_height_2pix-ph1024"` or `"pulse_height"`). Set to `null` to disable pulse height mode for this state.
+
+
 
 ## Network config (network_config.json)
 
