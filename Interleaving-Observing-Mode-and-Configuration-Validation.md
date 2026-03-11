@@ -112,8 +112,8 @@ The following rules are automatically applied to `data_config.json` with Pydanti
 
 <img width=100% alt="interleave-test (33)" src="https://github.com/user-attachments/assets/2f6a0f32-13c3-49e5-ab53-9f52160b670a" />
 
-In the bottom data volume vs time, filtered by data product, color intensity corresponds to data volume. 
-Thus, you can see the moments when the interleaving code initiated transitions different observing modes.
+In the bottom Data Volume vs Time figure each distinct (data product, module id) has a distinct row, with color intensity corresponding to data volume. 
+Thus, you can see when the interleaving code initiated transitions between observing modes, and the cyclic repetition pattern.
 
 
 Note that the interleave mode does not change any existing data files but will effectively pause and resume data flow for data products depending on the `interleave` configuration specified in `data_config.json`.
