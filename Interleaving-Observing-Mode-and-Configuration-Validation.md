@@ -3,7 +3,7 @@ To support rapid mode switching during a single observing run, `data_config.json
 ## How to Activate Interleaving Mode (and double-check your config files!)
 Interleaving is an overlay on top of standard observing. You must start a standard run before interleaving can begin.
 
-1. **Validate Configs:** Calls Pydantic models to check if all configuration files specify valid observing states and adhere to configuration schemas.
+1. **Validate Configs:** Calls [Pydantic models](https://github.com/panoseti/panoseti/blob/6a6dad09d623c125e4d2d360ee858e49667747f1/control/utils/pydantic_config_models.py) to check if all configuration files specify valid observing states and adhere to configuration schemas.
    * `python config.py --validate` reports OK or specific errors for each configuration file and their absolute paths.
    * `python config.py --validate debug` additionally prints the contents of configuration files.
    * `python config.py --validate network` validates configuration files and checks network connectivity to observatory devices.
