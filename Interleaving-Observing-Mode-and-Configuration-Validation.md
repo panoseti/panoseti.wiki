@@ -107,4 +107,24 @@ The following rules are automatically applied to `data_config.json` with Pydanti
 2. Due to hardware/firmware constraints, if a pulse height mode enables `two_pixel_trigger` or `three_pixel_trigger` (> 0), movie-mode imaging *cannot* be enabled in the same interval state. 
 
 
+## Sample data & Partial Images
 
+
+<img width=100% alt="interleave-test (33)" src="https://github.com/user-attachments/assets/2f6a0f32-13c3-49e5-ab53-9f52160b670a" />
+
+In the bottom data volume vs time, filtered by data product, color intensity corresponds to data volume. 
+Thus, you can see the moments when the interleaving code initiated transitions different observing modes.
+
+
+Note that the interleave mode does not change any existing data files but will effectively pause and resume data flow for data products depending on the `interleave` configuration specified in `data_config.json`.
+
+As a result, there may be periods of time when data of a certain type is not being collected. Practically, for data analysis this behavior manifests as large jumps in the frame timestamps. 
+
+
+### Partial Images 
+<img width=100% alt="interleave-test (31)" src="https://github.com/user-attachments/assets/a5ff2cc2-2fe7-4499-a23f-0c53f2485663" />
+
+Due to network and hardware architecture limitations, the Quabos will not simultaneously transition to a new observing state.
+So, the first ~100ms of movie-mode data will often have missing Quabo frames, resulting in "partial images". 
+
+This phenomena explains the spikes in movie-mode data rates pictured in the figures above.
