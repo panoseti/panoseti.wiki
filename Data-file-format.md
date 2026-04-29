@@ -109,10 +109,13 @@ For different types of data packet, the file formats are a little bit different.
 ## Data in PFF file corresponding to the physical pixel map
 We have two kinds of PFF files:
 * PFF file for ph256 mode, which contains 256 pixels of data  
-<img width="700" height="315" alt="image" src="https://github.com/user-attachments/assets/28f0fea5-8297-4e16-8f8a-4319cee7f57d" />  
+<img width="800" height="350" alt="image" src="https://github.com/user-attachments/assets/d90c5c93-b800-4153-917b-07c009656997" />
+
 
 * PFF file for ph1024/move-8/mov-16, which provides 1024 pixels of data  
-<img width="700" height="315" alt="image" src="https://github.com/user-attachments/assets/891996c9-77be-44f0-8b8c-02e81fe525e9" />  
+<img width="1758" height="756" alt="image" src="https://github.com/user-attachments/assets/0bc933b2-8a4a-4400-abe6-1148a4900eb8" />
+
+ 
 
 ## API (C++)
 
