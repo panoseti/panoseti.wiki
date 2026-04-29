@@ -106,6 +106,13 @@ For different types of data packet, the file formats are a little bit different.
     * 1byte per pixel for mov-8; 2 bytes per pixel for mov-16;
     * uint16 type.  
 
+## Data in PFF file corresponding to the physical pixel map
+We have two kinds of PFF files:
+* PFF file for ph256 mode, which contains 256 pixels of data  
+<img width="700" height="315" alt="image" src="https://github.com/user-attachments/assets/28f0fea5-8297-4e16-8f8a-4319cee7f57d" />  
+
+* PFF file for ph1024/move-8/mov-16, which provides 1024 pixels of data  
+<img width="700" height="315" alt="image" src="https://github.com/user-attachments/assets/891996c9-77be-44f0-8b8c-02e81fe525e9" />  
 
 ## API (C++)
 
