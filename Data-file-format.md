@@ -113,7 +113,7 @@ We have two kinds of PFF files:
 
 
 * PFF file for ph1024/move-8/mov-16, which provides 1024 pixels of data  
-<img width="1758" height="756" alt="image" src="https://github.com/user-attachments/assets/0bc933b2-8a4a-4400-abe6-1148a4900eb8" />
+<img width="1758" height="556" alt="image" src="https://github.com/user-attachments/assets/0bc933b2-8a4a-4400-abe6-1148a4900eb8" />
 
  
 
