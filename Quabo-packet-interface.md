@@ -252,7 +252,8 @@ This command is used for setting IP addresses for HK packets. The default IP add
 
 This command is used for reading Software triggered PH data.  
 Every time you send this command to quabo, you will get ph data triggered by software through port 60000.  
-It's raw data for the 256 pixels, so the total number is 512 Bytes.   
+It's 4 confirmation Bytes + raw data for the 256 pixels, so the total number is 516 Bytes.  
+**You will get the raw 256 pixels data after skipping the first 4 Bytes.**
 
 * Write baseline values (Packet Lenght 64 bytes) 
 
