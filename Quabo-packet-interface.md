@@ -244,14 +244,15 @@ This command is used for setting IP addresses for PH packets and IM packets. The
 
 This command is used for setting IP addresses for HK packets. The default IP address is 192.168.1.100. 
 
-* Read SW PH packets (Packet Lenght 64 bytes)  
+* Read SW PH data (Packet Lenght 64 bytes)  
   
 |Payload offset    | Bytes Contents          |
 |:-----------------|:------------------------| 
 |0			           |0x8c or 0x0c             |
 
-This command is used for reading Software triggered PH packets.  
-Every time you send this command to quabo, you will get a ph packet triggered by software. PH packets are used for calibration.  
+This command is used for reading Software triggered PH data.  
+Every time you send this command to quabo, you will get ph data triggered by software through port 60000.  
+It's raw data for the 256 pixels, so the total number is 512 Bytes.   
 
 * Write baseline values (Packet Lenght 64 bytes) 
 
