@@ -134,7 +134,8 @@ Example:
             "data_dir": "/home/panoseti/data",
             "ip_addr": "192.168.3.100",
             "module_ids": "0-127",
-            "bindhost": "eth0"
+            "bindhost": "eth0",
+            "docker_context": "pseti-daq-ucb1"
         },
         {
             "username": "panoseti",
@@ -156,6 +157,7 @@ Example:
   * **data_dir**: the directory in which to store files.
   * **bindhost**: the argument for the BINDHOST=x command passed to hashpipe.  
 Optional; default is "0.0.0.0" but some nodes require "eno1".
+  * **docker_context**: the Docker Context string used to deploy containers to this remote node (e.g. `pseti-daq-daq01`). Used by `pseti admin deploy` and `pseti test hw`.
   
 **Note:** If the head node and the daq node are the same machine, the `head_node_data_dir` and the `data_dir` has to be the same.  
 
