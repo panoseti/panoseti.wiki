@@ -1,0 +1,345 @@
+# PSETI CLI Reference
+
+`pseti` is the single command-line entry point for the PANOSETI control plane — the observing-run lifecycle, hardware configuration, config validation, DAQ node deployment, and the QA test suites. It's implemented in `control/src/control/pseti.py` as a **lazy-loading Typer app**: every subcommand is registered in a `lazy_mapping` dict and its implementation module is only imported when that subcommand actually runs, so `pseti -h` stays fast regardless of how many subsystems the CLI covers.
+
+This page is a practical, example-driven reference. For the terse flag-by-flag listing (kept in sync with the code, used as the canonical source when the two disagree), see `control/CLI.md`. For the config files the CLI reads and writes, see [Configuration files](Configuration-files). For deploying the modernized gRPC/Docker stack this CLI talks to, see [Deploying the Modernized Control System](Deploying-the-Modernized-Control-System).
+
+---
+
+## Discovery
+
+```bash
+pseti -h              # top-level help
+pseti -t               # full command tree (every subcommand, one screen)
+pseti <cmd> -h         # help for one command
+pseti <cmd> <sub> -h   # help for one subcommand
+```
+
+There is no `pseti show commands`. Note that `pseti paths` is a **top-level** command, not `pseti show paths` — a common mix-up since `pseti show` also exists (for `sci`/`pff` data visualization, unrelated to paths).
+
+### The "unwrap" pattern
+
+Most implementation modules define a single Typer command (usually named `main`). The lazy loader auto-unwraps these, so you write:
+
+```bash
+pseti start --nsecs 60         # not: pseti start main --nsecs 60
+```
+
+Modules that expose multiple subcommands (`cfg`, `xfr`, `stat`, `val`, `power`, `show`, `grpc`, `admin`, `test`) keep their subcommand name:
+
+```bash
+pseti cfg hv-on
+pseti xfr stat
+```
+
+---
+
+## The observing-run lifecycle
+
+This is the sequence for a full observing session, head-to-tail:
+
+```bash
+pseti session-start     # power on, discover UIDs, reboot, calibrate, start daemons
+pseti start             # configure quabos, start DAQ/Hashpipe recording
+pseti stat              # watch health while recording (-w to auto-refresh)
+pseti stop              # stop recording, enqueue background transfer
+pseti session-stop      # power off, stop daemons
+```
+
+Each step is detailed below.
+
+### `pseti session-start`
+
+Brings the observatory from cold/powered-off to actively calibrated and ready to record. Runs a fixed sequence of stages and starts the long-running Redis/InfluxDB/transfer daemons.
+
+```bash
+pseti session-start                          # full sequence, HV on
+pseti session-start --no-hv                  # skip HV (bench testing, no detector bias)
+pseti session-start --stage maroc_config     # resume from a specific stage
+```
+
+Stages, in order: `poweron → get_uids → reboot → hk_dest → start_redis → maroc_config → mask_config → calibrate_ph → show_ph_baselines`.
+
+`--stage X` is the resume mechanism — useful when a later stage fails (e.g. a calibration prompt aborted non-interactively) and you don't want to re-power-cycle boards that are already up. It does **not** skip prerequisite hardware state checks; it just starts the stage sequence from `X` instead of `poweron`.
+
+**Interactive prompt gotcha**: `maroc_config` prompts `Use default calibration file for {ip}? (Y/N):` for any quabo whose UID isn't yet in `quabos/quabo_info.json` (a never-before-calibrated board). In a non-interactive context (CI, `nohup`, backgrounded shell with no TTY) this aborts with no output rather than hanging — pipe `yes Y |` in front if you're deliberately accepting default calibration for new hardware:
+```bash
+yes Y | pseti session-start --stage maroc_config
+```
+Default calibration is fine for initial bring-up, but add a real `quabo_info.json` entry (serial number, board version, detector serials) once you have it — default calibration doesn't know the board's true per-pixel gain.
+
+### `pseti start`
+
+Configures quabos for the active `data_config.json` mode and starts Hashpipe recording on every DAQ node.
+
+```bash
+pseti start                              # standard start, prompts for confirmation
+pseti start -y                           # skip confirmation
+pseti start --no-hv                      # no HV (bench/dev)
+pseti start --nsecs 60                   # auto-stop after 60s
+pseti start --nsecs 60 --stop-session    # ...and also run session-stop after
+pseti start --force-restart              # kill any orphaned hashpipe first
+pseti start --force-clean-semaphores     # clear stale shared-memory semaphores first
+```
+
+`--force-clean-semaphores` matters when a prior Hashpipe process was killed (not stopped cleanly via `pseti stop`) and left a stale POSIX semaphore behind (`/dev/shm/sem.*hashpipe_status_N`, named by instance ID rather than PID — it survives the dead process). The next Hashpipe then blocks forever inside shared-memory init, before spawning any worker thread, and looks alive-but-inert at the process-list level. This flag is **opt-in, not automatic** — deliberately, so a routine `pseti start` never silently deletes shared state that another process might still legitimately hold.
+
+`--strict`/`--no-strict` controls whether hardware pre-flight failures (unreachable Quabo, unreachable DAQ node) are hard errors or warnings; defaults to strict outside the software-CI tiers (which run against simulated hardware with no real network to check).
+
+`start` refuses to run if a recording is already in progress or the ledger shows stale/inconsistent state — use `--force-reset` to force-clear a stale ledger, or `pseti stat ledger` to inspect it first.
+
+### `pseti stat`
+
+Read-only health snapshot: head node status, ledger state, per-DAQ-node Hashpipe status, transfer queue summary.
+
+```bash
+pseti stat                 # one-shot summary
+pseti stat -w              # auto-refresh (like `watch`); -i N sets interval seconds
+pseti stat --no-remote      # skip the gRPC calls to DAQ nodes (head-node-only, faster)
+pseti stat sweep            # full reachability sweep: Quabo ping + DAQ gRPC
+pseti stat ledger           # inspect the run-state ledger directly
+```
+
+**Reading the DAQ node line**: each node shows `HP: RUNNING (PID:N) [K/4 threads]` or `[STUCK: K/4 threads]`. A live PID is *not* sufficient evidence Hashpipe is actually working — see the semaphore gotcha above. `[4/4 threads]` (main + net_thread + compute_thread + output_thread) is the actual health signal; anything less after the startup window means it's stuck, and the fix is `pseti stop -y` then `pseti start --force-clean-semaphores`.
+
+### `pseti stop`
+
+Stops recording, tears down hardware state in seconds, and enqueues the run for background transfer — it does **not** wait for the rsync/verify/cleanup pipeline itself (that's the Transfer Daemon's job, running independently).
+
+```bash
+pseti stop                    # prompts for confirmation
+pseti stop -y                 # skip confirmation
+pseti stop --run <name>       # stop/cleanup a specific run (default: current run from ledger)
+pseti stop --force-stop        # bypass ledger-state validation, run the teardown ladder anyway
+pseti stop --no-transfer       # don't enqueue transfer at all; data stays on DAQ nodes
+pseti stop --keep-daq-data     # keep .pff files on DAQ nodes after transfer completes
+```
+
+`--force-stop` replaced an older `--force-cleanup` flag — if you find `--force-cleanup` in an old script or doc, it means `--force-stop` now. Use it when the ledger disagrees with reality (e.g. it thinks a different run is active, or thinks the run already finished) and you need the full stop ladder (StopDaq fan-out, daemon kill, Quabo data-flow stop) to run anyway.
+
+`--skip-verify` is discouraged — it skips manifest digest verification before the Transfer Daemon deletes DAQ-side `.pff` files, so a partial/corrupt transfer wouldn't be caught before source data is gone.
+
+### `pseti session-stop`
+
+```bash
+pseti session-stop
+```
+
+Powers off all Quabo modules and stops the Redis/InfluxDB background daemons. Does not touch the transfer queue — an in-flight or queued transfer keeps draining via the Transfer Daemon regardless of session state.
+
+---
+
+## Transfer queue (`pseti xfr`)
+
+The Transfer Daemon is a separate long-running process (started by `session-start`) that drains `pseti stop`-enqueued jobs through a 5-stage pipeline: `MANIFEST_GENERATING → TRANSFERRING → VERIFYING → CLEANING → ARCHIVED`.
+
+```bash
+pseti xfr stat              # daemon health + queue summary -- check this FIRST when data isn't moving
+pseti xfr queue             # list pending jobs (add a bucket name: active/completed/failed)
+pseti xfr queue failed
+pseti xfr retry <run_name>  # move a failed job back to pending/, reset attempt counter
+pseti xfr tail              # tail the daemon's log
+pseti xfr verify <run_name> # re-run manifest verification only, no state changes
+pseti xfr start              # start the daemon (idempotent, no-op if already running)
+pseti xfr stop               # SIGTERM, wait for graceful exit
+```
+
+**If `pseti xfr start` reports "Transfer daemon started." but `pseti xfr stat` immediately shows `Daemon: NOT RUNNING`**: the daemon subprocess died right after launch. Check `state/logs/transfer_daemon/stderr.log` — a common cause is the daemon being launched with the wrong Python interpreter (resolved via `$PATH` rather than the one running `pseti`), which fails instantly with `ModuleNotFoundError: No module named 'control'` if some other Python happens to be first on `$PATH`. `start_daemon()`'s log-and-report-success-immediately behavior means this failure is otherwise silent — always check `stat` right after `start`, not just the printed message.
+
+---
+
+## Hardware configuration (`pseti cfg`)
+
+Direct hardware operations, mostly used standalone or for debugging rather than as part of the standard lifecycle (which calls most of these internally via `session-start`/`start`):
+
+| Command | Purpose |
+|---|---|
+| `pseti cfg ping` | Ping all configured Quabos |
+| `pseti cfg reboot` / `reboot-single` | Reboot all quabos, or one by IP |
+| `pseti cfg loads` | Load silver firmware onto quabos |
+| `pseti cfg hk-dest` | Set the housekeeping-packet destination IP |
+| `pseti cfg maroc-config` | Configure MAROC ASIC registers from `data_config.json` + calibration |
+| `pseti cfg mask-config` | Configure pixel masks from `data_config.json` |
+| `pseti cfg calibrate-ph` | Run PH baseline calibration, write results to file |
+| `pseti cfg show-ph-baselines` | Print PH baseline summary stats |
+| `pseti cfg hv-on` / `hv-off` | Toggle detector high voltage |
+| `pseti cfg shutter-open` / `shutter-close` | Toggle module shutters |
+| `pseti cfg redis-daemons` / `stop-redis-daemons` | Start/stop HK/GPS/WR → Redis → InfluxDB daemons |
+| `pseti cfg permanent-daemons` / `stop-permanent-daemons` / `show-permanent-daemons` | Long-lived `permanent_*.py` daemons |
+| `pseti cfg init-daq-nodes` | Copy software to DAQ nodes (legacy SSH path; gRPC deployment now prefers `pseti admin deploy`) |
+| `pseti cfg start-interleave` / `stop-interleave` / `dry-run-interleave` | Interleaved-mode observing schedule control; `dry-run` simulates 2 cycles without touching hardware |
+| `pseti cfg disk-space` | Report free disk space |
+| `pseti cfg show` | Print the dome/module/quabo topology |
+
+## Power (`pseti power`)
+
+```bash
+pseti power on     # turn ON every configured WPS outlet
+pseti power off    # turn OFF every configured WPS outlet
+```
+
+Discovers WPS units dynamically from `obs_config.json` — any top-level key containing `wps` (e.g. `"wps"`, `"wps1"`, `"wps-gh-runner"`) is treated as a switch and toggled. There's no per-switch `on`/`off` subcommand or status query at the CLI level currently; `power.py`'s `quabo_power_query()` helper exists internally but isn't exposed as a subcommand.
+
+## Hardware UID discovery (`pseti uids`)
+
+```bash
+pseti uids                  # scan all configured quabo IPs, write quabo_uids.json
+pseti uids --exclude 2      # skip quabo index 2 in every module (e.g. known-dead board)
+```
+
+## Validation (`pseti val`)
+
+```bash
+pseti val            # (no subcommand runs the callback's default view)
+pseti val all         # full validation: Pydantic schema + cross-config rules + network + graph
+pseti val network      # parallel TCP reachability sweep against every configured IP — no schema checks
+pseti val graph        # render/validate the dome→module→quabo topology graph
+pseti val debug        # verbose validation output for troubleshooting a rejected config
+```
+
+Run `pseti val` after any config file edit, before touching hardware — it's the fastest feedback loop (`pseti val` alone needs no network access; `pseti val network` does).
+
+---
+
+## System inspection
+
+```bash
+pseti show sci                     # live text view of the science data stream (needs gRPC running)
+pseti show pff <path>               # inspect a PFF file's structure/headers
+pseti paths                         # print all resolved PSETI_* paths and their overrides
+pseti paths -t                      # ...as a file tree
+```
+
+`pseti paths` is the fastest way to answer "where is this actually reading/writing from" when debugging a `PSETI_*` env var override gone wrong.
+
+---
+
+## gRPC service operations (`pseti grpc`)
+
+CLI client for the unified `panoseti_grpc` server (`daq_data`, `daq_control`, `telemetry`).
+
+```bash
+pseti grpc stat                        # probe all services, print summary
+pseti grpc stat --host <daq-node-ip>   # probe a specific node instead of localhost
+pseti grpc reflect                     # list services via gRPC reflection
+pseti grpc daqnode                     # per-node health: gRPC services + Alloy + disk
+pseti grpc daq-control ...             # DAQ Control service operations
+pseti grpc daq-data ...                # DAQ Data service operations
+pseti grpc telemetry ...               # Telemetry service operations
+pseti grpc server ...                  # manage/run the unified server process itself
+```
+
+Global options apply before the subcommand: `--host`, `--port` (default 50051), `--timeout`, `--json` (machine-readable output), `--grpc-logging` (forward CLI's own logs to Telemetry).
+
+**`pseti grpc stat` showing `daq_data: NOT_SERVING`** on the headnode usually means the gateway role wasn't picked up from the server config (`[daq_data.gateway]` section missing `daq_config_path`/`network_config_path`, or the server was started with the wrong profile) — see [Deploying the Modernized Control System §4](Deploying-the-Modernized-Control-System#4-deploy-the-head-node).
+
+## DAQ node deployment (`pseti admin`)
+
+Manages the containerized (or bare-metal) gRPC server + Hashpipe stack and Grafana Alloy log shipping on remote DAQ nodes, from the head node — no local Docker daemon needed for the DAQ nodes themselves, since it drives them over per-node Docker contexts.
+
+```bash
+pseti admin deploy <node-ip-or-name> --mode docker
+pseti admin deploy all --mode docker            # every node in daq_config.json's daq_nodes list
+pseti admin status <node-ip-or-name> --mode docker
+pseti admin status all --mode docker
+```
+
+`--mode docker` (default) builds and starts the gRPC server + Alloy containers via `docker --context <ctx> compose ... up -d --build`, where `<ctx>` comes from that node's `docker_context` field in `daq_config.json` (falling back to an auto-generated `pseti-daq-<ip-with-dashes>` if unset — works, but naming it explicitly keeps `docker context ls` self-documenting as the fleet grows). The context must already exist:
+```bash
+docker context create <ctx> --docker "host=ssh://<user>@<node-ip>"
+```
+
+`--mode bare-metal` instead SSHes in, upgrades `panoseti-grpc` from PyPI in a `grpc-py314` conda env, and restarts the `panoseti_grpc` systemd service (installed once via `grpc/scripts/setup_panoseti_grpc.sh`).
+
+See [Deploying the Modernized Control System](Deploying-the-Modernized-Control-System) for the full node-onboarding checklist (what to record when adding a node beyond the ones you already have).
+
+---
+
+## Test suites (`pseti test`)
+
+Full QA surface: lint, the two control/ software-only test tiers, the grpc/ submodule's own suite, hardware-in-the-loop, and PFF format tests.
+
+```bash
+pseti test lint                         # ruff + mypy
+pseti test lint ruff                    # ruff only
+pseti test lint mypy                    # mypy only
+```
+
+### Software-only suites (`pseti test sw2`, current)
+
+| Tier | Command | Docker | What it covers |
+|---|---|---|---|
+| 1 | `pseti test sw2 unit` | No | Pure logic, Pydantic models, driver parsing |
+| 2 | `pseti test sw2 logic` | No | State-machine logic, isolated workspace |
+| 3 | `pseti test sw2 fleet` | testcontainers | Multi-node E2E |
+| 4 | `pseti test sw2 chaos` | testcontainers | Fault injection (process kill, disk fill, netem) |
+| 5 | `pseti test sw2 integration` | static compose | Real Hashpipe binary + tcpreplay |
+
+```bash
+pseti test sw2 all                  # lint + all five tiers
+pseti test sw v2 unit               # legacy alias, equivalent to `pseti test sw2 unit`
+pseti test sw2 fleet -k SCENARIO    # any pytest flag works after the subcommand
+```
+
+Shared flags, placed **before** the subcommand: `--dev` (hot-mount source into the container — fast iteration without an image rebuild), `--no-build` (reuse cached image), `--tool docker|podman`, `--debug`/`--no-teardown` (preserve containers after a failure for post-mortem).
+
+```bash
+pseti test --dev sw2 logic -k test_stop_run
+```
+
+### `pseti test sw` — v1 suite (sunset in progress)
+
+`logic`, `fleet`, `integration`, `all`, `build`, `cleanup` — same shape as v2, older test bodies, being phased out.
+
+### grpc/ submodule tests
+
+```bash
+pseti test grpc all
+pseti test grpc lint
+pseti test grpc daq-control
+pseti test grpc daq-data
+pseti test grpc telemetry
+```
+
+### Hardware-in-the-loop (`pseti test hw`)
+
+Requires real Quabos and a DAQ node reachable from wherever this runs. See `control/TEST-HW-SW.md` for the full topology.
+
+```bash
+pseti test hw check-env               # verify docker contexts, disk space, WPS/quabo reachability
+pseti test hw check-env --pre-deploy --post-deploy
+pseti test hw build                   # build headnode + daqnode images
+pseti test hw deploy                  # bring up headnode profile locally, daqnode profile per docker_context
+pseti test hw down                    # tear down the stack
+pseti test hw run                     # full suite; prompts for confirmation
+pseti test hw run -y                  # skip confirmation
+pseti test hw run -y -k boot_sequence # single scenario
+pseti test hw run --dev               # skip power cycles, keep hardware running between test classes
+pseti test hw run --explain <test-id> # print the state plan for one test without running it
+```
+
+`pseti test hw run` is state-aware: it batches tests by required hardware state (powered-off, powered-on-uncalibrated, calibrated, active-run, ...) to minimize redundant power cycles, and refuses risky primitives unless `--no-power-cycle` is explicitly *not* passed. `--assume-state X` lets you tell it hardware is already in state `X` (skip the setup work) when you know that from a prior run.
+
+**Known false-positive**: `check-env`'s Quabo reachability probe sends a raw command byte and waits for a direct UDP reply on the same port — but the real Quabo command protocol on that port is fire-and-forget (no synchronous ack), so this specific check can report `✗` even when the Quabo is fully reachable and functional (confirmed separately via `pseti uids`, `pseti session-start`, or an actual `pseti start`/`stop` cycle succeeding). Don't treat a `check-env` quabo-reachability failure alone as proof of a hardware problem — cross-check with `pseti uids` or a real session-start.
+
+### Other test/QA commands
+
+```bash
+pseti test pff        # PFF file format tests
+pseti test prune       # prune stale Docker resources (images, networks, volumes)
+```
+
+---
+
+## Adding or modifying a `pseti` command
+
+The CLI is a thin lazy-loading proxy — you never edit `pseti.py`'s command definitions directly for existing commands.
+
+- **Modify an existing command**: edit its implementation module directly (e.g. `control/src/control/start.py` for `pseti start`). `--help` output updates automatically since it's generated from the module's own Typer app.
+- **Add a new command**:
+  1. Implement it as a `typer.Typer()` app in its own module.
+  2. Register the module in `control/src/control/pseti.py`'s `lazy_mapping` dict.
+  3. Optionally set its position via the `command_order` argument.
+  4. If the module defines exactly one command, the lazy loader auto-unwraps it (see "unwrap pattern" above) — no extra work needed to get the `pseti <cmd> --flag` shorthand.
+
+Full developer-facing detail: `control/CLI.md`'s "Developer Guide" section.
