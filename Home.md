@@ -75,6 +75,7 @@ Other documents (let's try to move these here):
 * [Status check](wiki/White-Rabbit-status-check)
 
 ## GNSS Timing
+* [Starting, Stopping, and Checking Status of GNSS](wiki/Orchestrating-GNSS)
 * [GNSS Configuration](wiki/GNSS-Configuration)
 * [UBX messages](wiki/Necessary-UBX-Messages)
 
