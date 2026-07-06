@@ -269,22 +269,21 @@ pseti test lint mypy                    # mypy only
 
 | Tier | Command | Docker | What it covers |
 |---|---|---|---|
-| 1 | `pseti test sw2 unit` | No | Pure logic, Pydantic models, driver parsing |
-| 2 | `pseti test sw2 logic` | No | State-machine logic, isolated workspace |
-| 3 | `pseti test sw2 fleet` | testcontainers | Multi-node E2E |
-| 4 | `pseti test sw2 chaos` | testcontainers | Fault injection (process kill, disk fill, netem) |
-| 5 | `pseti test sw2 integration` | static compose | Real Hashpipe binary + tcpreplay |
+| 1 | `pseti test sw unit` | No | Pure logic, Pydantic models, driver parsing |
+| 2 | `pseti test sw logic` | No | State-machine logic, isolated workspace |
+| 3 | `pseti test sw fleet` | testcontainers | Multi-node E2E |
+| 4 | `pseti test sw chaos` | testcontainers | Fault injection (process kill, disk fill, netem) |
+| 5 | `pseti test sw integration` | static compose | Real Hashpipe binary + tcpreplay |
 
 ```bash
-pseti test sw2 all                  # lint + all five tiers
-pseti test sw v2 unit               # legacy alias, equivalent to `pseti test sw2 unit`
-pseti test sw2 fleet -k SCENARIO    # any pytest flag works after the subcommand
+pseti test sw all                  # lint + all five tiers
+pseti test sw fleet -k SCENARIO    # any pytest flag works after the subcommand
 ```
 
 Shared flags, placed **before** the subcommand: `--dev` (hot-mount source into the container — fast iteration without an image rebuild), `--no-build` (reuse cached image), `--tool docker|podman`, `--debug`/`--no-teardown` (preserve containers after a failure for post-mortem).
 
 ```bash
-pseti test --dev sw2 logic -k test_stop_run
+pseti test --dev sw logic -k test_stop_run
 ```
 
 ### `pseti test sw` — v1 suite (sunset in progress)
