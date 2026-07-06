@@ -1,7 +1,7 @@
 # LBE-1420 Configuration Utility
 
 A command-line tool for the [Leo Bodnar LBE-1420](https://www.leobodnar.com/shop/index.php?main_page=product_info&products_id=393)
-GPS-locked clock source. It locates the device, reports its firmware version,
+GPS-locked clock source. This is serving as a (stopgap) commercial off-the-shelf solution for the 10 MHz while alternative options are explored. It locates the device, reports its firmware version,
 sets the OUT1 frequency, selects which GNSS constellations the receiver uses,
 enables or disables the OUT1 output, and reports GNSS conditions. It runs on
 both Linux and Windows. As of July 2026, this README describes the repo located [here](https://github.com/bgodfrey/lbe1420_panoseti/tree/main).
