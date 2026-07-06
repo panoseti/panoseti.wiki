@@ -6,7 +6,8 @@ sets the OUT1 frequency, selects which GNSS constellations the receiver uses,
 enables or disables the OUT1 output, and reports GNSS conditions. It runs on
 both Linux and Windows.
 
-![LBE-1420 receiver](figs/lbe1420_photo.png 'LBE-1420 receiver')
+
+![LBE-1420 receiver](https://github.com/panoseti/panoseti/blob/master/doc/GNSS/lbe1420_photo.png?raw=true)
 
 *Photo of LBE-1420 receiver.*
 
