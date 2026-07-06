@@ -1,7 +1,7 @@
 # GNSS Orchestrator Guide
 
 This document describes how to use `gnss_scripts/gnss_orchestrator.py` to check,
-start, and stop the GNSS server and GNSS agents across DAQ nodes.
+start, and stop the GNSS server and GNSS agents across DAQ nodes. Note that as of July 2026, this document refers to the repository and related paths [here](https://github.com/bgodfrey/U-Blox_F9T_Config/tree/main).
 
 The orchestrator is meant to answer three practical questions:
 
