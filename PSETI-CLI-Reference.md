@@ -15,8 +15,6 @@ pseti <cmd> -h         # help for one command
 pseti <cmd> <sub> -h   # help for one subcommand
 ```
 
-There is no `pseti show commands`. Note that `pseti paths` is a **top-level** command, not `pseti show paths` — a common mix-up since `pseti show` also exists (for `sci`/`pff` data visualization, unrelated to paths).
-
 ### The "unwrap" pattern
 
 Most implementation modules define a single Typer command (usually named `main`). The lazy loader auto-unwraps these, so you write:
