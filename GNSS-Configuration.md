@@ -8,7 +8,7 @@ headnode running a GNSS server and one GNSS agent per DAQ node. The agents talk
 to local F9T receivers over USB serial and communicate with the server over
 gRPC.
 
-![Sparkfun Zed-F9T](https://github.com/panoseti/panoseti/blob/master/doc/GNSS/'Sparkfun Zed-F9T receiver')
+![Sparkfun Zed-F9T](doc/GNSS/'Sparkfun Zed-F9T receiver')
 
 *U-blox F9T receiver available from
 [Sparkfun](https://web.archive.org/web/20250814191842/https://www.sparkfun.com/sparkfun-gnss-timing-breakout-zed-f9t-qwiic.html).*
