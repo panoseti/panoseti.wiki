@@ -6,7 +6,7 @@ This repository contains scripts for configuring and operating a network of
 u-blox ZED-F9T timing receivers for PANOSETI. The normal deployment model is a
 headnode running a GNSS server and one GNSS agent per DAQ node. The agents talk
 to local F9T receivers over USB serial and communicate with the server over
-gRPC.
+gRPC. As of July 2026, the repo is located [here](https://github.com/bgodfrey/U-Blox_F9T_Config/tree/main).
 
 ![Sparkfun Zed-F9T](https://github.com/panoseti/panoseti/blob/master/doc/GNSS/Sparkfun_F9T.png?raw=true)
 
