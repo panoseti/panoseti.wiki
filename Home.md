@@ -11,21 +11,24 @@ how to use them, and how they're implemented.
 ## System Architecture
 * [DAQ system overview](wiki/daq-system-overview)
 * [Nodes and modules](wiki/Nodes-and-modules)
+* Storage
+    * [On the head node](wiki/Storage-on-the-head-node)
+    * [On DAQ nodes](wiki/Storage-on-daq-nodes)
 * [Observing runs](wiki/observing-runs)
 * [Metadata: Redis, InfluxDB, Grafana](wiki/metadata)
 
 ## Configuration and Control
-* Storage
-    * [On the head node](wiki/Storage-on-the-head-node)
-    * [On DAQ nodes](wiki/Storage-on-daq-nodes)
+
 * [Configuration files](wiki/Configuration-files)
 * [Sessions and configuration](wiki/sessions-and-configuration)
-
 * [Interleaving Observation Mode and Automated Configuration Validation](https://github.com/panoseti/panoseti/wiki/Interleaving-Observing-Mode-and-Configuration-Validation)
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
-
 * [Implementation notes](wiki/control-system-implementation)
+
+## Deployment and Observing Operations
+* [Deploying the Modernized (2026+) Production Observing Software](https://github.com/panoseti/panoseti/wiki/Deploying-the-Modernized-Control-System)
+* [`pseti` CLI Reference](https://github.com/panoseti/panoseti/wiki/PSETI-CLI-Reference)
 
 
 ## Data files
@@ -86,10 +89,6 @@ Other documents (let's try to move these here):
 ## Notes
 * [GNSS-Antennas-Setup@Lick-20240821](https://weiliu-berkeley.notion.site/test-at-lick-47a7787f93674458b39271b2d29a2bbd)
 * [PANOSETI-Dead-Times-for-Bursts-of-Gamma-Rays](wiki/PANOSETI‐Dead‐Times‐for‐Bursts‐of‐Gamma‐Rays)
-
-## Deployment and Observing Operations
-* [Deploying the Modernized (2026+) Production Observing Software](https://github.com/panoseti/panoseti/wiki/Deploying-the-Modernized-Control-System)
-* [`pseti` CLI Reference](https://github.com/panoseti/panoseti/wiki/PSETI-CLI-Reference)
 
 ## PanoSETI at Palomar
 * [SSH tunnel setup](wiki/ssh-tunnel-setup)
