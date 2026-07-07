@@ -211,14 +211,29 @@ pseti show sci                     # live text view of the science data stream (
 pseti show pff <path>               # inspect a PFF file's structure/headers
 ```
 
-## Dynamic 
+## Dynamic Path Resolution
 <img width="80%" height="auto" alt="Context Switching with Dynamic Path Resolution" src="https://github.com/user-attachments/assets/54cd28f1-d2d9-4528-ae06-5ae93fb17267" />
+
+Set `PSETI_*` environment variables to dynamically change the directory paths resolved by the control software. Note that there is limited automatic verification of of the dynamically-resolved paths, so only use this feature if you know what you're doing. 
 
 ```bash
 pseti paths                         # print all resolved PSETI_* paths and their overrides
 pseti paths -t                      # ...as a file tree
 ```
 
+### Example Applications for Dynamic Path Resolution
+
+<img width="80%" height="auto" alt="Dynamic Path Resolution Example7" src="https://github.com/user-attachments/assets/064dd599-f5f2-4c4f-a7df-32608c491758" />
+
+A common use case may include setting `PSETI_CONFIG` to quickly switch between different science cases or subarrays.
+
+Other possibilities:
+* [Semantic-versioning](https://semver.org/) config-file management (no symlinks):
+    * UHE obs:  `PSETI_CONFIG=/configs/uhe-v4.7.1  pseti start`
+    * SETI obs:  `PSETI_CONFIG=/configs/seti-v1.0.2 pseti start`
+* Simple sub-array control & scheduling loops that swap configs/ subdirectories
+
+### Debugging Path Resolution
 `pseti paths` is the fastest way to answer "where is this actually reading/writing from" when debugging a `PSETI_*` env var override gone wrong.
 
 <img width="70%" height="auto" alt="pseti paths" src="https://github.com/user-attachments/assets/12b6b2cb-aeab-4a9c-a81b-22773d586aa9" />
