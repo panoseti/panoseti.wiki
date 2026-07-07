@@ -52,6 +52,10 @@ yes Y | pseti session-start --stage maroc_config
 Default calibration is fine for initial bring-up, but add a real `quabo_info.json` entry (serial number, board version, detector serials) once you have it — default calibration doesn't know the board's true per-pixel gain.
 
 ### `pseti start`
+<img width="60%" height="auto" alt="Capture d’écran 2026-07-06 à 17 55 38" src="https://github.com/user-attachments/assets/e04b1b01-a970-4134-a13b-104128e3a2c5" />
+<img width="60%" height="auto" alt="Capture d’écran 2026-07-06 à 17 56 02" src="https://github.com/user-attachments/assets/c1a9da9e-51aa-4ecc-b9ed-8610628fb146" />
+
+<img width="60%" height="auto" alt="Capture d’écran 2026-07-06 à 17 54 38" src="https://github.com/user-attachments/assets/be095805-67f4-4b7b-a10d-e10ce4dbe9e7" />
 
 Configures quabos for the active `data_config.json` mode and starts Hashpipe recording on every DAQ node.
 
@@ -83,12 +87,17 @@ pseti stat -w              # auto-refresh (like `watch`); -i N sets interval sec
 pseti stat -d              # Show hashpipe's live status shared-memory buffer per DAQ node (packet/drop counts, per-thread state).
 pseti stat --no-remote     # skip the gRPC calls to DAQ nodes (head-node-only, faster)
 pseti stat sweep           # full reachability sweep: Quabo ping + DAQ gRPC
-pseti stat ledger          # inspect the run-state ledger directly
 ```
 
 **Reading the DAQ node line**: each node shows `HP: RUNNING (PID:N) [K/4 threads]` or `[STUCK: K/4 threads]`. A live PID is *not* sufficient evidence Hashpipe is actually working — see the semaphore gotcha above. `[4/4 threads]` (main + net_thread + compute_thread + output_thread) is the actual health signal; anything less after the startup window means it's stuck, and the fix is `pseti stop -y` then `pseti start --force-clean-semaphores`.
 
+```bash
+pseti stat ledger          # inspect the run-state ledger directly
+```
+<img width="60%" height="auto" alt="Capture d’écran 2026-07-06 à 17 51 43" src="https://github.com/user-attachments/assets/2ecb0261-7e6a-4c0b-9090-3490ca141ab5" />
+
 ### `pseti stop`
+<img width="80%" height="auto" alt="Capture d’écran 2026-07-06 à 17 57 16" src="https://github.com/user-attachments/assets/75204baa-29bb-4de4-9cfd-030d0555df44" />
 
 Stops recording, tears down hardware state in seconds, and enqueues the run for background transfer — it does **not** wait for the rsync/verify/cleanup pipeline itself (that's the Transfer Daemon's job, running independently).
 
@@ -134,6 +143,9 @@ pseti xfr stop               # SIGTERM, wait for graceful exit
 ```
 
 **If `pseti xfr start` reports "Transfer daemon started." but `pseti xfr stat` immediately shows `Daemon: NOT RUNNING`**: the daemon subprocess died right after launch. Check `state/logs/transfer_daemon/stderr.log` — a common cause is the daemon being launched with the wrong Python interpreter (resolved via `$PATH` rather than the one running `pseti`), which fails instantly with `ModuleNotFoundError: No module named 'control'` if some other Python happens to be first on `$PATH`. `start_daemon()`'s log-and-report-success-immediately behavior means this failure is otherwise silent — always check `stat` right after `start`, not just the printed message.
+
+<img width="70%" height="auto" alt="Capture d’écran 2026-07-06 à 18 02 01" src="https://github.com/user-attachments/assets/2b43a2ce-ed97-4d26-bfec-6fd71e2322c9" />
+
 
 ---
 
@@ -209,7 +221,8 @@ pseti paths -t                      # ...as a file tree
 
 `pseti paths` is the fastest way to answer "where is this actually reading/writing from" when debugging a `PSETI_*` env var override gone wrong.
 
-<img width="80%" height="auto" alt="pseti paths" src="https://github.com/user-attachments/assets/12b6b2cb-aeab-4a9c-a81b-22773d586aa9" />
+<img width="70%" height="auto" alt="pseti paths" src="https://github.com/user-attachments/assets/12b6b2cb-aeab-4a9c-a81b-22773d586aa9" />
+<img width="50%" height="auto" alt="pseti paths -t" src="https://github.com/user-attachments/assets/621045dd-459f-439c-b1a4-8d4808ad64f6" />
 
 ---
 
