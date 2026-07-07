@@ -84,6 +84,7 @@ Other documents (let's try to move these here):
 ## GNSS Timing
 * [Starting, Stopping, and Checking Status of GNSS](wiki/Orchestrating-GNSS)
 * [GNSS Configuration](wiki/GNSS-Configuration)
+* [Leo Bodnar Configuration](wiki/Leo-Bodnar-Configuration)
 * [UBX messages](wiki/Necessary-UBX-Messages)
 
 ## Notes
