@@ -209,6 +209,11 @@ Run `pseti val` after any config file edit, before touching hardware — it's th
 
 ```bash
 pseti show sci                     # live text view of the science data stream (needs gRPC running)
+pseti show sci --legend-local      # use per-plot statistics for the colorbar.
+```
+<img width="80%" height="auto" alt="" src="https://github.com/user-attachments/assets/a3cc53f2-ffbb-4f0d-9522-1fb3d3f69edd" />
+
+```bash
 pseti show pff <path>               # inspect a PFF file's structure/headers
 ```
 
