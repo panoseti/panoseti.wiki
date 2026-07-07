@@ -155,6 +155,7 @@ Direct hardware operations, mostly used standalone or for debugging rather than 
 
 | Command | Purpose |
 |---|---|
+| `pseti cfg edit` | Interactive JSON configuration wizard (see [Configuration Wizard](Configuration-Wizard)) |
 | `pseti cfg ping` | Ping all configured Quabos |
 | `pseti cfg reboot` / `reboot-single` | Reboot all quabos, or one by IP |
 | `pseti cfg loads` | Load silver firmware onto quabos |
