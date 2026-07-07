@@ -17,6 +17,11 @@ how to use them, and how they're implemented.
 * [Observing runs](wiki/observing-runs)
 * [Metadata: Redis, InfluxDB, Grafana](wiki/metadata)
 
+## Deployment and Operations
+* [Deploying the Modernized (2026+) Production Observing Software](https://github.com/panoseti/panoseti/wiki/Deploying-the-Modernized-Control-System)
+* [`pseti` CLI Reference](https://github.com/panoseti/panoseti/wiki/PSETI-CLI-Reference)
+* [`pseti` Configuration File Editor](https://github.com/panoseti/panoseti/wiki/Configuration-Wizard)
+
 ## Configuration and Control
 
 * [Configuration files](wiki/Configuration-files)
@@ -25,10 +30,6 @@ how to use them, and how they're implemented.
 * [Setting up a head node](wiki/Setting-up-a-head-node)
 * [Setting up a DAQ node](wiki/Setting-up-a-daq-node)
 * [Implementation notes](wiki/control-system-implementation)
-
-## Deployment and Observing Operations
-* [Deploying the Modernized (2026+) Production Observing Software](https://github.com/panoseti/panoseti/wiki/Deploying-the-Modernized-Control-System)
-* [`pseti` CLI Reference](https://github.com/panoseti/panoseti/wiki/PSETI-CLI-Reference)
 
 
 ## Data files
