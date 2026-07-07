@@ -203,8 +203,6 @@ pseti show pff <path>               # inspect a PFF file's structure/headers
 <img width="80%" height="auto" alt="Context Switching with Dynamic Path Resolution" src="https://github.com/user-attachments/assets/54cd28f1-d2d9-4528-ae06-5ae93fb17267" />
 
 ```bash
-pseti show sci                     # live text view of the science data stream (needs gRPC running)
-pseti show pff <path>               # inspect a PFF file's structure/headers
 pseti paths                         # print all resolved PSETI_* paths and their overrides
 pseti paths -t                      # ...as a file tree
 ```
