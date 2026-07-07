@@ -15,21 +15,6 @@ pseti <cmd> -h         # help for one command
 pseti <cmd> <sub> -h   # help for one subcommand
 ```
 
-### The "unwrap" pattern
-
-Most implementation modules define a single Typer command (usually named `main`). The lazy loader auto-unwraps these, so you write:
-
-```bash
-pseti start --nsecs 60         # not: pseti start main --nsecs 60
-```
-
-Modules that expose multiple subcommands (`cfg`, `xfr`, `stat`, `val`, `power`, `show`, `grpc`, `admin`, `test`) keep their subcommand name:
-
-```bash
-pseti cfg hv-on
-pseti xfr stat
-```
-
 ---
 
 ## The observing-run lifecycle
@@ -132,7 +117,7 @@ Powers off all Quabo modules and stops the Redis/InfluxDB background daemons. Do
 
 ## Transfer queue (`pseti xfr`)
 
-<img width="100%" height="auto" alt="Decoupling Observation Stop and Data Transfer" src="https://github.com/user-attachments/assets/f9f715b0-ea77-417e-a677-8351df72670d" />
+<img width="80%" height="auto" alt="Decoupling Observation Stop and Data Transfer" src="https://github.com/user-attachments/assets/f9f715b0-ea77-417e-a677-8351df72670d" />
 
 
 The Transfer Daemon is a separate long-running process (started by `session-start`) that drains `pseti stop`-enqueued jobs through a 5-stage pipeline: `MANIFEST_GENERATING → TRANSFERRING → VERIFYING → CLEANING → ARCHIVED`.
@@ -192,7 +177,7 @@ pseti uids --exclude 2      # skip quabo index 2 in every module (e.g. known-dea
 ```
 
 ## Validation (`pseti val`)
-<img width="100%" height="auto" alt="pseti val" src="https://github.com/user-attachments/assets/e87a72bc-905a-495e-8d86-bcb3e97f9235" />
+<img width="90%" height="auto" alt="pseti val" src="https://github.com/user-attachments/assets/e87a72bc-905a-495e-8d86-bcb3e97f9235" />
 
 ```bash
 pseti val            # (no subcommand runs the callback's default view)
@@ -206,7 +191,16 @@ Run `pseti val` after any config file edit, before touching hardware — it's th
 
 ---
 
-## System inspection
+## gRPC Real-time Science Data Visualization
+<img width="80%" height="auto" alt="pseti show sci --legend-local" src="https://github.com/user-attachments/assets/3590ca45-7889-4204-8124-c7c18189ecf5" />
+
+```bash
+pseti show sci                     # live text view of the science data stream (needs gRPC running)
+pseti show pff <path>               # inspect a PFF file's structure/headers
+```
+
+## Dynamic 
+<img width="80%" height="auto" alt="Context Switching with Dynamic Path Resolution" src="https://github.com/user-attachments/assets/54cd28f1-d2d9-4528-ae06-5ae93fb17267" />
 
 ```bash
 pseti show sci                     # live text view of the science data stream (needs gRPC running)
@@ -216,6 +210,8 @@ pseti paths -t                      # ...as a file tree
 ```
 
 `pseti paths` is the fastest way to answer "where is this actually reading/writing from" when debugging a `PSETI_*` env var override gone wrong.
+
+<img width="80%" height="auto" alt="pseti paths" src="https://github.com/user-attachments/assets/12b6b2cb-aeab-4a9c-a81b-22773d586aa9" />
 
 ---
 
@@ -270,7 +266,7 @@ pseti test lint ruff                    # ruff only
 pseti test lint mypy                    # mypy only
 ```
 
-### Software-only suites (`pseti test sw2`, current)
+### Software-only suites (`pseti test sw`, current)
 
 | Tier | Command | Docker | What it covers |
 |---|---|---|---|
@@ -290,10 +286,6 @@ Shared flags, placed **before** the subcommand: `--dev` (hot-mount source into t
 ```bash
 pseti test --dev sw logic -k test_stop_run
 ```
-
-### `pseti test sw` — v1 suite (sunset in progress)
-
-`logic`, `fleet`, `integration`, `all`, `build`, `cleanup` — same shape as v2, older test bodies, being phased out.
 
 ### grpc/ submodule tests
 
@@ -345,5 +337,20 @@ The CLI is a thin lazy-loading proxy — you never edit `pseti.py`'s command def
   2. Register the module in `control/src/control/pseti.py`'s `lazy_mapping` dict.
   3. Optionally set its position via the `command_order` argument.
   4. If the module defines exactly one command, the lazy loader auto-unwraps it (see "unwrap pattern" above) — no extra work needed to get the `pseti <cmd> --flag` shorthand.
+
+### The "unwrap" pattern
+
+Most implementation modules define a single Typer command (usually named `main`). The lazy loader auto-unwraps these, so you write:
+
+```bash
+pseti start --nsecs 60         # not: pseti start main --nsecs 60
+```
+
+Modules that expose multiple subcommands (`cfg`, `xfr`, `stat`, `val`, `power`, `show`, `grpc`, `admin`, `test`) keep their subcommand name:
+
+```bash
+pseti cfg hv-on
+pseti xfr stat
+```
 
 Full developer-facing detail: `control/CLI.md`'s "Developer Guide" section.
