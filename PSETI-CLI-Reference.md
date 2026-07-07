@@ -211,10 +211,26 @@ pseti show sci                     # live text view of the science data stream (
 pseti show pff <path>               # inspect a PFF file's structure/headers
 ```
 
-## Dynamic Path Resolution
+## Dynamic Configuration & Path Resolution
 <img width="80%" height="auto" alt="Context Switching with Dynamic Path Resolution" src="https://github.com/user-attachments/assets/54cd28f1-d2d9-4528-ae06-5ae93fb17267" />
 
-Set `PSETI_*` environment variables to dynamically change the directory paths resolved by the control software. Note that there is limited automatic verification of of the dynamically-resolved paths, so only use this feature if you know what you're doing. 
+### Environment File Loading (`.env`)
+
+The `pseti` CLI automatically loads environment variables from a `.env` file in your current working directory at startup. These variables **overwrite** any existing variables in your shell environment, making it perfect for context switching (e.g. inside a long-running `tmux` session) without polluting your `~/.bashrc`.
+
+You can also point it at a specific environment file dynamically using the `PSETI_ENV_FILE` meta-variable:
+```bash
+PSETI_ENV_FILE=/configs/my-session.env pseti start
+```
+
+If you need to disable this behavior (e.g., when scripting or running in an environment where you strictly want the inherited shell variables), use the `--no-env` flag:
+```bash
+pseti --no-env start
+```
+
+### `PSETI_*` Path Overrides
+
+Set `PSETI_*` environment variables (ideally via a `.env` file) to dynamically change the directory paths resolved by the control software. Note that there is limited automatic verification of of the dynamically-resolved paths, so only use this feature if you know what you're doing. 
 
 ```bash
 pseti paths                         # print all resolved PSETI_* paths and their overrides

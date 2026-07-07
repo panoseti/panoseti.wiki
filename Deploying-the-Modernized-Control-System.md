@@ -65,6 +65,15 @@ This is unchanged in shape from the classic setup — see [Configuration files](
 3. **`network_config.json`** — if any dome or DAQ node sits behind a router/gateway (common for remote sites), add a `port_forwarding` entry for it. Every `pseti` command that talks to hardware resolves the real endpoint through `control.utils.util.daq_grpc_endpoint()` / `get_quabo_ip_port()`, so this is the single place port-forwarding lives — you don't need to special-case it anywhere else.
 4. Symlink the active files: `control/configs/` → `control/configs/<site>/`.
 
+### Dynamic Reconfiguration (`.env`)
+The control software natively supports reading `.env` files from the current working directory to seamlessly override `PSETI_*` environment variables (e.g., `PSETI_CONFIG`). This enables operators to switch between complex configuration profiles dynamically without polluting the system `~/.bashrc`.
+
+If you have multiple configurations, use the `PSETI_ENV_FILE` variable to point to a specific file:
+```bash
+PSETI_ENV_FILE=/configs/my-session.env pseti start
+```
+Use the `--no-env` flag to disable this auto-loading behavior.
+
 **Multi-node/multi-dome config is not new plumbing** — `obs_config.json`/`daq_config.json`/`network_config.json` were already list-of-object schemas designed for this (see the Lick example in [Configuration files](Configuration-files) with two domes and two DAQ nodes). Adding hardware is additive: new list entries, not new fields.
 
 ---
