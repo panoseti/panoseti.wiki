@@ -129,6 +129,9 @@ Powers off all Quabo modules and stops the Redis/InfluxDB background daemons. Do
 
 ## Transfer queue (`pseti xfr`)
 
+<img width="100%" height="auto" alt="Decoupling Observation Stop and Data Transfer" src="https://github.com/user-attachments/assets/f9f715b0-ea77-417e-a677-8351df72670d" />
+
+
 The Transfer Daemon is a separate long-running process (started by `session-start`) that drains `pseti stop`-enqueued jobs through a 5-stage pipeline: `MANIFEST_GENERATING → TRANSFERRING → VERIFYING → CLEANING → ARCHIVED`.
 
 ```bash
