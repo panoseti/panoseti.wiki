@@ -247,9 +247,9 @@ pseti paths -t                      # ...as a file tree
 
 <img width="80%" height="auto" alt="Dynamic Path Resolution Example7" src="https://github.com/user-attachments/assets/064dd599-f5f2-4c4f-a7df-32608c491758" />
 
-A common use case may include setting `PSETI_CONFIG` to quickly switch between different science cases or subarrays.
+Use cases include programs that set to multiple values `PSETI_CONFIG` to switch between configuration directories.
 
-Other possibilities:
+For example:
 * [Semantic-versioning](https://semver.org/) config-file management (no symlinks):
     * UHE obs:  `PSETI_CONFIG=/configs/uhe-v4.7.1  pseti start`
     * SETI obs:  `PSETI_CONFIG=/configs/seti-v1.0.2 pseti start`
