@@ -291,6 +291,8 @@ pseti admin deploy <node-ip-or-name> --mode docker
 pseti admin deploy all --mode docker            # every node in daq_config.json's daq_nodes list
 pseti admin status <node-ip-or-name> --mode docker
 pseti admin status all --mode docker
+
+pseti admin build <node-ip-or-name>             # Build the DAQ node gRPC/telemetry stack and/or the head node stack images.
 ```
 
 `--mode docker` (default) builds and starts the gRPC server + Alloy containers via `docker --context <ctx> compose ... up -d --build`, where `<ctx>` comes from that node's `docker_context` field in `daq_config.json` (falling back to an auto-generated `pseti-daq-<ip-with-dashes>` if unset — works, but naming it explicitly keeps `docker context ls` self-documenting as the fleet grows). The context must already exist:
