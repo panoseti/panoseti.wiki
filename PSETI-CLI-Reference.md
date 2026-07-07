@@ -192,6 +192,7 @@ pseti uids --exclude 2      # skip quabo index 2 in every module (e.g. known-dea
 ```
 
 ## Validation (`pseti val`)
+<img width="100%" height="auto" alt="pseti val" src="https://github.com/user-attachments/assets/e87a72bc-905a-495e-8d86-bcb3e97f9235" />
 
 ```bash
 pseti val            # (no subcommand runs the callback's default view)
