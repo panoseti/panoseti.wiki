@@ -88,14 +88,17 @@ pseti start --force-clean-semaphores     # clear stale shared-memory semaphores 
 
 ### `pseti stat`
 
+<img width="100%" height="auto" alt="pseti stat -w --hashpipe-detail" src="https://github.com/user-attachments/assets/f2ce6098-59ae-4d66-a412-04ae9138a304" />
+
 Read-only health snapshot: head node status, ledger state, per-DAQ-node Hashpipe status, transfer queue summary.
 
 ```bash
 pseti stat                 # one-shot summary
 pseti stat -w              # auto-refresh (like `watch`); -i N sets interval seconds
-pseti stat --no-remote      # skip the gRPC calls to DAQ nodes (head-node-only, faster)
-pseti stat sweep            # full reachability sweep: Quabo ping + DAQ gRPC
-pseti stat ledger           # inspect the run-state ledger directly
+pseti stat -d              # Show hashpipe's live status shared-memory buffer per DAQ node (packet/drop counts, per-thread state).
+pseti stat --no-remote     # skip the gRPC calls to DAQ nodes (head-node-only, faster)
+pseti stat sweep           # full reachability sweep: Quabo ping + DAQ gRPC
+pseti stat ledger          # inspect the run-state ledger directly
 ```
 
 **Reading the DAQ node line**: each node shows `HP: RUNNING (PID:N) [K/4 threads]` or `[STUCK: K/4 threads]`. A live PID is *not* sufficient evidence Hashpipe is actually working — see the semaphore gotcha above. `[4/4 threads]` (main + net_thread + compute_thread + output_thread) is the actual health signal; anything less after the startup window means it's stuck, and the fix is `pseti stop -y` then `pseti start --force-clean-semaphores`.
