@@ -33,7 +33,7 @@ To protect against accidental data loss, the wizard utilizes an automatic four-s
 This provides a persistent undo history of your last 4 edits straight on your filesystem. 
 
 ## Editing Interface
-
+<img width="100%" height="auto" alt="pseti cfg edit - selected config" src="https://github.com/user-attachments/assets/9da73c89-eb4d-4cf3-9218-2f1418840299" />
 Once you select a file to edit, the wizard parses the existing JSON and drops you into an interactive editor form. 
 
 ### Core Features
@@ -44,6 +44,7 @@ Once you select a file to edit, the wizard parses the existing JSON and drops yo
 * **Previewing Changes**: Hitting `p` displays a full syntax-highlighted render of what your JSON will look like when saved. 
 
 ### Keyboard Shortcuts
+<img width="100%" height="auto" alt="pseti cfg edit - data_config" src="https://github.com/user-attachments/assets/44ccae5b-dd55-41c5-951d-155977ade07c" />
 
 The wizard is optimized for speed using numeric and alphabetic hotkeys. **You do not need to use the arrow keys.**
 
