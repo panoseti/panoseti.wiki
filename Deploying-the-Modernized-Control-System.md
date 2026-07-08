@@ -171,6 +171,30 @@ Everything above is either a JSON field addition (no schema changes) or a one-ti
 
 ---
 
+## 9. Co-locating Head Node and DAQ Node (Single-Node Deployments)
+
+Deploying both the head node and the DAQ node on the same physical machine is fully supported and is a common configuration for test environments (like the Lick observatory). The `pseti admin` tools automatically handle this topology to prevent container and port collisions.
+
+### Key Considerations for Co-location:
+
+1. **Port Collisions (gRPC)**: By default, both the head node and DAQ node gRPC servers attempt to bind to port `50051` using host networking. To prevent a collision, you must override their ports in your working `.env` (or `~/.env`) file:
+   ```bash
+   HEADNODE_GRPC_PORT=50052
+   DAQNODE_GRPC_PORT=50051
+   ```
+   *Note*: Ensure that your clients or UI scripts that talk to the head node's gateway are pointing to the overridden `50052` port.
+
+2. **Alloy Log-Shipping Conflicts**: Since the head node's `docker-compose.headnode.yml` stack natively runs Grafana Alloy, `pseti admin deploy` intelligently detects if a target DAQ node is the local head node. If it is, the deploy script automatically skips spinning up the DAQ-specific Alloy container to prevent duplicate instances competing for the same host ports.
+
+3. **Telemetry Daemon**: The unified head node server (running the `gateway` profile) natively handles the telemetry service routines. Therefore, you **must ensure that `"telemetry_service": false`** in your `daemons.json`. Attempting to run the legacy `capture_telemetry_service.py` concurrently will cause severe race conditions.
+
+### Debugging Co-located Nodes:
+- **Containers Restarting**: If the DAQ node's gRPC server container continually restarts (seen via `pseti admin status all --mode docker`), it is almost certainly a port binding conflict. Double-check your `.env` values and ensure no orphaned containers are holding the port (`docker ps -a`).
+- **Missing Logs**: If logs are missing in Loki for a co-located deployment, verify that the head node's Alloy container is healthy (`docker compose -f control/deploy/docker-compose.headnode.yml ps`). Remember, the separate DAQ node Alloy container is intentionally omitted in this configuration.
+- **Config Validation Errors**: If `pseti-grpc` crashes on startup complaining about `daemons.json` or `data_config.json`, verify that booleans are saved as JSON primitives (`true`/`false`) rather than strings (`"true"`). The `pseti cfg edit` wizard automatically handles this for you.
+
+---
+
 ## Readiness checks
 
 Run these after any topology change (new dome, new DAQ node, or a fresh deployment) — roughly in order of how quickly they catch a problem:
