@@ -161,3 +161,6 @@ Example
         Port18_LINK: 0
 }
 ```
+
+# Grafana
+<img width="100%" height="auto" alt="Grafana-metadata-dashboards" src="https://github.com/user-attachments/assets/cc899c9d-9a0f-4de5-a5e6-a5e58017d1cf" />
