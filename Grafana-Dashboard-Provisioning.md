@@ -1,4 +1,5 @@
 # Grafana Dashboard Provisioning
+<img width="100%" height="auto" alt="Grafana-metadata-dashboards" src="https://github.com/user-attachments/assets/cc899c9d-9a0f-4de5-a5e6-a5e58017d1cf" />
 
 The `grafana/` submodule ([panoseti/grafana](https://github.com/panoseti/grafana)) manages "Infrastructure as Code" (IaC) configuration for PANOSETI's Grafana instance — dashboards and datasources are version-controlled, reproducible, and recoverable, rather than living only in a live Grafana database.
 
