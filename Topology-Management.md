@@ -3,7 +3,7 @@
 Utilities for modeling, visualizing, and validating the PANOSETI DAQ fleet topology using [NetworkX](https://networkx.org/), in `control/src/control/topology/`.
 
 ## Overview
-<img width="90%" height="auto" alt="topology-pal-ucb" src="https://github.com/user-attachments/assets/73cf5378-54f1-454e-826b-d9ac8f693983" />
+<img width="80%" height="auto" alt="topology-pal-ucb" src="https://github.com/user-attachments/assets/73cf5378-54f1-454e-826b-d9ac8f693983" />
 
 
 The topology system lets operators and developers:
@@ -51,6 +51,9 @@ save_topology_image(graph, "topology.png")
 ```
 
 ### Generating an n-node fleet
+
+<img width="80%" height="auto" alt="n-node-topology" src="https://github.com/user-attachments/assets/5f2d616f-d9a3-48d0-b966-7b591a91463d" />
+
 
 ```python
 from control.topology.fleet import generate_fleet_configs
