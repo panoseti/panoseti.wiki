@@ -56,5 +56,6 @@ and then the session will be ended.
 You can go to sleep after starting the run.
 
 # Software overview
+<img width="100%" height="auto" alt="DAS" src="https://github.com/user-attachments/assets/04db2645-9e16-4bfa-9b9d-92b9fcd62305" />
 
 ![Software structure](https://github.com/panoseti/panoseti/blob/master/doc/software.png?raw=true)
