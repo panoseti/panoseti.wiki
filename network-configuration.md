@@ -1,4 +1,6 @@
 # Network Configuration
+<img width="80%" height="auto" alt="Palomar-network-topology" src="https://github.com/user-attachments/assets/5d082cc4-2e7a-4cfc-a753-fca130cce044" />
+
 For now, we have four sites setup at Palomar. We can access to these four sites through the head node at P200. 
 # Head node
 The IP address of the head node is `10.200.146.1`.  We can access the following devices deployed at the four sites:
