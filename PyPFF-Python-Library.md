@@ -1,8 +1,8 @@
 # pypff — Python PFF I/O Library
 
-`pypff` ([panoseti/pypff](https://github.com/panoseti/pypff), submodule `pypff/`) is a high-performance Python package for reading and analyzing [PANOSETI File Format (PFF)](Data-file-format) data files. It's the primary way to load PFF data for analysis outside the live gRPC stream — see [DAQ Data Service](gRPC-DAQ-Data-Service) for the real-time equivalent of the same data.
+`pypff` ([panoseti/pypff](https://github.com/panoseti/pypff), submodule `pypff/`) is a high-performance Python package for reading and analyzing [PANOSETI File Format (PFF)](Data-file-format) data files. It's the primary way to load PFF data for analysis outside the live gRPC stream — see [DAQ Data Service](https://github.com/panoseti/panoseti/wiki/gRPC-DAQ-Data-Service) for the real-time equivalent of the same data.
 
-> New to pypff? The [interactive notebook walkthrough](https://github.com/panoseti/pypff/blob/main/example/pypff_io2_demo.ipynb) (`example/pypff_io2_demo.ipynb`) covers streaming, metadata extraction, time navigation, and interactive exploration on live data.
+> New to pypff? The [interactive notebook walkthrough](https://github.com/panoseti/pypff/blob/master/example/pypff_io2_demo.ipynb) (`example/pypff_io2_demo.ipynb`) covers streaming, metadata extraction, time navigation, and interactive exploration on live data.
 
 ---
 
@@ -157,7 +157,7 @@ with concurrent.futures.ProcessPoolExecutor() as ex:
 
 ## PFF → Zarr v3 Conversion (`pypff[zarr]`)
 
-Converts a `.pffd` observation run to Zarr v3 stores readable by xarray, dask, numpy, TensorStore, Julia, and Rust. Full store layout: [PFF to Zarr v3 Specification](https://github.com/panoseti/pypff/blob/main/docs/zarr_v3_spec.md).
+Converts a `.pffd` observation run to Zarr v3 stores readable by xarray, dask, numpy, TensorStore, Julia, and Rust. Full store layout: [PFF to Zarr v3 Specification](https://github.com/panoseti/pypff/blob/dev/docs/zarr_v3_spec.md).
 
 ### Write
 
