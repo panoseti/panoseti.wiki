@@ -31,6 +31,16 @@ how to use them, and how they're implemented.
 * [Hardware-in-the-Loop Testing](wiki/Hardware-in-the-Loop-Testing) — real Quabos + DAQ node (`pseti test hw`)
 * [CI Testing Infrastructure](wiki/CI-Testing-Infrastructure) — network topology behind the test suites
 
+## Software Packages (submodules)
+* gRPC services (`grpc/` → `panoseti_grpc`)
+    * [Overview: service directory, unified server, deployment profiles](wiki/gRPC-Services)
+    * [DAQ Control Service](wiki/gRPC-DAQ-Control-Service) — Hashpipe lifecycle, manifests, selective cleanup
+    * [DAQ Data Service](wiki/gRPC-DAQ-Data-Service) — real-time science image streaming
+    * [Telemetry Service](wiki/gRPC-Telemetry-Service) — device status + log shipping (Redis/InfluxDB/Loki)
+    * [ML Inference Service](wiki/gRPC-ML-Inference-Service) — cloud-detection prediction pub-sub
+* [Grafana Dashboard Provisioning](wiki/Grafana-Dashboard-Provisioning) (`grafana/`) — dashboards/datasources as code, UI-edit sync workflow
+* [pypff — Python PFF I/O Library](wiki/PyPFF-Python-Library) (`pypff/`) — reading/streaming/analyzing PFF files, PFF→Zarr v3 conversion
+
 ## Configuration and Control
 
 * [Configuration files](wiki/Configuration-files)
