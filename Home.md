@@ -15,6 +15,7 @@ how to use them, and how they're implemented.
     * [On the head node](wiki/Storage-on-the-head-node)
     * [On DAQ nodes](wiki/Storage-on-daq-nodes)
 * [Observing runs](wiki/observing-runs)
+* [Observing Run Transactions](wiki/Observing-Run-Transactions)
 * [Metadata: Redis, InfluxDB, Grafana](wiki/metadata)
 
 ## Deployment and Operations
@@ -22,8 +23,6 @@ how to use them, and how they're implemented.
 * [`pseti` CLI Reference](https://github.com/panoseti/panoseti/wiki/PSETI-CLI-Reference)
 * [`pseti` Configuration File Editor](https://github.com/panoseti/panoseti/wiki/Configuration-Wizard)
 * [Debugging Guide](wiki/Debugging-Guide)
-* [Observing Run Transactions](wiki/Observing-Run-Transactions)
-
 
 ## Testing
 * [Testing the Control System](wiki/Testing-the-Control-System) — the 5-tier software-only suite (`pseti test sw`)
