@@ -23,13 +23,14 @@ how to use them, and how they're implemented.
 * [`pseti` Configuration File Editor](https://github.com/panoseti/panoseti/wiki/Configuration-Wizard)
 * [Debugging Guide](wiki/Debugging-Guide)
 * [Observing Run Transactions](wiki/Observing-Run-Transactions)
-* [Topology Management](wiki/Topology-Management)
-* [gRPC Port Reconfiguration — Testing Log](wiki/gRPC-Port-Reconfiguration-Testing-Log)
+
 
 ## Testing
 * [Testing the Control System](wiki/Testing-the-Control-System) — the 5-tier software-only suite (`pseti test sw`)
 * [Hardware-in-the-Loop Testing](wiki/Hardware-in-the-Loop-Testing) — real Quabos + DAQ node (`pseti test hw`)
 * [CI Testing Infrastructure](wiki/CI-Testing-Infrastructure) — network topology behind the test suites
+* [Topology Management](wiki/Topology-Management)
+* [gRPC Port Reconfiguration — Testing Log](wiki/gRPC-Port-Reconfiguration-Testing-Log)
 
 ## Software Packages (submodules)
 * gRPC services (`grpc/` → `panoseti_grpc`)
