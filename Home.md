@@ -24,6 +24,7 @@ how to use them, and how they're implemented.
 * [Debugging Guide](wiki/Debugging-Guide)
 * [Observing Run Transactions](wiki/Observing-Run-Transactions)
 * [Topology Management](wiki/Topology-Management)
+* [gRPC Port Reconfiguration — Testing Log](wiki/gRPC-Port-Reconfiguration-Testing-Log)
 
 ## Testing
 * [Testing the Control System](wiki/Testing-the-Control-System) — the 5-tier software-only suite (`pseti test sw`)
