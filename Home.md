@@ -47,6 +47,8 @@ how to use them, and how they're implemented.
 * [Pixel indexing](wiki/Pixel-indexing)
 * [Web interface](wiki/Web-summary)
 * [Proposal for storage/computing architecture](wiki/Storage-and-computing-architecture)
+* [PANOSETI Analysis Pipeline Storage Spec](https://github.com/panoseti/panoseti_analysis/blob/cf07d2dc62b189726c5504039d0222dd4427eea7/docs/storage_spec.md)
+* [PanoSETI PFF to Zarr v3 Specification](https://github.com/panoseti/pypff/blob/5273bc9e8cfedf98d1a6a1b1686d965ec34b408f/docs/zarr_v3_spec.md)
 
 ## Data analysis (old, pre 2026)
 * [Analysis framework](Analysis-framework)
