@@ -21,6 +21,14 @@ how to use them, and how they're implemented.
 * [Deploying the Modernized (2026+) Production Observing Software](https://github.com/panoseti/panoseti/wiki/Deploying-the-Modernized-Control-System)
 * [`pseti` CLI Reference](https://github.com/panoseti/panoseti/wiki/PSETI-CLI-Reference)
 * [`pseti` Configuration File Editor](https://github.com/panoseti/panoseti/wiki/Configuration-Wizard)
+* [Debugging Guide](wiki/Debugging-Guide)
+* [Observing Run Transactions](wiki/Observing-Run-Transactions)
+* [Topology Management](wiki/Topology-Management)
+
+## Testing
+* [Testing the Control System](wiki/Testing-the-Control-System) — the 5-tier software-only suite (`pseti test sw`)
+* [Hardware-in-the-Loop Testing](wiki/Hardware-in-the-Loop-Testing) — real Quabos + DAQ node (`pseti test hw`)
+* [CI Testing Infrastructure](wiki/CI-Testing-Infrastructure) — network topology behind the test suites
 
 ## Configuration and Control
 

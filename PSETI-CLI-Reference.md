@@ -301,12 +301,22 @@ Manages the containerized (or bare-metal) gRPC server + Hashpipe stack and Grafa
 
 ```bash
 pseti admin deploy <node-ip-or-name> --mode docker
-pseti admin deploy all --mode docker            # every node in daq_config.json's daq_nodes list
+pseti admin deploy all --mode docker            # every DAQ node in daq_config.json + the head node
+pseti admin build all                           # build images only, same nodes/concurrency, no `up -d`
 pseti admin status <node-ip-or-name> --mode docker
 pseti admin status all --mode docker
-
-pseti admin build <node-ip-or-name>             # Build the DAQ node gRPC/telemetry stack and/or the head node stack images.
+pseti admin down all --mode docker
+pseti admin attach headnode                     # interactive shell in headnode-server
+pseti admin logs 192.168.0.228 -f               # tail a DAQ node's daqnode-server logs
 ```
+
+**`deploy` and `build` run every node's job concurrently**, not one at a time — this used to be O(N) wall-clock in the number of nodes (each node's full `compose up -d --build` blocked the next). Output is multiplexed with a `[host]` prefix per line, the same convention `docker compose`/`ansible`/`pm2` use for parallel job output, so N nodes' interleaved build logs stay readable instead of garbling together. A pass/fail summary table prints at the end:
+```
+Deploy summary:
+  [headnode] OK
+  [192.168.0.228] OK
+```
+One node's failure (bad SSH host, a network blip, a build error) doesn't cancel the others still in flight — every node gets to finish and report its own outcome independently, and the command exits non-zero only if *any* node failed.
 
 `--mode docker` (default) builds and starts the gRPC server + Alloy containers via `docker --context <ctx> compose ... up -d --build`, where `<ctx>` comes from that node's `docker_context` field in `daq_config.json` (falling back to an auto-generated `pseti-daq-<ip-with-dashes>` if unset — works, but naming it explicitly keeps `docker context ls` self-documenting as the fleet grows). The context must already exist:
 ```bash
@@ -314,7 +324,11 @@ docker context create <ctx> --docker "host=ssh://<user>@<node-ip>"
 ```
 Every compose invocation is deterministic regardless of the calling shell's CWD: `pseti admin` materializes the resolved env (including `HEADNODE_GRPC_PORT`/`DAQNODE_GRPC_PORT`) to a temp file and passes it via `--env-file`, rather than relying solely on subprocess env inheritance (which `down`/`status` used to skip entirely). The full reproducible invocation — including the port vars — is printed before each command runs.
 
-`--mode bare-metal` instead SSHes in, upgrades `panoseti-grpc` from PyPI in a `grpc-py314` conda env, writes/updates `/etc/panoseti/grpc.env` on the remote node with `HEADNODE_IP`/`HEADNODE_GRPC_PORT`/`DAQNODE_GRPC_PORT`/`PSETI_GRPC_PROFILE` (read by the `panoseti_grpc`/`panoseti_alloy` systemd units' `EnvironmentFile=`), and restarts both services (installed once via `grpc/scripts/setup_panoseti_grpc.sh`). This is what makes a bare-metal node's port/host reconfigurable from a head-node `.env` at all — previously the systemd units had no path for those vars to reach them.
+The DAQ node image (`grpc/deploy/Dockerfile.daqnode`) installs `panoseti-grpc` from the **local checked-out `grpc/` submodule source**, not PyPI — a published PyPI release necessarily lags behind whatever's actually committed, so a fix landed in the submodule used to be invisible to every docker-mode deploy until someone remembered to cut a new release. The image now always matches exactly the commit this checkout has pinned.
+
+`--mode bare-metal` instead SSHes in, activates a `grpc-py314` conda env, and installs `panoseti-grpc` via `pip install git+https://github.com/panoseti/panoseti_grpc.git@<sha>` — pinned to the exact commit this checkout's `grpc/` submodule gitlink has, the same "matches what's actually committed, not the last PyPI release" guarantee as `--mode docker`. It then writes/updates `/etc/panoseti/grpc.env` on the remote node with `HEADNODE_IP`/`HEADNODE_GRPC_PORT`/`DAQNODE_GRPC_PORT`/`PSETI_GRPC_PROFILE` (read by the `panoseti_grpc`/`panoseti_alloy` systemd units' `EnvironmentFile=`), and restarts both services (installed once via `grpc/scripts/setup_panoseti_grpc.sh`). This is what makes a bare-metal node's port/host reconfigurable from a head-node `.env` at all — previously the systemd units had no path for those vars to reach them.
+
+**`pseti admin attach <node> [service]`** opens an interactive shell in a running container (default `headnode-server`/`daqnode-server`), execing in as `HOST_UID:HOST_GID` rather than root. Without this, a fresh `docker compose exec` session uses the image's baked-in default user — root, for these images (the main process itself drops to a non-root `panoseti` user at startup via `gosu`, but a brand-new exec session doesn't inherit that) — so anything written through a bind mount from an attached shell (e.g. editing `data_config.json` with `pseti cfg edit`) would land root-owned on the host instead of owned by the operator.
 
 See [Deploying the Modernized Control System](Deploying-the-Modernized-Control-System) for the full node-onboarding checklist (what to record when adding a node beyond the ones you already have).
 
