@@ -1,5 +1,5 @@
 # Network Configuration
-<img width="80%" height="auto" alt="Palomar-network-topology" src="https://github.com/user-attachments/assets/5d082cc4-2e7a-4cfc-a753-fca130cce044" />
+<img width="80%" height="auto" alt="Palomar-network-topology" src="https://github.com/user-attachments/assets/91c3e67f-5b86-4f16-808b-fca936a70d01" />
 
 For now, we have four sites setup at Palomar. We can access to these four sites through the head node at P200. 
 # Head node
