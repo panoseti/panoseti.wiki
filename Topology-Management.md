@@ -3,6 +3,8 @@
 Utilities for modeling, visualizing, and validating the PANOSETI DAQ fleet topology using [NetworkX](https://networkx.org/), in `control/src/control/topology/`.
 
 ## Overview
+<img width="90%" height="auto" alt="topology-pal-ucb" src="https://github.com/user-attachments/assets/73cf5378-54f1-454e-826b-d9ac8f693983" />
+
 
 The topology system lets operators and developers:
 1. **Model** the fleet as a directed graph (`DiGraph`).
