@@ -3,6 +3,7 @@
 Transactional integrity and rollback mechanisms in the observatory control plane (`pseti start` and `pseti stop`), implemented via a **Context Manager Architecture**, plus the decoupled Transfer Daemon that owns all bulk I/O. See also [Debugging Guide](Debugging-Guide) and [`pseti xfr`](PSETI-CLI-Reference#transfer-queue-pseti-xfr).
 
 ## Overview
+<img width="80%" height="auto" alt="start-transaction-figure" src="https://github.com/user-attachments/assets/459631e8-2383-4abc-a5c3-1bef6ecae6ce" />
 
 The control plane manages a distributed system (head node, DAQ nodes, Quabo detectors). Starting or stopping an observation is handled atomically by `StartTransaction` and `StopTransaction` context managers, implemented in `control/src/control/start.py` (`StartTransaction`) and `control/src/control/stop.py` (`StopTransaction`) respectively. Bulk data transfer (rsync, manifest generation, selective cleanup) is decoupled from the advisory lock and executed by the Transfer Daemon (`control/src/control/transfer/daemon.py`).
 
