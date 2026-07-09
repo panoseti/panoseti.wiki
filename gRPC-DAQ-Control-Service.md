@@ -5,6 +5,7 @@ Part of [PANOSETI gRPC Services](gRPC-Services). Manages the lifecycle of the Ha
 ---
 
 ## Overview
+<img width="80%" height="auto" alt="daq-control-overview" src="https://github.com/user-attachments/assets/700f2ea0-0dd4-4708-8117-f62622b615c8" />
 
 Each physical DAQ node runs one instance of this server. The observatory control system (or any authorized client) issues RPCs to coordinate science runs across all nodes.
 
