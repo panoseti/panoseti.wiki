@@ -52,7 +52,7 @@ save_topology_image(graph, "topology.png")
 
 ### Generating an n-node fleet
 
-<img width="80%" height="auto" alt="n-node-topology" src="https://github.com/user-attachments/assets/5f2d616f-d9a3-48d0-b966-7b591a91463d" />
+<img width="100%" height="auto" alt="n-node-topology" src="https://github.com/user-attachments/assets/5f2d616f-d9a3-48d0-b966-7b591a91463d" />
 
 
 ```python
