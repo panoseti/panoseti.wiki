@@ -2,7 +2,7 @@
 
 `pypff` ([panoseti/pypff](https://github.com/panoseti/pypff), submodule `pypff/`) is a high-performance Python package for reading and analyzing [PANOSETI File Format (PFF)](Data-file-format) data files. It's the primary way to load PFF data for analysis outside the live gRPC stream — see [DAQ Data Service](https://github.com/panoseti/panoseti/wiki/gRPC-DAQ-Data-Service) for the real-time equivalent of the same data.
 
-> New to pypff? The [interactive notebook walkthrough](https://github.com/panoseti/pypff/blob/master/example/pypff_io2_demo.ipynb) (`example/pypff_io2_demo.ipynb`) covers streaming, metadata extraction, time navigation, and interactive exploration on live data.
+> New to pypff? The [interactive notebook walkthrough](https://github.com/panoseti/pypff/blob/dev/example/pypff_io2_demo.ipynb) (`example/pypff_io2_demo.ipynb`) covers streaming, metadata extraction, time navigation, and interactive exploration on live data.
 
 ---
 
