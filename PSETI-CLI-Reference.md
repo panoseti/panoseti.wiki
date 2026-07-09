@@ -261,6 +261,17 @@ For example:
 <img width="70%" height="auto" alt="pseti paths" src="https://github.com/user-attachments/assets/12b6b2cb-aeab-4a9c-a81b-22773d586aa9" />
 <img width="50%" height="auto" alt="pseti paths -t" src="https://github.com/user-attachments/assets/621045dd-459f-439c-b1a4-8d4808ad64f6" />
 
+### gRPC port overrides (`HEADNODE_GRPC_PORT` / `DAQNODE_GRPC_PORT`)
+
+Alongside `PSETI_*` paths, the same `.env`/`PSETI_ENV_FILE` mechanism is the single source of truth for gRPC ports: `HEADNODE_GRPC_PORT` and `DAQNODE_GRPC_PORT` reconfigure both the unified gRPC server's bind port (docker compose/systemd, via `--port-env`) and every client's connect port (`control.utils.util.resolve_grpc_port()`, `daq_grpc_endpoint()`) from the same values. Required to differ when head and DAQ node are co-located on one machine — see [Deploying the Modernized Control System §9](Deploying-the-Modernized-Control-System#9-co-locating-head-node-and-daq-node-single-node-deployments).
+
+```bash
+pseti env                           # shows every PSETI_*/HEADNODE_GRPC_PORT/DAQNODE_GRPC_PORT
+                                     # value currently active in the process
+```
+
+Per-node overrides (a specific DAQ node on a nonstandard port, or reached only through a port-forwarding gateway) belong in config, not `.env` — see `network_config.json`'s `port_forwarding.grpc_port` and `daq_config.json`'s `daq_nodes[].grpc_port` in [Configuration files](Configuration-files); both take precedence over the fleet-wide env vars.
+
 ---
 
 ## gRPC service operations (`pseti grpc`)
@@ -278,9 +289,11 @@ pseti grpc telemetry ...               # Telemetry service operations
 pseti grpc server ...                  # manage/run the unified server process itself
 ```
 
-Global options apply before the subcommand: `--host`, `--port` (default 50051), `--timeout`, `--json` (machine-readable output), `--grpc-logging` (forward CLI's own logs to Telemetry).
+Global options apply before the subcommand: `--host`, `--port` (default resolves `HEADNODE_GRPC_PORT`, falling back to 50051 — see [Dynamic Configuration](#dynamic-configuration--path-resolution) below), `--timeout`, `--json` (machine-readable output), `--grpc-logging` (forward CLI's own logs to Telemetry).
 
 **`pseti grpc stat` showing `daq_data: NOT_SERVING`** on the headnode usually means the gateway role wasn't picked up from the server config (`[daq_data.gateway]` section missing `daq_config_path`/`network_config_path`, or the server was started with the wrong profile) — see [Deploying the Modernized Control System §4](Deploying-the-Modernized-Control-System#4-deploy-the-head-node).
+
+**A `--port`/`--port-env`-style flag missing from `pseti-grpc server --help`?** That command is `grpc/src/panoseti_grpc/_cli/server.py`, a separate Typer implementation from `unified_main.py` (only reached via `python -m panoseti_grpc`, which nothing in this repo's deployment path invokes) — a new server-side CLI flag has to be added to `_cli/server.py`, not just `unified_main.py`, or it's silently unreachable from every real deployment. See [Deploying the Modernized Control System §5](Deploying-the-Modernized-Control-System#5-deploy-each-daq-node) for the full story (this was a real, live-hardware-discovered bug, not a hypothetical).
 
 ## DAQ node deployment (`pseti admin`)
 
@@ -299,10 +312,28 @@ pseti admin build <node-ip-or-name>             # Build the DAQ node gRPC/teleme
 ```bash
 docker context create <ctx> --docker "host=ssh://<user>@<node-ip>"
 ```
+Every compose invocation is deterministic regardless of the calling shell's CWD: `pseti admin` materializes the resolved env (including `HEADNODE_GRPC_PORT`/`DAQNODE_GRPC_PORT`) to a temp file and passes it via `--env-file`, rather than relying solely on subprocess env inheritance (which `down`/`status` used to skip entirely). The full reproducible invocation — including the port vars — is printed before each command runs.
 
-`--mode bare-metal` instead SSHes in, upgrades `panoseti-grpc` from PyPI in a `grpc-py314` conda env, and restarts the `panoseti_grpc` systemd service (installed once via `grpc/scripts/setup_panoseti_grpc.sh`).
+`--mode bare-metal` instead SSHes in, upgrades `panoseti-grpc` from PyPI in a `grpc-py314` conda env, writes/updates `/etc/panoseti/grpc.env` on the remote node with `HEADNODE_IP`/`HEADNODE_GRPC_PORT`/`DAQNODE_GRPC_PORT`/`PSETI_GRPC_PROFILE` (read by the `panoseti_grpc`/`panoseti_alloy` systemd units' `EnvironmentFile=`), and restarts both services (installed once via `grpc/scripts/setup_panoseti_grpc.sh`). This is what makes a bare-metal node's port/host reconfigurable from a head-node `.env` at all — previously the systemd units had no path for those vars to reach them.
 
 See [Deploying the Modernized Control System](Deploying-the-Modernized-Control-System) for the full node-onboarding checklist (what to record when adding a node beyond the ones you already have).
+
+---
+
+## Health check (`pseti health`)
+
+Unified all-systems-green check, consolidating what would otherwise mean separately running `pseti val`, `pseti stat`, `pseti admin status`, and `pseti test hw check-env`:
+
+```bash
+pseti health                    # full check: config, WPS, Quabos, port/data-dir collisions,
+                                 # head+DAQ gRPC service health, containers, transfer daemon
+pseti health --skip-quabos      # skip the slowest check (real TFTP round-trip per Quabo)
+pseti health --skip-containers  # skip docker compose ps checks
+```
+
+The **port/data-dir collision check** runs first, before any network I/O: if the head node and a DAQ node resolve to the same machine (`control.utils.util.is_local()`) and `HEADNODE_GRPC_PORT` == `DAQNODE_GRPC_PORT`, or `DAQ_DATA_DIR`/`PSETI_DATA_DIR` overlap, it fails loudly with the actual resolved values — the fastest way to catch a co-location misconfiguration before it manifests as "container keeps restarting" or, worse, silent data loss. See [Deploying the Modernized Control System §9](Deploying-the-Modernized-Control-System#9-co-locating-head-node-and-daq-node-single-node-deployments).
+
+The **gRPC health checks** probe each server on the exact endpoint a real client would use (`control.utils.util.resolve_grpc_port()` for the headnode, `daq_grpc_endpoint()` per DAQ node) — a green result is a genuine guarantee that server and client agree on the port, not just that *something* is listening on 50051.
 
 ---
 

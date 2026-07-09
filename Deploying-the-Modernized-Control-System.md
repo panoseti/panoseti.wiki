@@ -62,7 +62,7 @@ This is unchanged in shape from the classic setup — see [Configuration files](
 
 1. **`obs_config.json`** — one entry per dome under `domes[]`, one entry per module under each dome's `modules[]`. Each dome can have its own WPS (`"wps1"`, `"wps2"`, ... — any key containing `wps` is auto-discovered by `pseti power`).
 2. **`daq_config.json`** — one entry per DAQ node under `daq_nodes[]`, each with the `module_ids` it's responsible for, and (for the modernized deploy path) a `docker_context` matching what you created in [§2](#2-prerequisites).
-3. **`network_config.json`** — if any dome or DAQ node sits behind a router/gateway (common for remote sites), add a `port_forwarding` entry for it. Every `pseti` command that talks to hardware resolves the real endpoint through `control.utils.util.daq_grpc_endpoint()` / `get_quabo_ip_port()`, so this is the single place port-forwarding lives — you don't need to special-case it anywhere else.
+3. **`network_config.json`** — if any dome or DAQ node sits behind a router/gateway (common for remote sites), add a `port_forwarding` entry for it. Every `pseti` command that talks to hardware resolves the real endpoint through `control.utils.util.daq_grpc_endpoint()` / `get_quabo_ip_port()`, so this is the single place port-forwarding lives — you don't need to special-case it anywhere else. Set `port_forwarding.grpc_port` explicitly for any node whose gRPC traffic is actually forwarded through the gateway (it's not implied by `status: true` alone — omitting it means "gRPC isn't forwarded here," which routes `daq_grpc_endpoint()` to a *direct* connection instead). For a directly-reachable DAQ node that still needs a non-default port, `daq_config.json`'s `daq_nodes[].grpc_port` is the equivalent per-node override — both take precedence over the fleet-wide `HEADNODE_GRPC_PORT`/`DAQNODE_GRPC_PORT` env vars (see §9's co-location section for those).
 4. Symlink the active files: `control/configs/` → `control/configs/<site>/`.
 
 ### Dynamic Reconfiguration (`.env`)
@@ -89,14 +89,26 @@ pseti test hw deploy         # brings up headnode profile locally, daqnode profi
 pseti test hw check-env --post-deploy
 ```
 
-For a hand-rolled production deployment (not through the HITL compose file), point the gRPC server at the `gateway` profile config (`grpc/src/panoseti_grpc/config/server_gateway.toml`), filling in:
+For a hand-rolled production deployment (not through the HITL compose file), point the gRPC server at the `gateway`-role config (`control/deploy/grpc-server-headnode.toml`, based on `grpc/src/panoseti_grpc/config/server_gateway.toml`), filling in:
 ```toml
 [daq_data.gateway]
 daq_config_path     = "/path/to/daq_config.json"
 network_config_path = "/path/to/network_config.json"
-edge_port = 50051
 ```
-Verify with `pseti grpc stat` (should show `daq_data: SERVING` on localhost — if it shows `NOT_SERVING`, the gateway role wasn't picked up; this was the root cause of a `pseti show sci` outage fixed in this branch).
+Deliberately **don't** set `[server].port` or `[daq_data.gateway].edge_port` here — both resolve from env vars (`HEADNODE_GRPC_PORT` for the server's own bind port via `--port-env`, `DAQNODE_GRPC_PORT` for `edge_port`'s default) so a fleet-wide port change never needs a TOML edit. An explicit value in either field silently wins over the env var and is exactly how a past deployment desynced (a stale hardcoded `port = 50052` here, while every client still assumed 50051).
+
+Verify with `pseti grpc stat` (should show `daq_data: SERVING` on localhost — if it shows `NOT_SERVING`, the gateway role wasn't picked up; this was the root cause of a `pseti show sci` outage fixed in this branch) and `pseti health` (checks the server is actually listening on the port every client resolves to, not just that *some* port answers).
+
+### Grafana provisioning
+
+Dashboards and datasources are provisioned straight from the `grafana/` submodule — `docker-compose.headnode.yml` bind-mounts `grafana/grafana_provisioning/dashboards` and `.../datasources` read-only. To change a dashboard for good, edit the JSON under `grafana/grafana_provisioning/dashboards/panoseti/` (or `datasource.yml` for datasources) and redeploy; `dashboard.yml`'s `editable: true` + `allowUiUpdates: true` also let you edit a provisioned dashboard directly from the web UI, but those edits land in Grafana's own sqlite DB (`${PSETI_DATA_DIR}/grafana`), not back in the JSON file.
+
+**Known gotcha**: the `grafana/grafana:latest` image runs as UID 472 GID 0, not root. If `${PSETI_DATA_DIR}/grafana` doesn't exist yet, Docker auto-creates it as `root:root` on first `up`, and the container crash-loops forever on `mkdir: can't create directory '/var/lib/grafana/plugins': Permission denied`. `docker-compose.headnode.yml` pins `user: "472:0"` to match the image, but that doesn't retroactively fix an *already* root-owned directory — if you hit this crash loop, run:
+```bash
+sudo chown -R 472:0 ${PSETI_DATA_DIR:-/mnt/panoseti-data}/grafana
+pseti admin deploy headnode --mode docker
+```
+(Same root cause, and the same fix pattern, as the `loki` service's own `user: "10001:10001"` in that file.)
 
 ---
 
@@ -113,7 +125,9 @@ pseti admin deploy all --mode docker
 ```
 (`all` resolves from `daq_config.json`'s `daq_nodes` list.)
 
-This brings up, per node: the unified gRPC server (`daq_control` + `daq_data` in edge role) and Grafana Alloy, both on `network_mode: host` for zero-overhead UDP capture and correct interface binding. Confirm Hashpipe can actually reach line rate before trusting a new node — `network_mode: host` + `IPC_LOCK`/`SYS_NICE` capabilities + the `ulimits` (`memlock`, `rtprio`) in `grpc/deploy/docker-compose.daqnode.yml` get it to near-bare-metal performance, but a quick `pseti test sw2 integration` real-hashpipe run (or an observing run at target rate) is the only real proof.
+This brings up, per node: the unified gRPC server (`daq_control` + `daq_data` in edge role) and Grafana Alloy, both on `network_mode: host` for zero-overhead UDP capture and correct interface binding. Confirm Hashpipe can actually reach line rate before trusting a new node — `network_mode: host` + `IPC_LOCK`/`SYS_NICE` capabilities + the `ulimits` (`memlock`, `rtprio`) in `grpc/deploy/docker-compose.daqnode.yml` get it to near-bare-metal performance, but a quick `pseti test sw integration` real-hashpipe run (or an observing run at target rate) is the only real proof.
+
+**Gotcha — if you're modifying `pseti-grpc server`'s CLI flags, edit `grpc/src/panoseti_grpc/_cli/server.py`, not `unified_main.py`.** The `pseti-grpc` console script (`[project.scripts]` in `grpc/pyproject.toml`) resolves `server` to `_cli/server.py`'s Typer app — a second, independent implementation of "load config, apply --services, resolve the bind port, run." `unified_main.py`'s argparse-based `main()` is only reached via `python -m panoseti_grpc`, which no compose file or systemd unit in this repo actually invokes. Confirmed live: a `--port-env` fix applied only to `unified_main.py` was silently dead code from every real deployment's perspective, and crash-looped a DAQ node container with `No such option: --port-env` the first time it was actually deployed. Both entry points now share one `resolve_bind_port()` function so the *precedence logic* can't drift again, but a brand-new flag still needs to be added to both parsers by hand — there is no test that will catch a flag added to only one without you running `pseti-grpc server --help` (or the `test_cli_server_app_exposes_port_env_option`-style regression test) against the real console script.
 
 ---
 
@@ -177,19 +191,22 @@ Deploying both the head node and the DAQ node on the same physical machine is fu
 
 ### Key Considerations for Co-location:
 
-1. **Port Collisions (gRPC)**: By default, both the head node and DAQ node gRPC servers attempt to bind to port `50051` using host networking. To prevent a collision, you must override their ports in your working `.env` (or `~/.env`) file:
+1. **Port Collisions (gRPC)**: By default, both the head node and DAQ node gRPC servers attempt to bind to port `50051` using host networking. To prevent a collision, override their ports in your working `.env` (or `~/.env`) file:
    ```bash
    HEADNODE_GRPC_PORT=50052
    DAQNODE_GRPC_PORT=50051
    ```
-   *Note*: Ensure that your clients or UI scripts that talk to the head node's gateway are pointing to the overridden `50052` port.
+   `HEADNODE_GRPC_PORT`/`DAQNODE_GRPC_PORT` are the single source of truth for both sides: the unified gRPC server binds via this var (`--port-env` on the compose `command:` / bare-metal `start_grpc.sh`, resolved by `unified_main.resolve_bind_port()` — shared verbatim by both of `pseti-grpc server`'s CLI entry points, see §5's gotcha), and every control-plane/daq_data client resolves the *same* var (`control.utils.util.resolve_grpc_port()`, used by `daq_grpc_endpoint()`, `pseti health`, `pseti stat`, `pseti show sci`, the `pseti-grpc` CLI). Setting these two vars is now sufficient on its own — no TOML profile needs hand-editing, and no client needs a separate override. (Older deployments that hand-patched a profile TOML's `port =` line directly should remove that override; an explicit TOML port always wins over every env var, which is what caused a stale hardcoded `port = 50052` to silently desync from an operator's `.env` in the past.)
 
-2. **Alloy Log-Shipping Conflicts**: Since the head node's `docker-compose.headnode.yml` stack natively runs Grafana Alloy, `pseti admin deploy` intelligently detects if a target DAQ node is the local head node. If it is, the deploy script automatically skips spinning up the DAQ-specific Alloy container to prevent duplicate instances competing for the same host ports.
+2. **Data Directory Collisions**: `DAQ_DATA_DIR` (the DAQ node's raw `.pff` output) and `PSETI_DATA_DIR` (the headnode services' durable state — Redis/InfluxDB/Loki/Grafana) must also be distinct on a co-located node, for the same reason as the ports — a shared value corrupts one side's data with the other's. `pseti health` checks this (see below) alongside the port check.
 
-3. **Telemetry Daemon**: The unified head node server (running the `gateway` profile) natively handles the telemetry service routines. Therefore, you **must ensure that `"telemetry_service": false`** in your `daemons.json`. Attempting to run the legacy `capture_telemetry_service.py` concurrently will cause severe race conditions.
+3. **Alloy Log-Shipping Conflicts**: Since the head node's `docker-compose.headnode.yml` stack natively runs Grafana Alloy, `pseti admin deploy` intelligently detects if a target DAQ node is the local head node. If it is, the deploy script automatically skips spinning up the DAQ-specific Alloy container to prevent duplicate instances competing for the same host ports. The DAQ-specific Alloy compose file also no longer hardcodes a `container_name`, so even in the (unsupported) case of manually bringing it up alongside the head node's own Alloy service, the two don't collide on a fixed name.
+
+4. **Telemetry Daemon**: The unified head node server (running the `gateway` profile) natively handles the telemetry service routines. Therefore, you **must ensure that `"telemetry_service": false`** in your `daemons.json`. Attempting to run the legacy `capture_telemetry_service.py` concurrently will cause severe race conditions.
 
 ### Debugging Co-located Nodes:
-- **Containers Restarting**: If the DAQ node's gRPC server container continually restarts (seen via `pseti admin status all --mode docker`), it is almost certainly a port binding conflict. Double-check your `.env` values and ensure no orphaned containers are holding the port (`docker ps -a`).
+- **`pseti health`** now runs a dedicated, no-network pre-check for exactly this topology: if the head node and a DAQ node resolve to the same machine (`control.utils.util.is_local()`) and `HEADNODE_GRPC_PORT == DAQNODE_GRPC_PORT`, or `DAQ_DATA_DIR`/`PSETI_DATA_DIR` overlap, it fails loudly with the actual resolved values *before* any container is touched — run this first when co-locating, not just after something breaks.
+- **Containers Restarting**: If the DAQ node's gRPC server container continually restarts (seen via `pseti admin status all --mode docker`), it is almost certainly a port binding conflict. Double-check your `.env` values (`pseti env` prints what's actually resolved) and ensure no orphaned containers are holding the port (`docker ps -a`).
 - **Missing Logs**: If logs are missing in Loki for a co-located deployment, verify that the head node's Alloy container is healthy (`docker compose -f control/deploy/docker-compose.headnode.yml ps`). Remember, the separate DAQ node Alloy container is intentionally omitted in this configuration.
 - **Config Validation Errors**: If `pseti-grpc` crashes on startup complaining about `daemons.json` or `data_config.json`, verify that booleans are saved as JSON primitives (`true`/`false`) rather than strings (`"true"`). The `pseti cfg edit` wizard automatically handles this for you.
 
@@ -200,6 +217,7 @@ Deploying both the head node and the DAQ node on the same physical machine is fu
 Run these after any topology change (new dome, new DAQ node, or a fresh deployment) — roughly in order of how quickly they catch a problem:
 
 ```bash
+pseti health                       # single all-systems-green check -- run this first
 pseti val                          # config schema + cross-config validation (no hardware needed)
 pseti val network                  # parallel TCP reachability sweep against every configured IP
 pseti admin status all --mode docker   # gRPC/container health per DAQ node
@@ -207,6 +225,8 @@ pseti grpc stat                    # unified server health, both on localhost (g
 pseti uids                         # confirms every configured quabo answers and has a UID
 pseti test hw check-env --pre-deploy --post-deploy   # docker contexts, disk space, WPS/quabo reachability
 ```
+
+`pseti health` folds most of the above into one command (config, WPS, Quabo reachability, co-located port/data-dir collisions, head+DAQ gRPC health on the exact endpoint a real client would resolve to, container status per `pseti admin`'s project-naming convention, transfer daemon) — a good first stop, with the individual commands above useful when you need to isolate which specific layer is failing.
 
 Then a real (short) observing cycle exercises the full data path end to end:
 ```bash
