@@ -1,4 +1,5 @@
 # Hardware-in-the-Loop (HITL) Testing
+<img width="70%" height="auto" alt="hitl-testing" src="https://github.com/user-attachments/assets/1fd047e3-d512-49a7-8552-a2072365a8b9" />
 
 This page describes the Hardware-in-the-Loop testing infrastructure for PANOSETI — tests that bridge the gap between pure software simulation and production deployment by orchestrating real hardware across a physical network. For the software-only (no hardware) test tiers, see [Testing the Control System](Testing-the-Control-System). For general CI network topology, see [CI Testing Infrastructure](CI-Testing-Infrastructure).
 
