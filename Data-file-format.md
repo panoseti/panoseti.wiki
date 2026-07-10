@@ -47,6 +47,10 @@ The set of data products is described [here](data_products).
 The metadata files are described [here](metadata).
 
 ## File format
+
+<img width="25%" height="auto" alt="PFF-diagram" src="https://github.com/user-attachments/assets/cccb81be-4f62-4022-99dd-ee17276cd149" />
+
+
 A PFF file is a sequence of blocks,
 each of which contains either a JSON doc or a binary image.
 
