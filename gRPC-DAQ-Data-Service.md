@@ -7,6 +7,7 @@ Part of [PANOSETI gRPC Services](gRPC-Services). Streams real-time science image
 ## Architecture Overview
 
 A **two-tier gateway/edge architecture**:
+<img width="679" height="385" alt="two-tier-arch" src="https://github.com/user-attachments/assets/4fc8708c-8e67-4c57-866e-1dd97af75606" />
 
 ```
 Consumers (notebooks, analysis scripts, pseti-grpc CLI)
