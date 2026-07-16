@@ -118,6 +118,31 @@ the DAQ node's `StatusDaq` RPC) — with the `daqnode-server` container itself
 untouched the whole time. Separately confirmed the Quabo data-flow stop sends real
 UDP commands (flash/STIM off) to all 4 configured quabos.
 
+**Re-verified 2026-07-16** (PR #257 merge verification, branch
+`verify/pr-257-ucb`) against a fresh docker-mode recording, with the exact
+same three-signal result (host `pgrep -a hashpipe` empty, `docker top` on the
+`daqnode-server` container showing only the gRPC server process, `pseti stat`
+reporting `HP: STOPPED`, container never restarted). Full run log: [PR #257
+Merge Verification Runbook §2](PR-257-Merge-Verification-Runbook#2-legacy-stop-vs-a-docker-mode-recording).
+
+**Why this works despite no `pid: host`** — worth spelling out, since it looks
+surprising on paper: `grpc/deploy/docker-compose.daqnode.yml` sets
+`network_mode: host` but does **not** set `pid: host`, so the container has
+its own private PID namespace. The natural worry is that `stop_daq.py`'s
+`kill_hashpipe()` (matching by process name via `psutil`, run over plain SSH
+— never `docker exec`) shouldn't be able to see into that namespace at all.
+That worry doesn't hold, because Linux PID namespaces are **hierarchical, not
+symmetric**: a process inside a child (container) PID namespace still has a
+real, host-assigned PID visible in the *ancestor* (host root) namespace's
+`/proc`, and any host-level tool can see and signal it directly by that PID
+(same-user permissions permitting) without ever entering the container.
+`pid: host` only matters for the *reverse* direction — letting the
+**container** see host or sibling-container processes — it is not required
+for the **host** to reach into and kill a container's process. Confirmed
+directly in the 2026-07-16 re-run: a plain `ssh <gateway> pgrep -a hashpipe`
+(no `docker exec`) returned the exact same PID `docker top` reported for the
+container's hashpipe process, both before and immediately after the kill.
+
 ## Quick checklist for standing up coexistence at a new site
 
 1. Separate Python environments: `uv tool install -e .` for `pseti` (≥3.14), a

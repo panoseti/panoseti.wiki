@@ -1,6 +1,6 @@
 # gRPC Port Reconfiguration — Testing Log
 
-**Status:** Draft, in progress. UCB section reflects tests actually executed and their real output. Lick section is a replication procedure — not yet executed on real Lick hardware. More detail and figures to follow.
+**Status:** Draft, in progress. UCB section reflects tests actually executed and their real output (re-verified fresh on 2026-07-16, see [Test 3](#test-3-fresh-re-verification-2026-07-16-pr-257-merge-verification) — identical result to Test 1/Test 2 below). Lick section is a replication procedure — not yet executed on real Lick hardware. More detail and figures to follow.
 
 This log documents testing of the env-driven gRPC port single source of truth (`HEADNODE_GRPC_PORT` / `DAQNODE_GRPC_PORT` — see [`pseti` CLI Reference §gRPC port overrides](PSETI-CLI-Reference#grpc-port-overrides-headnode_grpc_port--daqnode_grpc_port)) across the two node topologies PANOSETI actually deploys on: separate head/DAQ nodes (UCB, mirroring Palomar) and a single co-located head+DAQ machine (Lick). Intended to accompany a pull request from `test-pseti`.
 
@@ -208,6 +208,36 @@ Reverted both `network_config.json` and `.env` back to 50051, redeployed, confir
 | Gateway-forwarded DAQ node, software config only | ⚠️ Partial — everything in `pseti`'s own resolution chain moves correctly (server bind, `network_config.json`'s `port_forwarding.grpc_port`, client resolution), but the **physical router's NAT rule must also be manually updated** to actually complete the path |
 
 **Operational takeaway for anyone reconfiguring `DAQNODE_GRPC_PORT` fleet-wide**: check every node's `network_config.json` entry for an explicit `port_forwarding.grpc_port` pin and update it to match — and if that node is reached through a real router/NAT device (not just a Docker network), the router's own forwarding rule needs the matching update too, outside of anything `pseti` can automate.
+
+---
+
+### Test 3 — fresh re-verification (2026-07-16, PR #257 merge verification)
+
+Re-ran the same fleet-wide move (50051 → 50055, matching per-node
+`network_config.json` pin) on a fresh branch (`verify/pr-257-ucb`) ahead of
+the `test-pseti` → `master` merge, to confirm nothing regressed since Test 1/
+Test 2 above. Full context and the rest of that branch's verification: see
+[PR #257 Merge Verification Runbook §5](PR-257-Merge-Verification-Runbook#5-grpc-port-reconfiguration-to-a-non-default-port).
+
+**Result: identical to Test 2.** Both servers correctly bound `50055`
+(container logs), `pseti grpc --port 50055 stat` reported SERVING, `pseti
+health` followed the headnode's new port automatically, and the DAQ node
+still reported DOWN for the same reason — confirmed again with a fresh raw
+socket probe:
+```
+192.168.88.152:50051 → connection refused
+192.168.88.152:50055 → times out
+```
+Same asymmetric signature as Test 2: the router still only forwards external
+port 50051 to the DAQ node; nothing in `pseti`'s own resolution chain
+regressed. Reverted `.env` and `network_config.json` to `50051`, redeployed,
+confirmed the exact original baseline restored.
+
+**Open item closed:** the "confirm whether the UCB router's NAT rule can be
+updated" item below remains open (still requires updating physical router
+config, outside `pseti`'s control) — but the software-side behavior this test
+suite exists to verify is now confirmed stable across two independent test
+passes on two different dates.
 
 ---
 
