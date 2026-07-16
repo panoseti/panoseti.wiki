@@ -245,6 +245,11 @@ pseti session-stop
 
 ## Related documentation
 
+- [Coexisting with Legacy Software](Coexisting-with-Legacy-Software) — running old
+  (`mount-metadata`-branch) software alongside this stack on the same machine
+  during the transition period: packaging/config/network isolation, a live-found
+  container-conflict gotcha, and the `control/legacy/` SSH+UDP fallback for
+  stopping a recording without gRPC.
 - [Configuration files](Configuration-files) — full schema reference for all six config files.
 - [Setting up a head node](Setting-up-a-head-node) / [Setting up a DAQ node](Setting-up-a-DAQ-node) — OS-level dependencies (still required regardless of deployment path).
 - `control/TEST-HW-SW.md` — HITL test topology and `pseti test hw` reference.
