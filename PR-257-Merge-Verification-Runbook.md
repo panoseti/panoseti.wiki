@@ -10,12 +10,14 @@ Testing Log](gRPC-Port-Reconfiguration-Testing-Log),
 page walked through config → docker deploy → bare-metal deploy → happy path →
 legacy fallback → port reconfiguration in one pass; this page is that pass) and
 records the actual results of running it against the live UCB rig on
-2026-07-16, branch `verify/pr-257-ucb`.
+2026-07-16/17, branch `verify/pr-257-ucb`.
 
 Every step below was executed against real hardware (UCB test rig: head node
 `192.168.88.103`, DAQ node `192.168.0.228` behind gateway `192.168.88.152`,
-module 254 / 4 quabos at `192.168.3.248`–`251`) unless explicitly marked as
-**deferred to a manual step**.
+module 254 / 4 quabos at `192.168.3.248`–`251`). Both the containerized *and*
+bare-metal DAQ node paths were run to completion live — the bare-metal path
+surfaced several real, previously-latent provisioning gotchas on this specific
+machine (§4 below), none of which turned out to be code bugs in this PR.
 
 ---
 
@@ -189,7 +191,7 @@ up a fresh session on either stack afterward.
 
 ---
 
-## 4. Bare-metal deploy: `--dry-run` (new) + deferred live execution
+## 4. Bare-metal deploy: `--dry-run` (new) + full live execution
 
 The DAQ node's bare-metal path was only partially provisioned going in:
 `grpc-py314` conda env present, `pseti-grpc` console script works,
@@ -238,22 +240,168 @@ not the internal `192.168.0.228` — the fix is real, not cosmetic. No SSH was
 executed; a unit test (`test_admin_deploy_bare_metal_dry_run`) asserts the
 same and that no hardcoded password string ever appears.
 
-**Deferred to a manual step:** actually running the printed commands (which
-needs interactive sudo on the DAQ node) and the subsequent bare-metal happy
-path / legacy-stop test. An operator with shell access to the DAQ node can
-run the block above directly; the CLI's job — proving *what* would run, and
-that it targets the right host — is done and verified.
+### Live execution: what actually happened
 
-By the a-fortiori argument from §2 (a bare-metal hashpipe process has *no*
-container PID-namespace boundary at all, so a host-level `pgrep`/`kill` by
-name reaches it even more directly than the already-proven container case),
-legacy stop against a bare-metal recording is expected to succeed cleanly —
-this is a reasoned conclusion pending literal re-verification once the
-bare-metal server is actually deployed.
+The operator ran the printed block themselves (interactive sudo, never
+shared with or handled by any automated agent). The first real attempt
+failed — and unwinding *why* surfaced several genuine, previously-latent
+provisioning gaps on this specific machine. None of them were bugs in this
+PR's code; all were pre-existing local drift on this one DAQ node, now fixed.
+
+1. **Stale `~/panoseti_grpc` checkout.** `sudo systemctl restart
+   panoseti_grpc` failed with `Unit panoseti_grpc.service not found`. The
+   DAQ node's separate `~/panoseti_grpc` clone (used to run
+   `setup_panoseti_grpc.sh`) was sitting on an old feature branch
+   (`add-linting`, commit `b0e7efa`, ~216 commits behind `main`) with an
+   uncommitted local patch to `scripts/start_grpc.sh`. Its version of
+   `setup_panoseti_grpc.sh` (dated Jan 25, 792 bytes) hardcoded
+   `SERVICE_NAME="panoseti_grpc_daemon"` — a naming convention that predates
+   the current `panoseti_grpc.service` name, the `EnvironmentFile=`
+   support, and Alloy unit installation entirely. Re-running it just
+   recreated the same old unit under the old name. **Fix**: `git stash`
+   the local patch (recoverable, not discarded) and `git checkout` the exact
+   commit the main repo's `grpc/` submodule is pinned to
+   (`b2d79241ecbeac8464f89b9c440a0a339dc350f7`) — a plain git operation,
+   no sudo needed. This is a real deployment-hygiene gap worth closing: the
+   bare-metal path has no equivalent of `--mode docker`'s "build from local
+   source" guarantee for the *shell scripts* themselves (only the Python
+   package is pinned-commit-installed) — a fleet with several bare-metal
+   nodes could easily have some running against stale `scripts/`.
+2. **`pseti-grpc` not on the PATH systemd uses.** After fixing (1) and
+   re-running `setup_panoseti_grpc.sh`, `panoseti_grpc.service` still
+   failed (`status=2`, reproduced directly by running `start_grpc.sh`
+   outside systemd: `No such option: --port-env`). Root cause: **two
+   separate, differently-stale installs** of `pseti-grpc` existed on this
+   node — a `uv tool install`ed copy at `~/.local/bin/pseti-grpc` (v0.4.9)
+   and a `pip install`ed copy inside the `grpc-py314` conda env (nominally
+   v0.4.12) — and **neither directory is on the default PATH systemd uses**
+   for a non-interactive unit (`echo $PATH` under SSH: no `~/.local/bin`,
+   no conda env `bin/`). `start_grpc.sh`'s current version calls bare
+   `pseti-grpc` with no path/conda-activation, assuming it's already
+   resolvable. **Fix**: `sudo ln -sf
+   ~/miniconda3/envs/grpc-py314/bin/pseti-grpc /usr/local/bin/pseti-grpc` —
+   safe because that script's shebang embeds the absolute interpreter path
+   (`#!/home/.../grpc-py314/bin/python3.14`), so a symlink from a
+   PATH-visible location works without needing conda activation.
+3. **`pip install --upgrade git+...@<sha>` silently no-op'd.** Even after
+   (2)'s PATH fix, `--port-env` was still missing
+   (`grep port_env installed/_cli/server.py` → no matches). The earlier
+   `pip install --upgrade` (run before this session) had reported
+   "Requirement already satisfied: panoseti-grpc==0.4.12" — pip's version-
+   string matching treated an already-installed `0.4.12` (built from an
+   older source, predating the `--port-env` fix) as satisfying the `git+
+   ...@<sha>` spec, and silently skipped rebuilding from that exact commit.
+   **This is a real, generally-applicable pitfall for any bare-metal deploy
+   step that does `pip install --upgrade git+...@<sha>` without
+   `--force-reinstall`**: if a package with a matching version string is
+   already present (from a previous git ref, or even a PyPI release sharing
+   the same version number), pip does not verify the *source commit*
+   matches, only the version string. **Fix**: `pip install --force-reinstall
+   --no-deps git+...@<sha>` — confirmed this actually rebuilds from the
+   named commit regardless of the installed version string. Worth
+   considering as a change to `admin/cli.py`'s real (non-dry-run) bare-metal
+   pip install step, not just this one-off manual fix.
+4. **Native Grafana Alloy is not installed on this host at all** — it has
+   only ever run via the Docker container path here. Installing it (`apt`
+   from Grafana's repo) hit two *unrelated* stuck background processes in a
+   row: a month-old hung `apt-daily.service` job (zero CPU progress across
+   35 days — genuinely dead, safely stopped via `systemctl stop
+   apt-daily.service apt-daily.timer`), then a fresh `unattended-upgrades`
+   process that also stalled holding `/var/lib/dpkg/lock-frontend` (state
+   `S`, not `D`, no CPU progress, no child `dpkg` process — confirmed safe
+   to `kill -9` before retrying). After clearing both, a **second**
+   `unattended-upgrades` instance immediately took the same lock again.
+   Given Alloy (log shipping) is orthogonal to the DAQ control/data path
+   this PR's bare-metal claim needs to prove, and further diagnosis needed
+   sudo-level log access, **this was intentionally descoped** for this
+   verification pass rather than continuing to chase a machine-specific
+   apt/unattended-upgrades health issue. `panoseti_alloy.service` was
+   stopped (not deleted) to end its restart-loop. This is a standing gap on
+   this specific machine, not a code issue — worth a follow-up outside this
+   PR (likely: investigate why `unattended-upgrades` repeatedly stalls on
+   this specific host).
+
+### Verified live once `panoseti_grpc.service` was healthy
+
+```bash
+pseti admin down 192.168.0.228 --mode docker   # avoid a port collision (both use network_mode: host)
+pseti admin status 192.168.0.228 --mode bare-metal   # active / inactive (alloy stopped, expected)
+pseti grpc --host 192.168.88.152 --port 50051 stat   # via the gateway
+pseti health --skip-quabos
+pseti start -y --no-hv --nsecs 30
+pseti stat
+pseti show pff <run_dir> --details
+```
+
+- `pseti grpc --host 192.168.88.152 --port 50051 stat` — `daq_data` SERVING,
+  `daq_control` `StatusDaq OK (hashpipe not running)`.
+- `pseti health` — DAQ node **gRPC** UP (`daq_control=up daq_data=up`);
+  DAQ node **Containers** correctly reported DOWN (`no running containers`)
+  — accurate, not a bug, since the docker containers were deliberately torn
+  down for this test.
+- Full `--no-hv` happy path: hashpipe ran as a genuine host process
+  (confirmed via `pgrep`, a real PID, not inside any container), recorded
+  and archived a real run — `3,317` img16 frames + `6,328` ph1024 frames,
+  matching the docker-mode result almost exactly.
+
+**Legacy stop vs. a bare-metal recording** — the counterpart to §2, now
+executed live (previously only reasoned a-fortiori from §2's proof): started
+another recording, ran `python3 control/legacy/emergency_stop.py` against
+it, confirmed via the same three signals:
+
+| Signal | Before | After |
+|---|---|---|
+| Host-side `pgrep -a hashpipe` | real PID present | empty |
+| `systemctl is-active panoseti_grpc` | active | **still active, untouched** |
+| `pseti stat` | `HP: RUNNING [4/4 threads]` | `HP: STOPPED` |
+
+Clean pass, as expected — a bare-metal hashpipe process has no container PID
+namespace boundary at all, so this is if anything a simpler case than §2's
+already-proven container scenario. `pseti stop -y` afterward reconciled the
+ledger idempotently, same as §2.
 
 ---
 
-## 5. gRPC port reconfiguration to a non-default port
+## 5. `PSETI_HEADNODE_DISABLE_SERVICES` live test
+
+Verifies the documented use case in `admin/cli.py`
+(`_headnode_enabled_services()`): an operator who already runs
+Redis/InfluxDB/Grafana independently of `pseti admin` shouldn't have
+`pseti admin deploy headnode` duplicate or disturb them.
+
+```bash
+pseti admin down headnode   # clean slate
+
+# 1) Manually start only redis/influxdb/grafana, outside pseti admin entirely
+docker compose -p pseti-headnode -f control/deploy/docker-compose.headnode.yml \
+  up -d redis influxdb grafana
+# (with the same env vars get_headnode_compose_env() would set)
+
+# 2) Deploy the rest with the three "already running elsewhere" services disabled
+PSETI_HEADNODE_DISABLE_SERVICES=redis,influxdb,grafana pseti admin deploy headnode --mode docker
+```
+
+**Result:**
+- Printed `Skipping service(s) already running elsewhere: grafana, influxdb,
+  redis`, and the actual `docker compose ... up -d --build` command line
+  named only `loki alloy headnode-server` — confirming the three disabled
+  services were never passed to compose at all, not just left alone by
+  chance.
+- Confirmed via container `CreatedAt` timestamps: `redis`/`influxdb`/
+  `grafana` retained their original manual-start timestamp (untouched, not
+  recreated); `loki`/`alloy`/`headnode-server` got a fresh timestamp from
+  the `deploy` command.
+- `pseti grpc stat` and `pseti health` both showed the headnode fully
+  healthy afterward — the manually-started and `pseti admin`-managed
+  services coexist correctly in the same compose project.
+- Re-deployed **without** the env var afterward to confirm normal full-stack
+  management re-absorbs the manually-started containers cleanly (all
+  services showed `Running`, no recreation needed since nothing had
+  drifted) — restoring the standard baseline state.
+
+---
+
+## 6. gRPC port reconfiguration to a non-default port
 
 Re-verified the single-source-of-truth port move
 (`HEADNODE_GRPC_PORT`/`DAQNODE_GRPC_PORT`) end-to-end on this branch, same
@@ -292,7 +440,7 @@ pseti admin deploy all --mode docker
 
 ---
 
-## 6. Secondary findings (not blocking, worth tracking)
+## 7. Secondary findings (not blocking, worth tracking)
 
 1. **`pseti health`'s headnode container check has a false-negative.**
    `_check_headnode_containers()` (`control/src/control/health.py`) runs
@@ -312,13 +460,29 @@ pseti admin deploy all --mode docker
    site.
 3. **`session-start`'s calibration confirmation prompt has no
    non-interactive flag** — see the gotcha noted in §1.
+4. **`pip install --upgrade git+...@<sha>` (without `--force-reinstall`) can
+   silently skip reinstalling** if a same-version package is already present
+   — see §4.3. Affects any bare-metal deploy tooling that relies on version
+   strings rather than commit identity to decide whether to reinstall.
+5. **Bare-metal `scripts/` (e.g. `setup_panoseti_grpc.sh`, `start_grpc.sh`)
+   have no pinned-commit guarantee** the way the Python package does — a
+   node's local checkout of these files can silently drift from the repo
+   (as found in §4.1) with no automated check to catch it. Worth considering
+   whether `pseti admin deploy --mode bare-metal` should also `git fetch` +
+   `checkout` the pinned commit in a well-known scripts checkout path,
+   rather than assuming the operator's local clone is current.
+6. **`unattended-upgrades` intermittently stalls holding the `dpkg` lock on
+   the UCB DAQ node** (`panoseti-mini`) — encountered twice in one session,
+   unrelated to anything in this PR. Worth a follow-up outside this PR's
+   scope; noted here so a future session doesn't have to rediscover it from
+   scratch.
 
 ---
 
 ## Related documentation
 
 - [Deploying the Modernized Control System](Deploying-the-Modernized-Control-System) — the base install/deploy guide this runbook builds on.
-- [gRPC Port Reconfiguration Testing Log](gRPC-Port-Reconfiguration-Testing-Log) — the port-reconfig test history; §5 above is a fresh, dated re-run of its UCB section.
+- [gRPC Port Reconfiguration Testing Log](gRPC-Port-Reconfiguration-Testing-Log) — the port-reconfig test history; §6 above is a fresh, dated re-run of its UCB section.
 - [Coexisting with Legacy Software](Coexisting-with-Legacy-Software) — the legacy fallback; §2 above explains *why* the docker-mode case works.
 - `control/legacy/README.md` — the vendored fallback's own setup/usage reference.
 - `control/CLI.md` — full `pseti`/`pseti admin` command reference.

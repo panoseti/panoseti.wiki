@@ -143,6 +143,19 @@ directly in the 2026-07-16 re-run: a plain `ssh <gateway> pgrep -a hashpipe`
 (no `docker exec`) returned the exact same PID `docker top` reported for the
 container's hashpipe process, both before and immediately after the kill.
 
+**Also verified live against a bare-metal recording** (2026-07-17, same
+branch, after bringing the DAQ node's bare-metal `panoseti_grpc.service` up —
+see [PR #257 Merge Verification Runbook §4](PR-257-Merge-Verification-Runbook#4-bare-metal-deploy---dry-run-new--full-live-execution)
+for the provisioning details): started a recording, ran
+`emergency_stop.py` against it, and confirmed the same clean result via three
+signals — host `pgrep -a hashpipe` empty, `systemctl is-active panoseti_grpc`
+still `active` (the service itself untouched, mirroring "container itself
+never restarted" above), `pseti stat` reporting `HP: STOPPED`. This is, if
+anything, the simpler case: a bare-metal hashpipe process has no container
+PID-namespace boundary to reason about at all, so the same host-level
+`pgrep`/`kill`-by-name mechanism applies even more directly than in the
+docker-mode case.
+
 ## Quick checklist for standing up coexistence at a new site
 
 1. Separate Python environments: `uv tool install -e .` for `pseti` (≥3.14), a
