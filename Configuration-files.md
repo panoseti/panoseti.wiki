@@ -294,6 +294,10 @@ If tells if we use `port forwarding` for the telescopes and daq nodes.
 Example:
 ```
 {
+    "headnode":
+        {
+            "grpc_port": 50051
+        },
     "modules": [
         {
             "ip_addr": "192.168.3.248",
@@ -318,6 +322,7 @@ Example:
     "daq_nodes": [
         {
             "ip_addr": "192.168.3.83",
+            "grpc_port": 50051,
             "port_forwarding": {
                 "status": true,
                 "gw_ip": "192.168.88.152",
@@ -328,6 +333,8 @@ Example:
 }
 ```
 
+* **headnode**: the headnode network config.
+    * grpc_port: the port number used for gRPC server running on the head node. (If not set, the value will fall back to `HEADNODE_GRPC_PORT`.)
 * **modules**: which modules will use port forwarding.
     * ip_addr: The IP address of Quabo0 in the telescope; (We don't need to specify the IP address of other 3 Quabos)
     * port_forwarding: the port forwarding configuration for this telescope.
@@ -337,6 +344,7 @@ Example:
         * cmd_port: 4 ports for commands.
 * **daq_nodes**: which daq nodes will use port forwarding.
     * ip_addr: The internal IP address of the daq node;
+    * grpc_port: the port number used for gRPC server running on the daq node, if port forwarding is not used; (If not set, the value will fall back to `DAQNODE_GRPC_PORT`)
     * port_forwarding: the port forwarding configuration for this telescope.
         * status: if it's `true`, we will use port forwarding for this telescope; if it's `false`, we won't use port forwarding here;
         * gw_ip: gateway IP for port forwarding;
