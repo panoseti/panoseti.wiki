@@ -426,7 +426,9 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 
 **UTC**[31:0] is Universal Time, in seconds, from the White Rabbit infrastructure  
 
-**SHUTTER_STATUS** is the shutter status, which shows if the shutter is open or close()   
+**SHUTTER_STATUS** is the shutter status, which shows if the shutter is open or close  
+  For now, this bit shows if the shutter is at the right position. For example:  
+  If the command is open, this bit will turn to 1 when the shutter is really open.     
 **LIGHT_SENSOR_STATUS** is the light sensor status, which shows if the sensor detects it's day or night(0 means it's day; 1 means it's night)    
 
 **NANOSEC**[31:0] is number of nanoseconds since the last tick of UTC  
