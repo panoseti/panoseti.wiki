@@ -426,6 +426,9 @@ TEMP2, VCCINT, and VCCAUX are read from the FPGA and have different conversion f
 
 **UTC**[31:0] is Universal Time, in seconds, from the White Rabbit infrastructure  
 
+**SHUTTER_STATUS** is the shutter status, which shows if the shutter is open or close()   
+**LIGHT_SENSOR_STATUS** is the light sensor status, which shows if the sensor detects it's day or night(0 means it's day; 1 means it's night)    
+
 **NANOSEC**[31:0] is number of nanoseconds since the last tick of UTC  
 
 **PCBrev_n** represents the quabo version. If it's 1, the quabo is BGA version; if it's 0, the qubao is QFP version.  
