@@ -207,7 +207,7 @@ The quabo sends back a list of 256 numbers, starting at byte 4 of the packet, wi
 |Payload offset    | Bytes Contents          |
 |:-----------------|:------------------------| 
 |0			           |0x88 or 0x08             |
-|1 [0]			       |shutter open/close (high is open)|  
+|1 [0]			       |shutter open/close (0 is open)|  
 
 * Led Flasher Selection command (Packet Length 64 bytes)
 
