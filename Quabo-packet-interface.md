@@ -300,6 +300,53 @@ This commands will issue a pulse signal from Q0 to all of the four quabos.
 Then the nanosec counter will be reset by the rising edge of this pulse signal.  
 **Note:** This command has to be sent to Q0 after the acquisition mode are set on all of the 4 Quabos.
 
+* External PPS IO command (Packet Length 64 bytes)
+
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------|
+|0                 |0x90 or 0x10             |
+|1[0]              |EXT_PPS_IO               |
+|1[7:1]            |unused                   |
+|2-63              |unused                   |
+
+This command sets the direction of the SMA connector J1, which carries a PPS signal.  
+EXT_PPS_IO = 1: J1 is an input. The external PPS on J1 goes through the PPS cleaner to the White Rabbit core.  
+EXT_PPS_IO = 0: J1 is an output. It drives the PPS from the White Rabbit core, which is also fed to the PPS cleaner in place of the external input.  
+At startup EXT_PPS_IO is 1, so J1 is an input from power-up and is never driven until this command sets it to 0.  
+**Note:** Do not set EXT_PPS_IO to 0 while an external PPS source is connected to J1, because both sides would then drive the same line.  
+
+* PPS Cleaner Hold command (Packet Length 64 bytes)
+
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------|
+|0                 |0x91 or 0x11             |
+|1[0]              |HOLD                     |
+|1[7:1]            |unused                   |
+|2-63              |unused                   |
+
+This command holds or releases the PPS cleaner, which aligns the external PPS to the 10 MHz reference and passes it to the White Rabbit core.  
+HOLD = 1: the PPS cleaner is held in reset, and its PPS output stays low.  
+HOLD = 0: the PPS cleaner is released, and the next rising edge of the external PPS aligns its output again.  
+At startup HOLD is 0.  
+Use this command after the PPS or 10 MHz source changes (e.g. a different source, or the source relocks):  
+set HOLD to 1, wait until both signals are stable, then set HOLD to 0, so the output is aligned to the new PPS.  
+
+* Shutter Override command (Packet Length 64 bytes)
+
+|Payload offset    | Bytes Contents          |
+|:-----------------|:------------------------|
+|0                 |0x92 or 0x12             |
+|1[0]              |SHUTTER_OVERRIDE         |
+|1[7:1]            |unused                   |
+|2-63              |unused                   |
+
+This command sets the shutter override output (D21 on the shutter board).  
+SHUTTER_OVERRIDE = 1: the output is driven high.  
+SHUTTER_OVERRIDE = 0: the output is driven low.  
+At startup SHUTTER_OVERRIDE is 0.  
+**Note:** The output is driven only when the quabo is at the shutter board position (POS1).  
+At the step-drive position (POS0), this pin still carries step_drive[2], so the command has no effect there.
+
 * Set Housekeeping Interval command (Packet Length 64 bytes)  
   
 |Payload offset    | Bytes Contents          |
