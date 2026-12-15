@@ -108,7 +108,7 @@ All of the devices behind the router have a subnet IP address:
 * WebCam: 192.168.0.3
 * RPI for Mount Control: 192.168.0.5
 * Dome Control: 192.168.0.7
-* Daq Node: **192.168.0.9**
+* Daq Node: **192.168.0.10**
 
 **Note:** 
 1. The Daq Node IP should be used in the [`daq_config.json`](https://github.com/panoseti/panoseti/blob/master/control/configs/daq_config.json).
