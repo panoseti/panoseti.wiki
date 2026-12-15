@@ -96,8 +96,8 @@ All of the devices behind the router have a subnet IP address:
 * Dome Control: 192.168.0.7
 * Daq Node: **192.168.0.8**
 
-## Panoseti-Alter
-The IP address of the Gattini site is `10.200.146.15` (hostname: `panoseti-alter`).  
+## Panoseti-Antler
+The IP address of the Gattini site is `10.200.146.15` (hostname: `panoseti-antler`).  
 All of the devices behind the router have a subnet IP address:
 * Telescopes
   * Quabo0: 192.168.3.xxx
